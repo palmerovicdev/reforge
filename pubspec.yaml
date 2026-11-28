@@ -35,6 +35,9 @@ flutter:
   default-flavor: dev
   generate: true
 
+  assets:
+    - assets/
+
 flutter_gen:
   output: lib/app/gen/
 
