@@ -1,6 +1,5 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reforge/app/di/injector.dart';
 
 import 'routes/home.dart';
 import 'routes/onboarding.dart';
@@ -8,10 +7,10 @@ import 'routes/onboarding.dart';
 
 final router = GoRouter(
   navigatorKey: rootNavigatorKey,
-  initialLocation: getIt.get<HomeRoute>().path,
+  initialLocation: homeRoute.path,
   routes: [
-    getIt.get<HomeRoute>().route(),
-    getIt.get<OnboardingRoute>().route()
+    homeRoute.route(),
+    onboardingRoute.route()
   ],
 );
 
