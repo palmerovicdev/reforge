@@ -33,5 +33,3 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
 
-// TODO 2026-11-28, victorpalmero: add navigator observer
-// TODO 2026-11-28, victorpalmero: add error page and error builder

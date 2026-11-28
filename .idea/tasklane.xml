@@ -3,13 +3,17 @@
   <component name="Tasklane">
     <states>
       <state id="s-todo" name="ToDo" grouping="BY_PRIORITY" default="true" />
+      <state id="s-1ce49412-9074-45f7-bcb6-0300e907596b" name="Doing" />
       <state id="s-done" name="Done" grouping="BY_DATE" anchor="COMPLETED" terminal="true" />
     </states>
     <priorities>
-      <priority id="p-fee20c29-2214-4fb8-aa16-a5e90367b5a8" name="Others" colorLight="886CBF" colorDark="997FCC" trigger="%" default="true" />
-      <priority id="p-low" name="Low" colorLight="6C8EBF" colorDark="7FA8CC" trigger="!" />
-      <priority id="p-normal" name="Normal" colorLight="B0700F" colorDark="DBA646" trigger="!!" />
-      <priority id="p-high" name="High" colorLight="B3392C" colorDark="E2705F" trigger="!!!" />
+      <priority id="p-fee20c29-2214-4fb8-aa16-a5e90367b5a8" name="Others" colorLight="886CBF" colorDark="997FCC" trigger="%" />
+      <priority id="p-low" name="Low" colorLight="6C8EBF" colorDark="7FA8CC" trigger="!!!" />
+      <priority id="p-normal" name="Normal" colorLight="B0700F" colorDark="DBA646" trigger="!!" default="true" />
+      <priority id="p-high" name="High" colorLight="B3392C" colorDark="E2705F" trigger="!" />
     </priorities>
+    <tags>
+      <tag name="todo" colorLight="43B4A1" colorDark="36C9CE" />
+    </tags>
   </component>
 </project>
