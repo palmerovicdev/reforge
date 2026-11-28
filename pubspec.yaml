@@ -1,0 +1,23 @@
+name: reforge
+description: "ReForge is a fitness app inspired by GymMane, designed to help you plan workouts, track your progress, and build healthier habits. From logging sets and reps to following routines and monitoring your nutrition, ReForge brings everything you need for your fitness journey into one place."
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
