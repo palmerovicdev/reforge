@@ -11,3 +11,6 @@ linter:
 
 formatter:
   trailing_commas: preserve
+
+plugins:
+  analyzer_kit: ^2.0.0
