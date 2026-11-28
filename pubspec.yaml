@@ -21,8 +21,8 @@ dev_dependencies:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  build_runner: ^2.16.1
   injectable_generator: ^3.1.3
+  lean_builder: ^1.2.2
 
 flutter:
   uses-material-design: true

@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      injectable_generator:injectable_builder:
+        enabled: false
+      injectable_generator:injectable_config_builder:
+        enabled: false
