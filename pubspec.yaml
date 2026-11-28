@@ -10,11 +10,12 @@ dependencies:
   flutter:
     sdk: flutter
 
-  material_ui: ^1.1.0
+  material_ui: ^1.11.1
   cupertino_icons: ^1.0.8
   get_it: ^8.0.2
   analyzer_kit_annotation: ^2.0.0
   injectable: ^3.0.0
+  go_router: ^18.1.4
 
 dev_dependencies:
   flutter_test:
