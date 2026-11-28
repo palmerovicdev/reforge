@@ -2,6 +2,8 @@ targets:
   $default:
     builders:
       injectable_generator:injectable_builder:
-        enabled: false
-      injectable_generator:injectable_config_builder:
-        enabled: false
+        options:
+          auto_register: true
+          class_name_pattern:
+            "Bloc$|Cubit$"
+          file_name_pattern: "_bloc$|_cubit$"
