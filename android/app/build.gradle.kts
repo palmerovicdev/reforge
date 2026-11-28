@@ -25,14 +25,17 @@ android {
         release {
             signingConfig = signingConfigs.getByName("debug")
         }
+    }
 
+    flavorDimensions += "dev"
+    productFlavors {
         create("dev") {
-            dimension += "dev"
+            dimension = "dev"
             applicationIdSuffix = ".dev"
         }
 
         create("prod") {
-            dimension += "prod"
+            dimension = "prod"
         }
     }
 }
