@@ -20,6 +20,7 @@ dependencies:
   analyzer_kit_annotation: ^2.0.0
   injectable: ^3.0.0
   go_router: ^18.1.4
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
@@ -33,3 +34,10 @@ flutter:
   uses-material-design: true
   default-flavor: dev
   generate: true
+
+flutter_gen:
+  output: lib/app/gen/
+
+  integrations:
+    image: true
+    flutter_svg: true
