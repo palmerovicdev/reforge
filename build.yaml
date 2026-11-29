@@ -1,6 +1,10 @@
 targets:
   $default:
     builders:
+      freezed:
+        options:
+          build_extensions:
+            '^lib/{{dir}}/{{file}}.dart': 'lib/{{dir}}/gen/{{file}}.freezed.dart'
       injectable_generator:injectable_builder:
         options:
           auto_register: true

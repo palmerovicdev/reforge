@@ -5,12 +5,11 @@ analyzer:
     - build/**
     - android/**
     - ios/**
+  errors:
+    invalid_annotation_target: ignore
 
 linter:
   rules:
 
 formatter:
   trailing_commas: preserve
-
-plugins:
-  analyzer_kit: ^2.0.0

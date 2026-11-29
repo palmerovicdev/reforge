@@ -1,5 +1,8 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reforge/shared/features/theme/presentation/cubit/theme_cubit.dart';
+import 'package:reforge/shared/features/theme/presentation/cubit/theme_state.dart';
 
 import 'l10n/app_localizations.dart';
 import 'route/router.dart';
@@ -9,44 +12,55 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      routerConfig: router,
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
-      supportedLocales: AppLocalizations.supportedLocales,
-      theme: FlexThemeData.light(
-        scheme: FlexScheme.blackWhite,
-        subThemesData: const FlexSubThemesData(
-          interactionEffects: true,
-          tintedDisabledControls: true,
-          useM2StyleDividerInM3: true,
-          defaultRadius: 4.0,
-          inputDecoratorIsFilled: true,
-          inputDecoratorBorderType: FlexInputBorderType.outline,
-          alignedDropdown: true,
-          navigationRailUseIndicator: true,
-        ),
-        visualDensity: FlexColorScheme.comfortablePlatformDensity,
-      ),
-      darkTheme: FlexThemeData.dark(
-        scheme: FlexScheme.blackWhite,
-        subThemesData: const FlexSubThemesData(
-          interactionEffects: true,
-          tintedDisabledControls: true,
-          blendOnColors: true,
-          useM2StyleDividerInM3: true,
-          defaultRadius: 4.0,
-          inputDecoratorIsFilled: true,
-          inputDecoratorBorderType: FlexInputBorderType.outline,
-          alignedDropdown: true,
-          navigationRailUseIndicator: true,
-        ),
-        visualDensity: FlexColorScheme.comfortablePlatformDensity,
-      ),
-      themeMode: ThemeMode.system,
-      debugShowCheckedModeBanner: false,
+    return BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, state) {
+        return MaterialApp.router(
+          routerConfig: router,
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: FlexThemeData.light(
+            scheme: state.scheme,
+            subThemesData: FlexSubThemesData(
+              interactionEffects: true,
+              tintedDisabledControls: true,
+              useM2StyleDividerInM3: true,
+              defaultRadius: 4.0,
+              inputDecoratorRadius: 8.0,
+              searchBarRadius: 8.0,
+              searchViewRadius: 8.0,
+              inputDecoratorBorderType: FlexInputBorderType.outline,
+              inputDecoratorIsDense: state.denseTextFields,
+              alignedDropdown: true,
+              navigationRailUseIndicator: true,
+            ),
+            visualDensity: state.flexSchemeVisualDensity,
+          ),
+          darkTheme: FlexThemeData.dark(
+            scheme: state.scheme,
+            subThemesData: FlexSubThemesData(
+              interactionEffects: true,
+              tintedDisabledControls: true,
+              blendOnColors: true,
+              useM2StyleDividerInM3: true,
+              defaultRadius: 4.0,
+              inputDecoratorRadius: 8.0,
+              searchBarRadius: 8.0,
+              searchViewRadius: 8.0,
+              inputDecoratorBorderType: FlexInputBorderType.outline,
+              inputDecoratorIsDense: state.denseTextFields,
+              alignedDropdown: true,
+              navigationRailUseIndicator: true,
+            ),
+            darkIsTrueBlack: state.trueBlack,
+            visualDensity: state.flexSchemeVisualDensity,
+          ),
+          themeMode: ThemeMode.system,
+          debugShowCheckedModeBanner: false,
+        );
+      },
     );
   }
 }
