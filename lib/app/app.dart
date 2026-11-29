@@ -57,7 +57,7 @@ class App extends StatelessWidget {
             darkIsTrueBlack: state.trueBlack,
             visualDensity: state.flexSchemeVisualDensity,
           ),
-          themeMode: ThemeMode.system,
+          themeMode: state.themeMode,
           debugShowCheckedModeBanner: false,
         );
       },

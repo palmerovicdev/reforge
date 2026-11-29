@@ -8,7 +8,7 @@ part 'gen/theme_state.freezed.dart';
 @freezed
 abstract class ThemeState with _$ThemeState {
   const factory ThemeState({
-    @Default(true) bool isDarkMode,
+    @Default(ThemeMode.dark) ThemeMode themeMode,
     @Default(FlexScheme.blackWhite) FlexScheme scheme,
     @Default(VisualDensity.standard) VisualDensity flexSchemeVisualDensity,
     @Default(false) bool trueBlack,
@@ -18,7 +18,7 @@ abstract class ThemeState with _$ThemeState {
   const ThemeState._();
 
   factory ThemeState.fromModel(ThemeModel model) => _ThemeState(
-    isDarkMode: model.isDarkMode,
+    themeMode: model.themeMode,
     scheme: model.scheme,
     flexSchemeVisualDensity: switch (model.flexSchemeVisualDensity) {
       VisualDensityType.standard => VisualDensity.standard,
@@ -30,7 +30,7 @@ abstract class ThemeState with _$ThemeState {
   );
 
   ThemeModel get model => ThemeModel(
-    isDarkMode: isDarkMode,
+    themeMode: themeMode,
     scheme: scheme,
     flexSchemeVisualDensity: switch (flexSchemeVisualDensity) {
       VisualDensity.standard => VisualDensityType.standard,

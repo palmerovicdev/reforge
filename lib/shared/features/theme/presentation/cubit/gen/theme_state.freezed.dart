@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ThemeState {
 
- bool get isDarkMode; FlexScheme get scheme; VisualDensity get flexSchemeVisualDensity; bool get trueBlack; bool get denseTextFields;
+ ThemeMode get themeMode; FlexScheme get scheme; VisualDensity get flexSchemeVisualDensity; bool get trueBlack; bool get denseTextFields;
 /// Create a copy of ThemeState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $ThemeStateCopyWith<ThemeState> get copyWith => _$ThemeStateCopyWithImpl<ThemeSt
 @override
 bool operator ==(Object other) {
   final _this = this as ThemeState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ThemeState&&(identical(other.isDarkMode, _this.isDarkMode) || other.isDarkMode == _this.isDarkMode)&&(identical(other.scheme, _this.scheme) || other.scheme == _this.scheme)&&(identical(other.flexSchemeVisualDensity, _this.flexSchemeVisualDensity) || other.flexSchemeVisualDensity == _this.flexSchemeVisualDensity)&&(identical(other.trueBlack, _this.trueBlack) || other.trueBlack == _this.trueBlack)&&(identical(other.denseTextFields, _this.denseTextFields) || other.denseTextFields == _this.denseTextFields));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ThemeState&&(identical(other.themeMode, _this.themeMode) || other.themeMode == _this.themeMode)&&(identical(other.scheme, _this.scheme) || other.scheme == _this.scheme)&&(identical(other.flexSchemeVisualDensity, _this.flexSchemeVisualDensity) || other.flexSchemeVisualDensity == _this.flexSchemeVisualDensity)&&(identical(other.trueBlack, _this.trueBlack) || other.trueBlack == _this.trueBlack)&&(identical(other.denseTextFields, _this.denseTextFields) || other.denseTextFields == _this.denseTextFields));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ThemeState;
-  return Object.hash(runtimeType,_this.isDarkMode,_this.scheme,_this.flexSchemeVisualDensity,_this.trueBlack,_this.denseTextFields);
+  return Object.hash(runtimeType,_this.themeMode,_this.scheme,_this.flexSchemeVisualDensity,_this.trueBlack,_this.denseTextFields);
 }
 
 @override
 String toString() {
   final _this = this as ThemeState;
-  return 'ThemeState(isDarkMode: ${_this.isDarkMode}, scheme: ${_this.scheme}, flexSchemeVisualDensity: ${_this.flexSchemeVisualDensity}, trueBlack: ${_this.trueBlack}, denseTextFields: ${_this.denseTextFields})';
+  return 'ThemeState(themeMode: ${_this.themeMode}, scheme: ${_this.scheme}, flexSchemeVisualDensity: ${_this.flexSchemeVisualDensity}, trueBlack: ${_this.trueBlack}, denseTextFields: ${_this.denseTextFields})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $ThemeStateCopyWith<$Res>  {
   factory $ThemeStateCopyWith(ThemeState value, $Res Function(ThemeState) _then) = _$ThemeStateCopyWithImpl;
 @useResult
 $Res call({
- bool isDarkMode, FlexScheme scheme, VisualDensity flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
+ ThemeMode themeMode, FlexScheme scheme, VisualDensity flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
 });
 
 
@@ -68,10 +68,10 @@ class _$ThemeStateCopyWithImpl<$Res>
 
 /// Create a copy of ThemeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? isDarkMode = null,Object? scheme = null,Object? flexSchemeVisualDensity = null,Object? trueBlack = null,Object? denseTextFields = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? themeMode = null,Object? scheme = null,Object? flexSchemeVisualDensity = null,Object? trueBlack = null,Object? denseTextFields = null,}) {
   return _then(ThemeState(
-isDarkMode: null == isDarkMode ? _self.isDarkMode : isDarkMode // ignore: cast_nullable_to_non_nullable
-as bool,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
+themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as ThemeMode,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
 as FlexScheme,flexSchemeVisualDensity: null == flexSchemeVisualDensity ? _self.flexSchemeVisualDensity : flexSchemeVisualDensity // ignore: cast_nullable_to_non_nullable
 as VisualDensity,trueBlack: null == trueBlack ? _self.trueBlack : trueBlack // ignore: cast_nullable_to_non_nullable
 as bool,denseTextFields: null == denseTextFields ? _self.denseTextFields : denseTextFields // ignore: cast_nullable_to_non_nullable
@@ -160,10 +160,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( bool isDarkMode,  FlexScheme scheme,  VisualDensity flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ThemeMode themeMode,  FlexScheme scheme,  VisualDensity flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ThemeState() when $default != null:
-return $default(_that.isDarkMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
+return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
   return orElse();
 
 }
@@ -181,10 +181,10 @@ return $default(_that.isDarkMode,_that.scheme,_that.flexSchemeVisualDensity,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( bool isDarkMode,  FlexScheme scheme,  VisualDensity flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ThemeMode themeMode,  FlexScheme scheme,  VisualDensity flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)  $default,) {final _that = this;
 switch (_that) {
 case _ThemeState():
-return $default(_that.isDarkMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
+return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -201,10 +201,10 @@ return $default(_that.isDarkMode,_that.scheme,_that.flexSchemeVisualDensity,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( bool isDarkMode,  FlexScheme scheme,  VisualDensity flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ThemeMode themeMode,  FlexScheme scheme,  VisualDensity flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,) {final _that = this;
 switch (_that) {
 case _ThemeState() when $default != null:
-return $default(_that.isDarkMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
+return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
   return null;
 
 }
@@ -216,10 +216,10 @@ return $default(_that.isDarkMode,_that.scheme,_that.flexSchemeVisualDensity,_tha
 
 
 class _ThemeState extends ThemeState {
-  const _ThemeState({this.isDarkMode = true, this.scheme = FlexScheme.blackWhite, this.flexSchemeVisualDensity = VisualDensity.standard, this.trueBlack = false, this.denseTextFields = true}): super._();
+  const _ThemeState({this.themeMode = ThemeMode.dark, this.scheme = FlexScheme.blackWhite, this.flexSchemeVisualDensity = VisualDensity.standard, this.trueBlack = false, this.denseTextFields = true}): super._();
   
 
-@override@JsonKey() final  bool isDarkMode;
+@override@JsonKey() final  ThemeMode themeMode;
 @override@JsonKey() final  FlexScheme scheme;
 @override@JsonKey() final  VisualDensity flexSchemeVisualDensity;
 @override@JsonKey() final  bool trueBlack;
@@ -235,18 +235,18 @@ _$ThemeStateCopyWith<_ThemeState> get copyWith => __$ThemeStateCopyWithImpl<_The
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ThemeState&&(identical(other.isDarkMode, isDarkMode) || other.isDarkMode == isDarkMode)&&(identical(other.scheme, scheme) || other.scheme == scheme)&&(identical(other.flexSchemeVisualDensity, flexSchemeVisualDensity) || other.flexSchemeVisualDensity == flexSchemeVisualDensity)&&(identical(other.trueBlack, trueBlack) || other.trueBlack == trueBlack)&&(identical(other.denseTextFields, denseTextFields) || other.denseTextFields == denseTextFields));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ThemeState&&(identical(other.themeMode, themeMode) || other.themeMode == themeMode)&&(identical(other.scheme, scheme) || other.scheme == scheme)&&(identical(other.flexSchemeVisualDensity, flexSchemeVisualDensity) || other.flexSchemeVisualDensity == flexSchemeVisualDensity)&&(identical(other.trueBlack, trueBlack) || other.trueBlack == trueBlack)&&(identical(other.denseTextFields, denseTextFields) || other.denseTextFields == denseTextFields));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,isDarkMode,scheme,flexSchemeVisualDensity,trueBlack,denseTextFields);
+    return Object.hash(runtimeType,themeMode,scheme,flexSchemeVisualDensity,trueBlack,denseTextFields);
 }
 
 @override
 String toString() {
-    return 'ThemeState(isDarkMode: $isDarkMode, scheme: $scheme, flexSchemeVisualDensity: $flexSchemeVisualDensity, trueBlack: $trueBlack, denseTextFields: $denseTextFields)';
+    return 'ThemeState(themeMode: $themeMode, scheme: $scheme, flexSchemeVisualDensity: $flexSchemeVisualDensity, trueBlack: $trueBlack, denseTextFields: $denseTextFields)';
 }
 
 
@@ -257,7 +257,7 @@ abstract mixin class _$ThemeStateCopyWith<$Res> implements $ThemeStateCopyWith<$
   factory _$ThemeStateCopyWith(_ThemeState value, $Res Function(_ThemeState) _then) = __$ThemeStateCopyWithImpl;
 @override @useResult
 $Res call({
- bool isDarkMode, FlexScheme scheme, VisualDensity flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
+ ThemeMode themeMode, FlexScheme scheme, VisualDensity flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
 });
 
 
@@ -274,10 +274,10 @@ class __$ThemeStateCopyWithImpl<$Res>
 
 /// Create a copy of ThemeState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? isDarkMode = null,Object? scheme = null,Object? flexSchemeVisualDensity = null,Object? trueBlack = null,Object? denseTextFields = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? themeMode = null,Object? scheme = null,Object? flexSchemeVisualDensity = null,Object? trueBlack = null,Object? denseTextFields = null,}) {
   return _then(_ThemeState(
-isDarkMode: null == isDarkMode ? _self.isDarkMode : isDarkMode // ignore: cast_nullable_to_non_nullable
-as bool,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
+themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
+as ThemeMode,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
 as FlexScheme,flexSchemeVisualDensity: null == flexSchemeVisualDensity ? _self.flexSchemeVisualDensity : flexSchemeVisualDensity // ignore: cast_nullable_to_non_nullable
 as VisualDensity,trueBlack: null == trueBlack ? _self.trueBlack : trueBlack // ignore: cast_nullable_to_non_nullable
 as bool,denseTextFields: null == denseTextFields ? _self.denseTextFields : denseTextFields // ignore: cast_nullable_to_non_nullable
