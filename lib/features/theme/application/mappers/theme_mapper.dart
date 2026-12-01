@@ -5,8 +5,8 @@ import 'package:reforge/features/theme/presentation/cubit/theme_state.dart';
 
 ThemeModel fromThemeState(ThemeState state) {
   return ThemeModel(
-    themeMode: state.themeMode.index,
-    scheme: state.scheme.index,
+    themeMode: state.themeMode.name,
+    scheme: state.scheme.name,
     flexSchemeVisualDensity: switch (state.flexSchemeVisualDensity) {
       VisualDensity.standard => VisualDensityType.standard,
       VisualDensity.compact => VisualDensityType.compact,
@@ -24,8 +24,14 @@ ThemeModel fromThemeState(ThemeState state) {
 
 ThemeState toThemeState(ThemeModel model) {
   return ThemeState(
-    themeMode: ThemeMode.values[model.themeMode],
-    scheme: FlexScheme.values[model.scheme],
+    themeMode: ThemeMode.values.firstWhere(
+      (value) => value.name == model.themeMode,
+      orElse: () => ThemeMode.system,
+    ),
+    scheme: FlexScheme.values.firstWhere(
+      (value) => value.name == model.scheme,
+      orElse: () => FlexScheme.blackWhite,
+    ),
     flexSchemeVisualDensity: switch (model.flexSchemeVisualDensity) {
       VisualDensityType.standard => VisualDensity.standard,
       VisualDensityType.compact => VisualDensity.compact,

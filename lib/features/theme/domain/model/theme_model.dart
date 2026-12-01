@@ -5,8 +5,8 @@ part 'gen/theme_model.freezed.dart';
 @freezed
 abstract class ThemeModel with _$ThemeModel {
   const factory ThemeModel({
-    @Default(0) int themeMode,
-    @Default(52) int scheme,
+    @Default('system') String themeMode,
+    @Default('blackWhite') String scheme,
     @Default(VisualDensityType.standard)
     VisualDensityType flexSchemeVisualDensity,
     @Default(false) bool trueBlack,
