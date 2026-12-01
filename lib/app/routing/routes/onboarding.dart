@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reforge/app/route/router.dart';
+import 'package:reforge/app/routing/app_router.dart';
 
 class OnboardingRoute extends AppRoute {
   @override

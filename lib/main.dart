@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/di/injector.dart';
-import 'package:reforge/shared/features/theme/presentation/cubit/theme_cubit.dart';
+import 'package:reforge/features/theme/presentation/cubit/theme_cubit.dart';
 
 import 'app/app.dart';
 

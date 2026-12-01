@@ -12,8 +12,8 @@
 
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:reforge/shared/features/theme/presentation/cubit/theme_cubit.dart'
-    as _i926;
+import 'package:reforge/features/theme/presentation/cubit/theme_cubit.dart'
+    as _i803;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -22,7 +22,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
-    gh.factory<_i926.ThemeCubit>(() => _i926.ThemeCubit());
+    gh.factory<_i803.ThemeCubit>(() => _i803.ThemeCubit());
     return this;
   }
 }

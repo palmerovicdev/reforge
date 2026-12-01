@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ThemeModel {
 
- ThemeMode get themeMode; FlexScheme get scheme; VisualDensityType get flexSchemeVisualDensity; bool get trueBlack; bool get denseTextFields;
+ int get themeMode; int get scheme; VisualDensityType get flexSchemeVisualDensity; bool get trueBlack; bool get denseTextFields;
 /// Create a copy of ThemeModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,7 +51,7 @@ abstract mixin class $ThemeModelCopyWith<$Res>  {
   factory $ThemeModelCopyWith(ThemeModel value, $Res Function(ThemeModel) _then) = _$ThemeModelCopyWithImpl;
 @useResult
 $Res call({
- ThemeMode themeMode, FlexScheme scheme, VisualDensityType flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
+ int themeMode, int scheme, VisualDensityType flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
 });
 
 
@@ -71,8 +71,8 @@ class _$ThemeModelCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? themeMode = null,Object? scheme = null,Object? flexSchemeVisualDensity = null,Object? trueBlack = null,Object? denseTextFields = null,}) {
   return _then(ThemeModel(
 themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
-as ThemeMode,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
-as FlexScheme,flexSchemeVisualDensity: null == flexSchemeVisualDensity ? _self.flexSchemeVisualDensity : flexSchemeVisualDensity // ignore: cast_nullable_to_non_nullable
+as int,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
+as int,flexSchemeVisualDensity: null == flexSchemeVisualDensity ? _self.flexSchemeVisualDensity : flexSchemeVisualDensity // ignore: cast_nullable_to_non_nullable
 as VisualDensityType,trueBlack: null == trueBlack ? _self.trueBlack : trueBlack // ignore: cast_nullable_to_non_nullable
 as bool,denseTextFields: null == denseTextFields ? _self.denseTextFields : denseTextFields // ignore: cast_nullable_to_non_nullable
 as bool,
@@ -160,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ThemeMode themeMode,  FlexScheme scheme,  VisualDensityType flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int themeMode,  int scheme,  VisualDensityType flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ThemeModel() when $default != null:
 return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
@@ -181,7 +181,7 @@ return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ThemeMode themeMode,  FlexScheme scheme,  VisualDensityType flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int themeMode,  int scheme,  VisualDensityType flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)  $default,) {final _that = this;
 switch (_that) {
 case _ThemeModel():
 return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
@@ -201,7 +201,7 @@ return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ThemeMode themeMode,  FlexScheme scheme,  VisualDensityType flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int themeMode,  int scheme,  VisualDensityType flexSchemeVisualDensity,  bool trueBlack,  bool denseTextFields)?  $default,) {final _that = this;
 switch (_that) {
 case _ThemeModel() when $default != null:
 return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that.trueBlack,_that.denseTextFields);case _:
@@ -216,11 +216,11 @@ return $default(_that.themeMode,_that.scheme,_that.flexSchemeVisualDensity,_that
 
 
 class _ThemeModel implements ThemeModel {
-  const _ThemeModel({this.themeMode = ThemeMode.system, this.scheme = FlexScheme.blackWhite, this.flexSchemeVisualDensity = VisualDensityType.standard, this.trueBlack = false, this.denseTextFields = true});
+  const _ThemeModel({this.themeMode = 0, this.scheme = 52, this.flexSchemeVisualDensity = VisualDensityType.standard, this.trueBlack = false, this.denseTextFields = true});
   
 
-@override@JsonKey() final  ThemeMode themeMode;
-@override@JsonKey() final  FlexScheme scheme;
+@override@JsonKey() final  int themeMode;
+@override@JsonKey() final  int scheme;
 @override@JsonKey() final  VisualDensityType flexSchemeVisualDensity;
 @override@JsonKey() final  bool trueBlack;
 @override@JsonKey() final  bool denseTextFields;
@@ -257,7 +257,7 @@ abstract mixin class _$ThemeModelCopyWith<$Res> implements $ThemeModelCopyWith<$
   factory _$ThemeModelCopyWith(_ThemeModel value, $Res Function(_ThemeModel) _then) = __$ThemeModelCopyWithImpl;
 @override @useResult
 $Res call({
- ThemeMode themeMode, FlexScheme scheme, VisualDensityType flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
+ int themeMode, int scheme, VisualDensityType flexSchemeVisualDensity, bool trueBlack, bool denseTextFields
 });
 
 
@@ -277,8 +277,8 @@ class __$ThemeModelCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? themeMode = null,Object? scheme = null,Object? flexSchemeVisualDensity = null,Object? trueBlack = null,Object? denseTextFields = null,}) {
   return _then(_ThemeModel(
 themeMode: null == themeMode ? _self.themeMode : themeMode // ignore: cast_nullable_to_non_nullable
-as ThemeMode,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
-as FlexScheme,flexSchemeVisualDensity: null == flexSchemeVisualDensity ? _self.flexSchemeVisualDensity : flexSchemeVisualDensity // ignore: cast_nullable_to_non_nullable
+as int,scheme: null == scheme ? _self.scheme : scheme // ignore: cast_nullable_to_non_nullable
+as int,flexSchemeVisualDensity: null == flexSchemeVisualDensity ? _self.flexSchemeVisualDensity : flexSchemeVisualDensity // ignore: cast_nullable_to_non_nullable
 as VisualDensityType,trueBlack: null == trueBlack ? _self.trueBlack : trueBlack // ignore: cast_nullable_to_non_nullable
 as bool,denseTextFields: null == denseTextFields ? _self.denseTextFields : denseTextFields // ignore: cast_nullable_to_non_nullable
 as bool,
