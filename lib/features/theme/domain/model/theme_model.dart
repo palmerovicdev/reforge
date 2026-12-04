@@ -1,17 +1,18 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
 
-part 'gen/theme_model.freezed.dart';
+final class ThemeModel {
+  const ThemeModel({
+    this.themeMode = 'system',
+    this.scheme = 'blackWhite',
+    this.flexSchemeVisualDensity = VisualDensityType.standard,
+    this.trueBlack = false,
+    this.denseTextFields = true,
+  });
 
-@freezed
-abstract class ThemeModel with _$ThemeModel {
-  const factory ThemeModel({
-    @Default('system') String themeMode,
-    @Default('blackWhite') String scheme,
-    @Default(VisualDensityType.standard)
-    VisualDensityType flexSchemeVisualDensity,
-    @Default(false) bool trueBlack,
-    @Default(true) bool denseTextFields,
-  }) = _ThemeModel;
+  final String themeMode;
+  final String scheme;
+  final VisualDensityType flexSchemeVisualDensity;
+  final bool trueBlack;
+  final bool denseTextFields;
 }
 
 enum VisualDensityType {

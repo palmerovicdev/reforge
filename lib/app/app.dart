@@ -1,10 +1,10 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reforge/core/l10n/app_localizations.dart';
 import 'package:reforge/features/theme/presentation/cubit/theme_cubit.dart';
 import 'package:reforge/features/theme/presentation/cubit/theme_state.dart';
 
-import 'l10n/app_localizations.dart';
 import 'routing/app_router.dart';
 
 class App extends StatelessWidget {
