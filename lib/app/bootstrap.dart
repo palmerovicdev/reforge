@@ -1,6 +1,5 @@
 import 'package:flutter/widgets.dart';
 import 'package:reforge/app/di/injector.dart';
-import 'package:reforge/core/database/app_database.dart';
 
 Future<void> bootstrap() async {
 
@@ -9,6 +8,4 @@ Future<void> bootstrap() async {
   // 1. Configure dependency injection
   configureDependencyInjection();
 
-  // 2. Initialize database
-  getIt.registerSingleton(AppDatabase());
 }

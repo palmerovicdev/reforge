@@ -4,40 +4,42 @@ part of 'app_database.dart';
 
 // ignore_for_file: type=lint
 class $ThemeTableTable extends ThemeTable
-    with TableInfo<$ThemeTableTable, ThemeModel> {
+    with TableInfo<$ThemeTableTable, ThemeTableData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $ThemeTableTable(this.attachedDatabase, [this._alias]);
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
     'id',
     aliasedName,
     false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _themeModeMeta = const VerificationMeta(
-    'themeMode',
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
   );
   @override
-  late final GeneratedColumn<String> themeMode = GeneratedColumn<String>(
-    'theme_mode',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _schemeMeta = const VerificationMeta('scheme');
+  late final GeneratedColumnWithTypeConverter<ThemeMode, String> themeMode =
+      GeneratedColumn<String>(
+        'theme_mode',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<ThemeMode>($ThemeTableTable.$converterthemeMode);
   @override
-  late final GeneratedColumn<String> scheme = GeneratedColumn<String>(
-    'scheme',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
+  late final GeneratedColumnWithTypeConverter<FlexScheme, String> scheme =
+      GeneratedColumn<String>(
+        'scheme',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<FlexScheme>($ThemeTableTable.$converterscheme);
   @override
   late final GeneratedColumnWithTypeConverter<VisualDensityType, String>
   flexSchemeVisualDensity =
@@ -94,31 +96,13 @@ class $ThemeTableTable extends ThemeTable
   static const String $name = 'theme_table';
   @override
   VerificationContext validateIntegrity(
-    Insertable<ThemeModel> instance, {
+    Insertable<ThemeTableData> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    } else if (isInserting) {
-      context.missing(_idMeta);
-    }
-    if (data.containsKey('theme_mode')) {
-      context.handle(
-        _themeModeMeta,
-        themeMode.isAcceptableOrUnknown(data['theme_mode']!, _themeModeMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_themeModeMeta);
-    }
-    if (data.containsKey('scheme')) {
-      context.handle(
-        _schemeMeta,
-        scheme.isAcceptableOrUnknown(data['scheme']!, _schemeMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_schemeMeta);
     }
     if (data.containsKey('true_black')) {
       context.handle(
@@ -145,21 +129,25 @@ class $ThemeTableTable extends ThemeTable
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ThemeModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ThemeTableData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ThemeModel(
+    return ThemeTableData(
       id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
+        DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
-      themeMode: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}theme_mode'],
-      )!,
-      scheme: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}scheme'],
-      )!,
+      themeMode: $ThemeTableTable.$converterthemeMode.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}theme_mode'],
+        )!,
+      ),
+      scheme: $ThemeTableTable.$converterscheme.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}scheme'],
+        )!,
+      ),
       flexSchemeVisualDensity: $ThemeTableTable
           .$converterflexSchemeVisualDensity
           .fromSql(
@@ -184,19 +172,182 @@ class $ThemeTableTable extends ThemeTable
     return $ThemeTableTable(attachedDatabase, alias);
   }
 
+  static JsonTypeConverter2<ThemeMode, String, String> $converterthemeMode =
+      const EnumNameConverter<ThemeMode>(ThemeMode.values);
+  static JsonTypeConverter2<FlexScheme, String, String> $converterscheme =
+      const EnumNameConverter<FlexScheme>(FlexScheme.values);
   static JsonTypeConverter2<VisualDensityType, String, String>
   $converterflexSchemeVisualDensity =
       const EnumNameConverter<VisualDensityType>(VisualDensityType.values);
 }
 
-class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
-  final Value<String> id;
-  final Value<String> themeMode;
-  final Value<String> scheme;
+class ThemeTableData extends DataClass implements Insertable<ThemeTableData> {
+  final int id;
+  final ThemeMode themeMode;
+  final FlexScheme scheme;
+  final VisualDensityType flexSchemeVisualDensity;
+  final bool trueBlack;
+  final bool denseTextFields;
+  const ThemeTableData({
+    required this.id,
+    required this.themeMode,
+    required this.scheme,
+    required this.flexSchemeVisualDensity,
+    required this.trueBlack,
+    required this.denseTextFields,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    {
+      map['theme_mode'] = Variable<String>(
+        $ThemeTableTable.$converterthemeMode.toSql(themeMode),
+      );
+    }
+    {
+      map['scheme'] = Variable<String>(
+        $ThemeTableTable.$converterscheme.toSql(scheme),
+      );
+    }
+    {
+      map['flex_scheme_visual_density'] = Variable<String>(
+        $ThemeTableTable.$converterflexSchemeVisualDensity.toSql(
+          flexSchemeVisualDensity,
+        ),
+      );
+    }
+    map['true_black'] = Variable<bool>(trueBlack);
+    map['dense_text_fields'] = Variable<bool>(denseTextFields);
+    return map;
+  }
+
+  ThemeTableCompanion toCompanion(bool nullToAbsent) {
+    return ThemeTableCompanion(
+      id: Value(id),
+      themeMode: Value(themeMode),
+      scheme: Value(scheme),
+      flexSchemeVisualDensity: Value(flexSchemeVisualDensity),
+      trueBlack: Value(trueBlack),
+      denseTextFields: Value(denseTextFields),
+    );
+  }
+
+  factory ThemeTableData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ThemeTableData(
+      id: serializer.fromJson<int>(json['id']),
+      themeMode: $ThemeTableTable.$converterthemeMode.fromJson(
+        serializer.fromJson<String>(json['themeMode']),
+      ),
+      scheme: $ThemeTableTable.$converterscheme.fromJson(
+        serializer.fromJson<String>(json['scheme']),
+      ),
+      flexSchemeVisualDensity: $ThemeTableTable
+          .$converterflexSchemeVisualDensity
+          .fromJson(
+            serializer.fromJson<String>(json['flexSchemeVisualDensity']),
+          ),
+      trueBlack: serializer.fromJson<bool>(json['trueBlack']),
+      denseTextFields: serializer.fromJson<bool>(json['denseTextFields']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'themeMode': serializer.toJson<String>(
+        $ThemeTableTable.$converterthemeMode.toJson(themeMode),
+      ),
+      'scheme': serializer.toJson<String>(
+        $ThemeTableTable.$converterscheme.toJson(scheme),
+      ),
+      'flexSchemeVisualDensity': serializer.toJson<String>(
+        $ThemeTableTable.$converterflexSchemeVisualDensity.toJson(
+          flexSchemeVisualDensity,
+        ),
+      ),
+      'trueBlack': serializer.toJson<bool>(trueBlack),
+      'denseTextFields': serializer.toJson<bool>(denseTextFields),
+    };
+  }
+
+  ThemeTableData copyWith({
+    int? id,
+    ThemeMode? themeMode,
+    FlexScheme? scheme,
+    VisualDensityType? flexSchemeVisualDensity,
+    bool? trueBlack,
+    bool? denseTextFields,
+  }) => ThemeTableData(
+    id: id ?? this.id,
+    themeMode: themeMode ?? this.themeMode,
+    scheme: scheme ?? this.scheme,
+    flexSchemeVisualDensity:
+        flexSchemeVisualDensity ?? this.flexSchemeVisualDensity,
+    trueBlack: trueBlack ?? this.trueBlack,
+    denseTextFields: denseTextFields ?? this.denseTextFields,
+  );
+  ThemeTableData copyWithCompanion(ThemeTableCompanion data) {
+    return ThemeTableData(
+      id: data.id.present ? data.id.value : this.id,
+      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
+      scheme: data.scheme.present ? data.scheme.value : this.scheme,
+      flexSchemeVisualDensity: data.flexSchemeVisualDensity.present
+          ? data.flexSchemeVisualDensity.value
+          : this.flexSchemeVisualDensity,
+      trueBlack: data.trueBlack.present ? data.trueBlack.value : this.trueBlack,
+      denseTextFields: data.denseTextFields.present
+          ? data.denseTextFields.value
+          : this.denseTextFields,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ThemeTableData(')
+          ..write('id: $id, ')
+          ..write('themeMode: $themeMode, ')
+          ..write('scheme: $scheme, ')
+          ..write('flexSchemeVisualDensity: $flexSchemeVisualDensity, ')
+          ..write('trueBlack: $trueBlack, ')
+          ..write('denseTextFields: $denseTextFields')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    themeMode,
+    scheme,
+    flexSchemeVisualDensity,
+    trueBlack,
+    denseTextFields,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ThemeTableData &&
+          other.id == this.id &&
+          other.themeMode == this.themeMode &&
+          other.scheme == this.scheme &&
+          other.flexSchemeVisualDensity == this.flexSchemeVisualDensity &&
+          other.trueBlack == this.trueBlack &&
+          other.denseTextFields == this.denseTextFields);
+}
+
+class ThemeTableCompanion extends UpdateCompanion<ThemeTableData> {
+  final Value<int> id;
+  final Value<ThemeMode> themeMode;
+  final Value<FlexScheme> scheme;
   final Value<VisualDensityType> flexSchemeVisualDensity;
   final Value<bool> trueBlack;
   final Value<bool> denseTextFields;
-  final Value<int> rowid;
   const ThemeTableCompanion({
     this.id = const Value.absent(),
     this.themeMode = const Value.absent(),
@@ -204,30 +355,26 @@ class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
     this.flexSchemeVisualDensity = const Value.absent(),
     this.trueBlack = const Value.absent(),
     this.denseTextFields = const Value.absent(),
-    this.rowid = const Value.absent(),
   });
   ThemeTableCompanion.insert({
-    required String id,
-    required String themeMode,
-    required String scheme,
+    this.id = const Value.absent(),
+    required ThemeMode themeMode,
+    required FlexScheme scheme,
     required VisualDensityType flexSchemeVisualDensity,
     required bool trueBlack,
     required bool denseTextFields,
-    this.rowid = const Value.absent(),
-  }) : id = Value(id),
-       themeMode = Value(themeMode),
+  }) : themeMode = Value(themeMode),
        scheme = Value(scheme),
        flexSchemeVisualDensity = Value(flexSchemeVisualDensity),
        trueBlack = Value(trueBlack),
        denseTextFields = Value(denseTextFields);
-  static Insertable<ThemeModel> custom({
-    Expression<String>? id,
+  static Insertable<ThemeTableData> custom({
+    Expression<int>? id,
     Expression<String>? themeMode,
     Expression<String>? scheme,
     Expression<String>? flexSchemeVisualDensity,
     Expression<bool>? trueBlack,
     Expression<bool>? denseTextFields,
-    Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
@@ -237,18 +384,16 @@ class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
         'flex_scheme_visual_density': flexSchemeVisualDensity,
       if (trueBlack != null) 'true_black': trueBlack,
       if (denseTextFields != null) 'dense_text_fields': denseTextFields,
-      if (rowid != null) 'rowid': rowid,
     });
   }
 
   ThemeTableCompanion copyWith({
-    Value<String>? id,
-    Value<String>? themeMode,
-    Value<String>? scheme,
+    Value<int>? id,
+    Value<ThemeMode>? themeMode,
+    Value<FlexScheme>? scheme,
     Value<VisualDensityType>? flexSchemeVisualDensity,
     Value<bool>? trueBlack,
     Value<bool>? denseTextFields,
-    Value<int>? rowid,
   }) {
     return ThemeTableCompanion(
       id: id ?? this.id,
@@ -258,7 +403,6 @@ class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
           flexSchemeVisualDensity ?? this.flexSchemeVisualDensity,
       trueBlack: trueBlack ?? this.trueBlack,
       denseTextFields: denseTextFields ?? this.denseTextFields,
-      rowid: rowid ?? this.rowid,
     );
   }
 
@@ -266,13 +410,17 @@ class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     if (id.present) {
-      map['id'] = Variable<String>(id.value);
+      map['id'] = Variable<int>(id.value);
     }
     if (themeMode.present) {
-      map['theme_mode'] = Variable<String>(themeMode.value);
+      map['theme_mode'] = Variable<String>(
+        $ThemeTableTable.$converterthemeMode.toSql(themeMode.value),
+      );
     }
     if (scheme.present) {
-      map['scheme'] = Variable<String>(scheme.value);
+      map['scheme'] = Variable<String>(
+        $ThemeTableTable.$converterscheme.toSql(scheme.value),
+      );
     }
     if (flexSchemeVisualDensity.present) {
       map['flex_scheme_visual_density'] = Variable<String>(
@@ -287,9 +435,6 @@ class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
     if (denseTextFields.present) {
       map['dense_text_fields'] = Variable<bool>(denseTextFields.value);
     }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
     return map;
   }
 
@@ -301,8 +446,7 @@ class ThemeTableCompanion extends UpdateCompanion<ThemeModel> {
           ..write('scheme: $scheme, ')
           ..write('flexSchemeVisualDensity: $flexSchemeVisualDensity, ')
           ..write('trueBlack: $trueBlack, ')
-          ..write('denseTextFields: $denseTextFields, ')
-          ..write('rowid: $rowid')
+          ..write('denseTextFields: $denseTextFields')
           ..write(')'))
         .toString();
   }
@@ -320,22 +464,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
 }
 
 typedef $$ThemeTableTableCreateCompanionBuilder = ThemeTableCompanion Function({
-  required String id,
-  required String themeMode,
-  required String scheme,
+  Value<int> id,
+  required ThemeMode themeMode,
+  required FlexScheme scheme,
   required VisualDensityType flexSchemeVisualDensity,
   required bool trueBlack,
   required bool denseTextFields,
-  Value<int> rowid,
 });
 typedef $$ThemeTableTableUpdateCompanionBuilder = ThemeTableCompanion Function({
-  Value<String> id,
-  Value<String> themeMode,
-  Value<String> scheme,
+  Value<int> id,
+  Value<ThemeMode> themeMode,
+  Value<FlexScheme> scheme,
   Value<VisualDensityType> flexSchemeVisualDensity,
   Value<bool> trueBlack,
   Value<bool> denseTextFields,
-  Value<int> rowid,
 });
 
 class $$ThemeTableTableFilterComposer
@@ -347,20 +489,22 @@ class $$ThemeTableTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get id => $composableBuilder(
+  ColumnFilters<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get themeMode => $composableBuilder(
-    column: $table.themeMode,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnWithTypeConverterFilters<ThemeMode, ThemeMode, String> get themeMode =>
+      $composableBuilder(
+        column: $table.themeMode,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
 
-  ColumnFilters<String> get scheme => $composableBuilder(
-    column: $table.scheme,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnWithTypeConverterFilters<FlexScheme, FlexScheme, String> get scheme =>
+      $composableBuilder(
+        column: $table.scheme,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
 
   ColumnWithTypeConverterFilters<VisualDensityType, VisualDensityType, String>
   get flexSchemeVisualDensity => $composableBuilder(
@@ -388,7 +532,7 @@ class $$ThemeTableTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get id => $composableBuilder(
+  ColumnOrderings<int> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
   );
@@ -428,13 +572,13 @@ class $$ThemeTableTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<String> get id =>
+  GeneratedColumn<int> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<String> get themeMode =>
+  GeneratedColumnWithTypeConverter<ThemeMode, String> get themeMode =>
       $composableBuilder(column: $table.themeMode, builder: (column) => column);
 
-  GeneratedColumn<String> get scheme =>
+  GeneratedColumnWithTypeConverter<FlexScheme, String> get scheme =>
       $composableBuilder(column: $table.scheme, builder: (column) => column);
 
   GeneratedColumnWithTypeConverter<VisualDensityType, String>
@@ -457,17 +601,17 @@ class $$ThemeTableTableTableManager
         RootTableManager<
           _$AppDatabase,
           $ThemeTableTable,
-          ThemeModel,
+          ThemeTableData,
           $$ThemeTableTableFilterComposer,
           $$ThemeTableTableOrderingComposer,
           $$ThemeTableTableAnnotationComposer,
           $$ThemeTableTableCreateCompanionBuilder,
           $$ThemeTableTableUpdateCompanionBuilder,
           (
-            ThemeModel,
-            BaseReferences<_$AppDatabase, $ThemeTableTable, ThemeModel>,
+            ThemeTableData,
+            BaseReferences<_$AppDatabase, $ThemeTableTable, ThemeTableData>,
           ),
-          ThemeModel,
+          ThemeTableData,
           PrefetchHooks Function()
         > {
   $$ThemeTableTableTableManager(_$AppDatabase db, $ThemeTableTable table)
@@ -483,14 +627,13 @@ class $$ThemeTableTableTableManager
               $$ThemeTableTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
-                Value<String> id = const Value.absent(),
-                Value<String> themeMode = const Value.absent(),
-                Value<String> scheme = const Value.absent(),
+                Value<int> id = const Value.absent(),
+                Value<ThemeMode> themeMode = const Value.absent(),
+                Value<FlexScheme> scheme = const Value.absent(),
                 Value<VisualDensityType> flexSchemeVisualDensity =
                     const Value.absent(),
                 Value<bool> trueBlack = const Value.absent(),
                 Value<bool> denseTextFields = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
               }) => ThemeTableCompanion(
                 id: id,
                 themeMode: themeMode,
@@ -498,17 +641,15 @@ class $$ThemeTableTableTableManager
                 flexSchemeVisualDensity: flexSchemeVisualDensity,
                 trueBlack: trueBlack,
                 denseTextFields: denseTextFields,
-                rowid: rowid,
               ),
           createCompanionCallback:
               ({
-                required String id,
-                required String themeMode,
-                required String scheme,
+                Value<int> id = const Value.absent(),
+                required ThemeMode themeMode,
+                required FlexScheme scheme,
                 required VisualDensityType flexSchemeVisualDensity,
                 required bool trueBlack,
                 required bool denseTextFields,
-                Value<int> rowid = const Value.absent(),
               }) => ThemeTableCompanion.insert(
                 id: id,
                 themeMode: themeMode,
@@ -516,17 +657,16 @@ class $$ThemeTableTableTableManager
                 flexSchemeVisualDensity: flexSchemeVisualDensity,
                 trueBlack: trueBlack,
                 denseTextFields: denseTextFields,
-                rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$ThemeTableTable, ThemeModel>(table),
-                  BaseReferences<_$AppDatabase, $ThemeTableTable, ThemeModel>(
-                    db,
-                    table,
-                    e,
-                  ),
+                  e.readTable<$ThemeTableTable, ThemeTableData>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ThemeTableTable,
+                    ThemeTableData
+                  >(db, table, e),
                 ),
               )
               .toList(),
@@ -539,14 +679,17 @@ typedef $$ThemeTableTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $ThemeTableTable,
-      ThemeModel,
+      ThemeTableData,
       $$ThemeTableTableFilterComposer,
       $$ThemeTableTableOrderingComposer,
       $$ThemeTableTableAnnotationComposer,
       $$ThemeTableTableCreateCompanionBuilder,
       $$ThemeTableTableUpdateCompanionBuilder,
-      (ThemeModel, BaseReferences<_$AppDatabase, $ThemeTableTable, ThemeModel>),
-      ThemeModel,
+      (
+        ThemeTableData,
+        BaseReferences<_$AppDatabase, $ThemeTableTable, ThemeTableData>,
+      ),
+      ThemeTableData,
       PrefetchHooks Function()
     >;
 
