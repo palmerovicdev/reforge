@@ -1,9 +1,9 @@
 import 'package:drift/drift.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
-import 'package:material_ui/material_ui.dart' hide Table;
+import 'package:material_ui/material_ui.dart' hide Table, Column;
 
-class ThemeTable extends Table {
-  IntColumn get id => integer().autoIncrement()();
+class ThemeEntity extends Table {
+  IntColumn get id => integer()();
 
   TextColumn get themeMode => textEnum<ThemeMode>()();
 
@@ -14,6 +14,9 @@ class ThemeTable extends Table {
   BoolColumn get trueBlack => boolean()();
 
   BoolColumn get denseTextFields => boolean()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }
 
 enum VisualDensityType {
@@ -32,7 +35,7 @@ enum VisualDensityType {
 
   const VisualDensityType(this.density);
 
-  VisualDensityType fromDensity(VisualDensity density) =>
+  static VisualDensityType fromDensity(VisualDensity density) =>
       VisualDensityType.values.firstWhere(
         (element) => element.density == density,
         orElse: () => VisualDensityType.system,
