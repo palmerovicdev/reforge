@@ -1,10 +1,11 @@
 targets:
   $default:
     builders:
-      freezed:
+      drift_dev:
         options:
-          build_extensions:
-            '^lib/{{dir}}/{{file}}.dart': 'lib/{{dir}}/gen/{{file}}.freezed.dart'
+          databases:
+            app_database: lib/core/database/app_database.dart
+          schema_dir: lib/core/database/schemas
       injectable_generator:injectable_builder:
         options:
           auto_register: true
