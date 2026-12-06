@@ -11,10 +11,10 @@ class ThemeRepositoryImpl implements ThemeRepository {
   final AppDatabase _db;
 
   @override
-  Future<ThemeModel?> getTheme() {
+  Stream<ThemeModel> watchTheme() {
     return (_db.select(
       _db.themeEntity,
-    )).getSingleOrNull();
+    )).watchSingle();
   }
 
   @override
