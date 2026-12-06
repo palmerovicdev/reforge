@@ -25,15 +25,31 @@ class HomeRoute extends AppRoute {
           title: const Text('Home'),
         ),
         body: Container(),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            var mode = ThemeMode
-                .values[(st.themeMode.index + 1) % ThemeMode.values.length];
-            context.read<ThemeCubit>().changeTheme(
-              st.copyWith(themeMode: mode),
-            );
-          },
-          child: const Icon(Icons.add),
+        floatingActionButton: Row(
+          spacing: 8,
+          children: [
+            FloatingActionButton(
+              onPressed: () {
+                var mode = ThemeMode
+                    .values[(st.themeMode.index + 1) % ThemeMode.values.length];
+                context.read<ThemeCubit>().changeTheme(
+                  st.copyWith(themeMode: mode),
+                );
+              },
+              child: const Icon(Icons.add),
+            ),
+            FloatingActionButton(
+              onPressed: () {
+                var mode = ThemeMode
+                    .values[(st.themeMode.index + 1) % ThemeMode.values.length];
+                context.read<ThemeCubit>().changeTheme(
+                  st.copyWith(themeMode: mode),
+                  shouldSync: true,
+                );
+              },
+              child: const Icon(Icons.save),
+            ),
+          ],
         ),
       ),
     );

@@ -1,22 +1,37 @@
+import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
 import 'package:reforge/core/database/app_database.dart';
+import 'package:reforge/features/theme/domain/model/theme_model.dart';
 import 'package:reforge/features/theme/domain/repository/theme_repository.dart';
 
-@singleton
+@Singleton(as: ThemeRepository)
 class ThemeRepositoryImpl implements ThemeRepository {
   const ThemeRepositoryImpl(this._db);
 
   final AppDatabase _db;
 
   @override
-  Future<ThemeEntityData?> getTheme() {
+  Future<ThemeModel?> getTheme() {
     return (_db.select(
       _db.themeEntity,
     )).getSingleOrNull();
   }
 
   @override
-  Future<int> setTheme(ThemeEntityData theme) {
-    return _db.into(_db.themeEntity).insertOnConflictUpdate(theme);
+  Future<int> setTheme(ThemeModel theme) {
+    return _db
+        .into(
+          _db.themeEntity,
+        )
+        .insertOnConflictUpdate(
+          ThemeEntityCompanion.insert(
+            themeMode: theme.themeMode,
+            scheme: theme.scheme,
+            flexSchemeVisualDensity: theme.flexSchemeVisualDensity,
+            trueBlack: theme.trueBlack,
+            denseTextFields: theme.denseTextFields,
+            id: Value(theme.id),
+          ),
+        );
   }
 }

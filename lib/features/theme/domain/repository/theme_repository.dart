@@ -1,6 +1,6 @@
-import 'package:reforge/core/database/app_database.dart';
+import 'package:reforge/features/theme/domain/model/theme_model.dart';
 
 abstract class ThemeRepository {
-  Future<ThemeEntityData?> getTheme();
-  Future<int> setTheme(ThemeEntityData theme);
+  Future<ThemeModel?> getTheme();
+  Future<int> setTheme(ThemeModel theme);
 }

@@ -2,15 +2,16 @@ import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reforge/core/constants/theme.dart';
 
 @CopyWith()
 final class ThemeState with Equatable {
   const ThemeState({
-    this.themeMode = ThemeMode.dark,
-    this.scheme = FlexScheme.blackWhite,
-    this.flexSchemeVisualDensity = VisualDensity.standard,
-    this.trueBlack = false,
-    this.denseTextFields = true,
+    this.themeMode = kThemeMode,
+    this.scheme = kThemeScheme,
+    this.flexSchemeVisualDensity = kThemeVisualDensity,
+    this.trueBlack = kThemeTrueBlack,
+    this.denseTextFields = kThemeDenseTextFields,
   });
 
   final ThemeMode themeMode;

@@ -4,7 +4,7 @@ part of 'app_database.dart';
 
 // ignore_for_file: type=lint
 class $ThemeEntityTable extends ThemeEntity
-    with TableInfo<$ThemeEntityTable, ThemeEntityData> {
+    with TableInfo<$ThemeEntityTable, ThemeModel> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -92,7 +92,7 @@ class $ThemeEntityTable extends ThemeEntity
   static const String $name = 'theme_entity';
   @override
   VerificationContext validateIntegrity(
-    Insertable<ThemeEntityData> instance, {
+    Insertable<ThemeModel> instance, {
     bool isInserting = false,
   }) {
     final context = VerificationContext();
@@ -125,13 +125,9 @@ class $ThemeEntityTable extends ThemeEntity
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ThemeEntityData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ThemeModel map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ThemeEntityData(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
+    return ThemeModel(
       themeMode: $ThemeEntityTable.$converterthemeMode.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.string,
@@ -160,6 +156,10 @@ class $ThemeEntityTable extends ThemeEntity
         DriftSqlType.bool,
         data['${effectivePrefix}dense_text_fields'],
       )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
     );
   }
 
@@ -177,167 +177,7 @@ class $ThemeEntityTable extends ThemeEntity
       const EnumNameConverter<VisualDensityType>(VisualDensityType.values);
 }
 
-class ThemeEntityData extends DataClass implements Insertable<ThemeEntityData> {
-  final int id;
-  final ThemeMode themeMode;
-  final FlexScheme scheme;
-  final VisualDensityType flexSchemeVisualDensity;
-  final bool trueBlack;
-  final bool denseTextFields;
-  const ThemeEntityData({
-    required this.id,
-    required this.themeMode,
-    required this.scheme,
-    required this.flexSchemeVisualDensity,
-    required this.trueBlack,
-    required this.denseTextFields,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    {
-      map['theme_mode'] = Variable<String>(
-        $ThemeEntityTable.$converterthemeMode.toSql(themeMode),
-      );
-    }
-    {
-      map['scheme'] = Variable<String>(
-        $ThemeEntityTable.$converterscheme.toSql(scheme),
-      );
-    }
-    {
-      map['flex_scheme_visual_density'] = Variable<String>(
-        $ThemeEntityTable.$converterflexSchemeVisualDensity.toSql(
-          flexSchemeVisualDensity,
-        ),
-      );
-    }
-    map['true_black'] = Variable<bool>(trueBlack);
-    map['dense_text_fields'] = Variable<bool>(denseTextFields);
-    return map;
-  }
-
-  ThemeEntityCompanion toCompanion(bool nullToAbsent) {
-    return ThemeEntityCompanion(
-      id: Value(id),
-      themeMode: Value(themeMode),
-      scheme: Value(scheme),
-      flexSchemeVisualDensity: Value(flexSchemeVisualDensity),
-      trueBlack: Value(trueBlack),
-      denseTextFields: Value(denseTextFields),
-    );
-  }
-
-  factory ThemeEntityData.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ThemeEntityData(
-      id: serializer.fromJson<int>(json['id']),
-      themeMode: $ThemeEntityTable.$converterthemeMode.fromJson(
-        serializer.fromJson<String>(json['themeMode']),
-      ),
-      scheme: $ThemeEntityTable.$converterscheme.fromJson(
-        serializer.fromJson<String>(json['scheme']),
-      ),
-      flexSchemeVisualDensity: $ThemeEntityTable
-          .$converterflexSchemeVisualDensity
-          .fromJson(
-            serializer.fromJson<String>(json['flexSchemeVisualDensity']),
-          ),
-      trueBlack: serializer.fromJson<bool>(json['trueBlack']),
-      denseTextFields: serializer.fromJson<bool>(json['denseTextFields']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'themeMode': serializer.toJson<String>(
-        $ThemeEntityTable.$converterthemeMode.toJson(themeMode),
-      ),
-      'scheme': serializer.toJson<String>(
-        $ThemeEntityTable.$converterscheme.toJson(scheme),
-      ),
-      'flexSchemeVisualDensity': serializer.toJson<String>(
-        $ThemeEntityTable.$converterflexSchemeVisualDensity.toJson(
-          flexSchemeVisualDensity,
-        ),
-      ),
-      'trueBlack': serializer.toJson<bool>(trueBlack),
-      'denseTextFields': serializer.toJson<bool>(denseTextFields),
-    };
-  }
-
-  ThemeEntityData copyWith({
-    int? id,
-    ThemeMode? themeMode,
-    FlexScheme? scheme,
-    VisualDensityType? flexSchemeVisualDensity,
-    bool? trueBlack,
-    bool? denseTextFields,
-  }) => ThemeEntityData(
-    id: id ?? this.id,
-    themeMode: themeMode ?? this.themeMode,
-    scheme: scheme ?? this.scheme,
-    flexSchemeVisualDensity:
-        flexSchemeVisualDensity ?? this.flexSchemeVisualDensity,
-    trueBlack: trueBlack ?? this.trueBlack,
-    denseTextFields: denseTextFields ?? this.denseTextFields,
-  );
-  ThemeEntityData copyWithCompanion(ThemeEntityCompanion data) {
-    return ThemeEntityData(
-      id: data.id.present ? data.id.value : this.id,
-      themeMode: data.themeMode.present ? data.themeMode.value : this.themeMode,
-      scheme: data.scheme.present ? data.scheme.value : this.scheme,
-      flexSchemeVisualDensity: data.flexSchemeVisualDensity.present
-          ? data.flexSchemeVisualDensity.value
-          : this.flexSchemeVisualDensity,
-      trueBlack: data.trueBlack.present ? data.trueBlack.value : this.trueBlack,
-      denseTextFields: data.denseTextFields.present
-          ? data.denseTextFields.value
-          : this.denseTextFields,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('ThemeEntityData(')
-          ..write('id: $id, ')
-          ..write('themeMode: $themeMode, ')
-          ..write('scheme: $scheme, ')
-          ..write('flexSchemeVisualDensity: $flexSchemeVisualDensity, ')
-          ..write('trueBlack: $trueBlack, ')
-          ..write('denseTextFields: $denseTextFields')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    id,
-    themeMode,
-    scheme,
-    flexSchemeVisualDensity,
-    trueBlack,
-    denseTextFields,
-  );
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is ThemeEntityData &&
-          other.id == this.id &&
-          other.themeMode == this.themeMode &&
-          other.scheme == this.scheme &&
-          other.flexSchemeVisualDensity == this.flexSchemeVisualDensity &&
-          other.trueBlack == this.trueBlack &&
-          other.denseTextFields == this.denseTextFields);
-}
-
-class ThemeEntityCompanion extends UpdateCompanion<ThemeEntityData> {
+class ThemeEntityCompanion extends UpdateCompanion<ThemeModel> {
   final Value<int> id;
   final Value<ThemeMode> themeMode;
   final Value<FlexScheme> scheme;
@@ -364,7 +204,7 @@ class ThemeEntityCompanion extends UpdateCompanion<ThemeEntityData> {
        flexSchemeVisualDensity = Value(flexSchemeVisualDensity),
        trueBlack = Value(trueBlack),
        denseTextFields = Value(denseTextFields);
-  static Insertable<ThemeEntityData> custom({
+  static Insertable<ThemeModel> custom({
     Expression<int>? id,
     Expression<String>? themeMode,
     Expression<String>? scheme,
@@ -599,17 +439,17 @@ class $$ThemeEntityTableTableManager
         RootTableManager<
           _$AppDatabase,
           $ThemeEntityTable,
-          ThemeEntityData,
+          ThemeModel,
           $$ThemeEntityTableFilterComposer,
           $$ThemeEntityTableOrderingComposer,
           $$ThemeEntityTableAnnotationComposer,
           $$ThemeEntityTableCreateCompanionBuilder,
           $$ThemeEntityTableUpdateCompanionBuilder,
           (
-            ThemeEntityData,
-            BaseReferences<_$AppDatabase, $ThemeEntityTable, ThemeEntityData>,
+            ThemeModel,
+            BaseReferences<_$AppDatabase, $ThemeEntityTable, ThemeModel>,
           ),
-          ThemeEntityData,
+          ThemeModel,
           PrefetchHooks Function()
         > {
   $$ThemeEntityTableTableManager(_$AppDatabase db, $ThemeEntityTable table)
@@ -659,12 +499,12 @@ class $$ThemeEntityTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$ThemeEntityTable, ThemeEntityData>(table),
-                  BaseReferences<
-                    _$AppDatabase,
-                    $ThemeEntityTable,
-                    ThemeEntityData
-                  >(db, table, e),
+                  e.readTable<$ThemeEntityTable, ThemeModel>(table),
+                  BaseReferences<_$AppDatabase, $ThemeEntityTable, ThemeModel>(
+                    db,
+                    table,
+                    e,
+                  ),
                 ),
               )
               .toList(),
@@ -677,17 +517,17 @@ typedef $$ThemeEntityTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
       $ThemeEntityTable,
-      ThemeEntityData,
+      ThemeModel,
       $$ThemeEntityTableFilterComposer,
       $$ThemeEntityTableOrderingComposer,
       $$ThemeEntityTableAnnotationComposer,
       $$ThemeEntityTableCreateCompanionBuilder,
       $$ThemeEntityTableUpdateCompanionBuilder,
       (
-        ThemeEntityData,
-        BaseReferences<_$AppDatabase, $ThemeEntityTable, ThemeEntityData>,
+        ThemeModel,
+        BaseReferences<_$AppDatabase, $ThemeEntityTable, ThemeModel>,
       ),
-      ThemeEntityData,
+      ThemeModel,
       PrefetchHooks Function()
     >;
 

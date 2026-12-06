@@ -1,1 +1,10 @@
-const String kThemeId = '52b8308d-538a-495e-b830-8d538a295eb5';
+import 'package:flex_color_scheme/flex_color_scheme.dart';
+import 'package:material_ui/material_ui.dart';
+
+const int kThemeId = 1;
+
+const VisualDensity kThemeVisualDensity = VisualDensity.standard;
+const bool kThemeDenseTextFields = false;
+const bool kThemeTrueBlack = false;
+const FlexScheme kThemeScheme = FlexScheme.blackWhite;
+const ThemeMode kThemeMode = ThemeMode.system;
