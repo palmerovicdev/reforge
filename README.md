@@ -2,6 +2,10 @@
 
 ReForge is a fitness app inspired by GymMane, designed to help you plan workouts, track your progress, and build healthier habits. From logging sets and reps to following routines and monitoring your nutrition, ReForge brings everything you need for your fitness journey into one place.
 
+## Arquitectura
+
+La organización del código (feature-first, `app/`, `core/` y `features/`) y las reglas de dependencia están en [docs/architecture.md](docs/architecture.md). `AGENTS.md` resume esas reglas para asistentes y revisiones.
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.

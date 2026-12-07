@@ -17,8 +17,8 @@ import 'package:reforge/features/theme/domain/repository/theme_repository.dart'
     as _i303;
 import 'package:reforge/features/theme/infrastructure/repositories/theme_repository_impl.dart'
     as _i588;
-import 'package:reforge/features/theme/presentation/cubit/app_theme_cubit.dart'
-    as _i285;
+import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart'
+    as _i516;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -31,8 +31,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i303.ThemeRepository>(
       () => _i588.ThemeRepositoryImpl(gh<_i195.AppDatabase>()),
     );
-    gh.singleton<_i285.AppThemeCubit>(
-      () => _i285.AppThemeCubit(gh<_i303.ThemeRepository>()),
+    gh.singleton<_i516.AppThemeBloc>(
+      () => _i516.AppThemeBloc(gh<_i303.ThemeRepository>()),
     );
     return this;
   }

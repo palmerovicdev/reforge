@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/di/injector.dart';
 import 'package:reforge/core/l10n/app_localizations.dart';
-import 'package:reforge/features/theme/presentation/cubit/app_theme_cubit.dart';
-import 'package:reforge/features/theme/presentation/cubit/app_theme_state.dart';
+import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart';
+import 'package:reforge/features/theme/presentation/bloc/app_theme_state.dart';
 
 import 'routing/app_router.dart';
 
@@ -15,7 +15,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => getIt<AppThemeCubit>()),
+        BlocProvider(create: (_) => getIt<AppThemeBloc>()),
       ],
       child: _BuildApp(),
     );
@@ -27,7 +27,7 @@ class _BuildApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<AppThemeCubit, AppThemeState>(
+    return BlocBuilder<AppThemeBloc, AppThemeState>(
       builder: (context, state) {
         var theme = state.themeState.dataLastOrDef;
 

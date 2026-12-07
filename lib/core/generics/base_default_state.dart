@@ -1,6 +1,6 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
 import 'package:reforge/core/generics/base_state.dart';
-import 'package:reforge/core/generics/error_state.dart';
+import 'package:reforge/core/error/error_state.dart';
 
 @copyWith
 class BaseDefaultState<T> extends BaseState<T> {

@@ -28,6 +28,9 @@ dependencies:
   drift: ^2.35.4
   drift_flutter: ^0.3.1
   path_provider: ^2.1.6
+  bloc: ^9.2.2
+  bloc_concurrency: ^0.3.1
+  stream_transform: ^2.1.2
 
 dev_dependencies:
   flutter_test:
