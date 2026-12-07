@@ -6,7 +6,7 @@ import 'package:reforge/core/constants/theme.dart';
 import 'package:reforge/features/theme/infrastructure/tables/theme_table.dart';
 
 @copyWith
-final class ThemeModel extends Equatable {
+final class ThemeModel with Equatable {
   final ThemeMode themeMode;
   final FlexScheme scheme;
   final VisualDensityType flexSchemeVisualDensity;

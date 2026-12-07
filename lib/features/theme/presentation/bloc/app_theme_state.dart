@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:reforge/core/generics/base_default_state.dart';
 import 'package:reforge/features/theme/domain/model/theme_model.dart';
 
-@CopyWith()
+@copyWith
 final class AppThemeState with Equatable {
   const AppThemeState({
     this.themeState = const BaseDefaultState<ThemeModel>(defaultData: ThemeModel()),

@@ -14,7 +14,7 @@ class ThemeRepositoryImpl implements ThemeRepository {
   Stream<ThemeModel> watchTheme() {
     return (_db.select(
       _db.themeEntity,
-    )).watchSingle();
+    )..limit(1)).watchSingle();
   }
 
   @override

@@ -15,7 +15,7 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => getIt<AppThemeBloc>()),
+        BlocProvider.value(value: getIt<AppThemeBloc>()),
       ],
       child: _BuildApp(),
     );

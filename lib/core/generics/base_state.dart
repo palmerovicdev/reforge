@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:reforge/core/error/exceptions/app_exception.dart';
 
 @copyWith
-class BaseState<T> extends Equatable {
+class BaseState<T> with Equatable {
   final T? data;
   final T? lastData;
   final AppException? error;
