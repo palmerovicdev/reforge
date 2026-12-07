@@ -1,6 +1,6 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
+import 'package:reforge/core/error/exceptions/app_exception.dart';
 import 'package:reforge/core/generics/base_state.dart';
-import 'package:reforge/core/error/error_state.dart';
 
 @copyWith
 class BaseDefaultState<T> extends BaseState<T> {
@@ -27,7 +27,7 @@ class BaseDefaultState<T> extends BaseState<T> {
 
   @override
   BaseDefaultState<T> withError({
-    required ErrorState error,
+    required AppException error,
   }) {
     return BaseDefaultState(
       data: null,
@@ -49,7 +49,7 @@ class BaseDefaultState<T> extends BaseState<T> {
   BaseDefaultState<T> copyWith({
     T? data,
     T? lastData,
-    ErrorState? error,
+    AppException? error,
     T? defaultData,
   }) => BaseDefaultState<T>(
     data: data ?? this.data,

@@ -1,0 +1,104 @@
+import 'dart:async';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:reforge/core/error/error_tag.dart';
+import 'package:reforge/core/error/exceptions/app_exception.dart';
+import 'package:reforge/features/theme/domain/model/theme_model.dart';
+import 'package:reforge/features/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart';
+import 'package:reforge/features/theme/presentation/bloc/app_theme_event.dart';
+import 'package:sqlite3/sqlite3.dart';
+
+class _FakeThemeRepository implements ThemeRepository {
+  final controller = StreamController<ThemeModel>.broadcast();
+  final writes = <ThemeModel>[];
+  int failuresLeft = 0;
+
+  @override
+  Stream<ThemeModel> watchTheme() => controller.stream;
+
+  @override
+  Future<int> setTheme(ThemeModel theme) async {
+    if (failuresLeft > 0) {
+      failuresLeft--;
+      throw SqliteException(
+        extendedResultCode: 13,
+        message: 'database or disk is full',
+      );
+    }
+    writes.add(theme);
+    return 1;
+  }
+}
+
+void main() {
+  late _FakeThemeRepository repository;
+  late AppThemeBloc bloc;
+
+  setUp(() {
+    repository = _FakeThemeRepository();
+    bloc = AppThemeBloc(repository);
+  });
+
+  tearDown(() async {
+    await bloc.close();
+    await repository.controller.close();
+  });
+
+  test('a failing write produces a typed error state', () async {
+    repository.failuresLeft = 1;
+    final errorState = bloc.stream.firstWhere(
+      (state) => state.themeState.error != null,
+    );
+
+    bloc.add(ChangeThemeEvent(ThemeModel(), shouldSync: true));
+    final state = await errorState;
+
+    expect(state.themeState.error, isA<DatabaseException>());
+    expect(state.themeState.error!.code, 1005);
+    expect(state.themeState.error!.tag, ErrorTag.dbDiskFull);
+    expect(state.themeState.error!.cause, isA<SqliteException>());
+    expect(bloc.canRetryLastSync, isTrue);
+    expect(repository.writes, isEmpty);
+  });
+
+  test('a successful retry writes the theme and clears the error', () async {
+    repository.failuresLeft = 1;
+    final errorState = bloc.stream.firstWhere(
+      (state) => state.themeState.error != null,
+    );
+    bloc.add(ChangeThemeEvent(ThemeModel(), shouldSync: true));
+    await errorState;
+
+    final recovered = bloc.stream.firstWhere(
+      (state) => state.themeState.error == null,
+    );
+    bloc.add(RetryThemeSyncEvent());
+    final state = await recovered;
+
+    expect(state.themeState.error, isNull);
+    expect(state.themeState.data, isNotNull);
+    expect(repository.writes, hasLength(1));
+    expect(bloc.canRetryLastSync, isFalse);
+  });
+
+  test('a local theme change never writes nor reports an error', () async {
+    final state = bloc.stream.firstWhere(
+      (state) => state.themeState.data != null,
+    );
+
+    bloc.add(ChangeThemeEvent(ThemeModel()));
+    await state;
+
+    expect(repository.writes, isEmpty);
+    expect(bloc.canRetryLastSync, isFalse);
+  });
+
+  test('retrying with nothing pending is a no-op', () async {
+    bloc.add(RetryThemeSyncEvent());
+    await Future<void>.delayed(Duration.zero);
+
+    expect(repository.writes, isEmpty);
+    expect(bloc.state.themeState.error, isNull);
+  });
+}

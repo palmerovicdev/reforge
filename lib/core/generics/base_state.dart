@@ -1,12 +1,12 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
 import 'package:equatable/equatable.dart';
-import 'package:reforge/core/error/error_state.dart';
+import 'package:reforge/core/error/exceptions/app_exception.dart';
 
 @copyWith
 class BaseState<T> extends Equatable {
   final T? data;
   final T? lastData;
-  final ErrorState? error;
+  final AppException? error;
 
   const BaseState({
     this.data,
@@ -25,7 +25,7 @@ class BaseState<T> extends Equatable {
   }
 
   BaseState<T> withError({
-    required ErrorState error,
+    required AppException error,
   }) {
     return BaseState(
       data: null,
@@ -47,7 +47,7 @@ class BaseState<T> extends Equatable {
     error,
   ];
 
-  BaseState<T> copyWith({T? data, T? lastData, ErrorState? error}) =>
+  BaseState<T> copyWith({T? data, T? lastData, AppException? error}) =>
     BaseState<T>(
       data: data ?? this.data,
       lastData: lastData ?? this.lastData,

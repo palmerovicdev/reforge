@@ -1,4 +1,4 @@
-import 'package:reforge/core/error/error_state.dart';
+import 'package:reforge/core/error/exceptions/app_exception.dart';
 import 'package:reforge/features/theme/domain/model/theme_model.dart';
 
 abstract class AppThemeEvent {}
@@ -10,8 +10,10 @@ class ChangeThemeEvent extends AppThemeEvent {
   ChangeThemeEvent(this.theme, {this.shouldSync = false});
 }
 
+class RetryThemeSyncEvent extends AppThemeEvent {}
+
 class ErrorEvent extends AppThemeEvent {
-  ErrorState error;
+  AppException error;
 
   ErrorEvent(this.error);
 }

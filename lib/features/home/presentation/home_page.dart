@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reforge/core/extensions/build_context.dart';
+import 'package:reforge/core/l10n/error_tag_l10n.dart';
 import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/features/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/features/theme/presentation/bloc/app_theme_state.dart';
@@ -14,47 +16,71 @@ class HomePage extends StatelessWidget {
     );
     final theme = st.themeState.dataLastOrDef;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Home'),
-      ),
-      body: Container(),
-      floatingActionButton: Row(
-        spacing: 8,
-        mainAxisAlignment: .end,
-        children: [
-          FloatingActionButton(
-            onPressed: () {
-              var mode =
-                  ThemeMode.values[(theme.themeMode.index + 1) %
-                      ThemeMode.values.length];
-              context.read<AppThemeBloc>().add(
-                ChangeThemeEvent(
-                  theme.copyWith(
-                    themeMode: mode,
+    return BlocListener<AppThemeBloc, AppThemeState>(
+      listenWhen: (previous, current) {
+        final error = current.themeState.error;
+        return error != null && error != previous.themeState.error;
+      },
+      listener: (context, state) {
+        final error = state.themeState.error!;
+        final bloc = context.read<AppThemeBloc>();
+
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(context.t.messageFor(error.tag)),
+              action: bloc.canRetryLastSync
+                  ? SnackBarAction(
+                      label: context.t.retry,
+                      onPressed: () => bloc.add(RetryThemeSyncEvent()),
+                    )
+                  : null,
+            ),
+          );
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Home'),
+        ),
+        body: Container(),
+        floatingActionButton: Row(
+          spacing: 8,
+          mainAxisAlignment: .end,
+          children: [
+            FloatingActionButton(
+              onPressed: () {
+                var mode =
+                    ThemeMode.values[(theme.themeMode.index + 1) %
+                        ThemeMode.values.length];
+                context.read<AppThemeBloc>().add(
+                  ChangeThemeEvent(
+                    theme.copyWith(
+                      themeMode: mode,
+                    ),
                   ),
-                ),
-              );
-            },
-            child: const Icon(Icons.add),
-          ),
-          FloatingActionButton(
-            onPressed: () {
-              var mode =
-                  ThemeMode.values[(theme.themeMode.index + 1) %
-                      ThemeMode.values.length];
-              context.read<AppThemeBloc>().add(
-                ChangeThemeEvent(
-                  theme.copyWith(
-                    themeMode: mode,
+                );
+              },
+              child: const Icon(Icons.add),
+            ),
+            FloatingActionButton(
+              onPressed: () {
+                var mode =
+                    ThemeMode.values[(theme.themeMode.index + 1) %
+                        ThemeMode.values.length];
+                context.read<AppThemeBloc>().add(
+                  ChangeThemeEvent(
+                    theme.copyWith(
+                      themeMode: mode,
+                    ),
+                    shouldSync: true,
                   ),
-                  shouldSync: true,
-                ),
-              );
-            },
-            child: const Icon(Icons.save),
-          ),
-        ],
+                );
+              },
+              child: const Icon(Icons.save),
+            ),
+          ],
+        ),
       ),
     );
   }
