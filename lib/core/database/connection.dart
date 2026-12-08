@@ -9,7 +9,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 LazyDatabase openConnection() {
   return LazyDatabase(() async {
-    final dbFolder = await getApplicationDocumentsDirectory();
+    final dbFolder = await getApplicationSupportDirectory();
     final file = File(p.join(dbFolder.path, 'db.sqlite'));
 
     sqlite3.tempDirectory = (await getTemporaryDirectory()).path;

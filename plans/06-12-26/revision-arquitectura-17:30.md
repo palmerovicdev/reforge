@@ -258,7 +258,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.9 `ErrorState` y un manejo de errores que no existe
+### 2.9 ~~`ErrorState` y un manejo de errores que no existe~~
 
 **Qué pasa hoy.** `ErrorState` (`core/generics/error_state.dart`) no se usa en ningún lugar. Los dos `catch`/`onError` del cubit tienen el `emit` comentado con un TODO (`app_theme_cubit.dart:25-38`, `:56-69`). `flutter analyze` reporta un import y dos variables sin usar por ese motivo.
 
@@ -312,7 +312,7 @@ Estos no se ven en un archivo puntual, pero pesan más que varios de los hallazg
 
 **Opción recomendada.** Agregar los textos al par de ARB en el mismo cambio en que se crea la pantalla, sin excepciones. El costo es de segundos; el valor es que la regla siga siendo creíble.
 
-### 3.3 Configuración muerta que despista
+### ~~3.3 Configuración muerta que despista~~
 
 - `pubspec.yaml:49-54` declara `flutter_gen` (salida en `lib/app/gen/`) pero `flutter_gen_runner` no está en dev dependencies y ese directorio no existe.
 - `assets/` está vacío pero se declara en `flutter: assets:`.
@@ -323,7 +323,7 @@ Estos no se ven en un archivo puntual, pero pesan más que varios de los hallazg
 
 **Opción recomendada.** Borrar lo que no se usa; si se va a usar pronto, dejar un comentario con la razón y el disparador. Es trabajo de minutos y reduce ruido de forma permanente.
 
-### 3.4 La base de datos vive en Documents
+### 3.4 ~~La base de datos vive en Documents~~
 
 `connection.dart:15` usa `getApplicationDocumentsDirectory()`.
 
@@ -331,7 +331,7 @@ Estos no se ven en un archivo puntual, pero pesan más que varios de los hallazg
 
 **Opción recomendada.** `getApplicationSupportDirectory()`. Es un cambio de una línea; si ya hay instalaciones, hay que decidir si se migra el archivo o se acepta perder el estado inicial (hoy solo contiene el tema).
 
-### 3.5 El tema se construye entero dentro de `build`
+### ~~3.5 El tema se construye entero dentro de `build`~~
 
 `app.dart` arma `FlexThemeData.light` y `FlexThemeData.dark` (con ~15 parámetros cada uno) dentro del `build` de `_BuildApp`.
 

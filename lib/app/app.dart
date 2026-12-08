@@ -1,7 +1,7 @@
-import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/di/injector.dart';
+import 'package:reforge/app/theme/presentation/app_theme.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
 import 'package:reforge/core/l10n/app_localizations.dart';
@@ -38,42 +38,8 @@ class _BuildApp extends StatelessWidget {
             ...GlobalMaterialLocalizations.delegates,
           ],
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: FlexThemeData.light(
-            scheme: theme.scheme,
-            subThemesData: FlexSubThemesData(
-              interactionEffects: true,
-              tintedDisabledControls: true,
-              useM2StyleDividerInM3: true,
-              defaultRadius: 4.0,
-              inputDecoratorRadius: 8.0,
-              searchBarRadius: 8.0,
-              searchViewRadius: 8.0,
-              inputDecoratorBorderType: FlexInputBorderType.outline,
-              inputDecoratorIsDense: theme.denseTextFields,
-              alignedDropdown: true,
-              navigationRailUseIndicator: true,
-            ),
-            visualDensity: theme.flexSchemeVisualDensity.density,
-          ),
-          darkTheme: FlexThemeData.dark(
-            scheme: theme.scheme,
-            subThemesData: FlexSubThemesData(
-              interactionEffects: true,
-              tintedDisabledControls: true,
-              blendOnColors: true,
-              useM2StyleDividerInM3: true,
-              defaultRadius: 4.0,
-              inputDecoratorRadius: 8.0,
-              searchBarRadius: 8.0,
-              searchViewRadius: 8.0,
-              inputDecoratorBorderType: FlexInputBorderType.outline,
-              inputDecoratorIsDense: theme.denseTextFields,
-              alignedDropdown: true,
-              navigationRailUseIndicator: true,
-            ),
-            darkIsTrueBlack: theme.trueBlack,
-            visualDensity: theme.flexSchemeVisualDensity.density,
-          ),
+          theme: light(theme),
+          darkTheme: dark(theme),
           themeMode: theme.themeMode,
           debugShowCheckedModeBanner: false,
         );
