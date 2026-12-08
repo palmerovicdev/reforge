@@ -20,7 +20,7 @@ final class ThemeModel with Equatable {
     this.flexSchemeVisualDensity = VisualDensityType.system,
     this.trueBlack = kThemeTrueBlack,
     this.denseTextFields = kThemeDenseTextFields,
-    this.id = 1,
+    this.id = kThemeId,
   });
 
   @override

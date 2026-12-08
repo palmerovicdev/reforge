@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
 import 'package:reforge/app/theme/domain/model/theme_model.dart';
 import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/core/constants/theme.dart';
 import 'package:reforge/core/database/app_database.dart';
 
 @Singleton(as: ThemeRepository)
@@ -30,7 +31,7 @@ class ThemeRepositoryImpl implements ThemeRepository {
             flexSchemeVisualDensity: theme.flexSchemeVisualDensity,
             trueBlack: theme.trueBlack,
             denseTextFields: theme.denseTextFields,
-            id: Value(theme.id),
+            id: Value(kThemeId),
           ),
         );
   }

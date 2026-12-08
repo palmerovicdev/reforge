@@ -12,9 +12,12 @@
 
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
-import 'package:reforge/app/theme/domain/repository/theme_repository.dart' as _i303;
-import 'package:reforge/app/theme/infrastructure/repositories/theme_repository_impl.dart' as _i588;
-import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart' as _i516;
+import 'package:reforge/app/theme/domain/repository/theme_repository.dart'
+    as _i1056;
+import 'package:reforge/app/theme/infrastructure/repositories/theme_repository_impl.dart'
+    as _i463;
+import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart'
+    as _i637;
 import 'package:reforge/core/database/app_database.dart' as _i195;
 
 extension GetItInjectableX on _i174.GetIt {
@@ -25,11 +28,11 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.singleton<_i195.AppDatabase>(() => _i195.AppDatabase());
-    gh.singleton<_i303.ThemeRepository>(
-      () => _i588.ThemeRepositoryImpl(gh<_i195.AppDatabase>()),
+    gh.singleton<_i1056.ThemeRepository>(
+      () => _i463.ThemeRepositoryImpl(gh<_i195.AppDatabase>()),
     );
-    gh.singleton<_i516.AppThemeBloc>(
-      () => _i516.AppThemeBloc(gh<_i303.ThemeRepository>()),
+    gh.singleton<_i637.AppThemeBloc>(
+      () => _i637.AppThemeBloc(gh<_i1056.ThemeRepository>()),
     );
     return this;
   }

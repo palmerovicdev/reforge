@@ -218,7 +218,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.7 Un estado envuelto dentro de otro estado
+### 2.7 ~~Un estado envuelto dentro de otro estado~~
 
 **Qué pasa hoy.** `AppThemeState` tiene un único campo: `BaseDefaultState<ThemeModel>` (`app_theme_state.dart:6-16`). Para leer el tema se escribe `state.themeState.dataLastOrDef`, y para construir uno nuevo la UI usa `st.withTheme(...)`.
 
@@ -239,7 +239,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.8 La identidad de la fila dentro del modelo de dominio
+### 2.8 ~~La identidad de la fila dentro del modelo de dominio~~
 
 **Qué pasa hoy.** `ThemeModel` incluye `id` (`theme_model.dart:22`), pero `props` lo excluye (`:27-33`): dos modelos con distinto `id` son iguales. El repositorio fuerza `kThemeId` al guardar (`app_theme_cubit.dart:55`) y el seed también (`app_database.dart:28`).
 
