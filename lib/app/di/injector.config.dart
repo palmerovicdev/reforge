@@ -12,13 +12,10 @@
 
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
+import 'package:reforge/app/theme/domain/repository/theme_repository.dart' as _i303;
+import 'package:reforge/app/theme/infrastructure/repositories/theme_repository_impl.dart' as _i588;
+import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart' as _i516;
 import 'package:reforge/core/database/app_database.dart' as _i195;
-import 'package:reforge/features/theme/domain/repository/theme_repository.dart'
-    as _i303;
-import 'package:reforge/features/theme/infrastructure/repositories/theme_repository_impl.dart'
-    as _i588;
-import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart'
-    as _i516;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt

@@ -70,7 +70,7 @@ Ese doble camino (memoria vs base) es el origen del primer hallazgo.
 
 ## 2. Hallazgos explicados
 
-### 2.1 El tema tiene dos dueños: la base de datos y la memoria
+### ~~2.1 El tema tiene dos dueños: la base de datos y la memoria~~
 
 **Qué pasa hoy.** `AppThemeCubit` se suscribe al stream de Drift en su constructor (`app_theme_cubit.dart:20-24`). Al mismo tiempo, `changeTheme(..., shouldSync: false)` emite un estado que no pasó por la base (`app_theme_cubit.dart:46-48`). La UI arma ese estado completo (`home_page.dart:30-36`).
 
@@ -94,7 +94,7 @@ Ese doble camino (memoria vs base) es el origen del primer hallazgo.
 
 ---
 
-### 2.2 Un cubit singleton que GetIt sigue entregando después de cerrarlo
+### ~~2.2 Un cubit singleton que GetIt sigue entregando después de cerrarlo~~
 
 **Qué pasa hoy.** `AppThemeCubit` está anotado `@singleton` (`app_theme_cubit.dart:11`) y se provee con `BlocProvider(create: (_) => getIt<AppThemeCubit>())` (`app.dart:20`). `BlocProvider` es dueño del ciclo de vida del objeto que crea: cuando se desmonta, llama `bloc.close()` (`flutter_bloc-9.1.2/lib/src/bloc_provider.dart:129`). GetIt, en cambio, guarda la referencia para siempre y no sabe nada de `close()`.
 
@@ -118,7 +118,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.3 Una consulta que puede fallar y un error que se descarta
+### 2.3 ~~Una consulta que puede fallar y un error que se descarta~~
 
 **Qué pasa hoy.** `ThemeRepositoryImpl.watchTheme()` usa `select(...).watchSingle()` (`theme_repository_impl.dart:15`). En drift, `watchSingle()` **emite un error al stream si la consulta devuelve cero filas o más de una** (`drift-2.35.4/lib/src/runtime/query_builder/statements/query.dart:165`). El cubit tiene un `onError` con el `emit` comentado y un TODO (`app_theme_cubit.dart:25-38`).
 
@@ -140,7 +140,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.4 Migraciones: el documento dice una cosa y drift hace otra
+### 2.4 ~~Migraciones: el documento dice una cosa y drift hace otra~~
 
 **Qué pasa hoy.** `AppDatabase` define `schemaVersion => 1` y una `MigrationStrategy` con **solo `onCreate`** (`app_database.dart:19-37`). `docs/architecture.md:138` afirma que, al subir la versión, el comportamiento por defecto borra y recrea las tablas con pérdida de datos. Eso no es lo que hace drift 2.35.4.
 
@@ -168,7 +168,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.5 El dominio conoce Flutter y conoce su propia infraestructura
+### 2.5 ~~El dominio conoce Flutter y conoce su propia infraestructura~~
 
 **Qué pasa hoy.** `ThemeModel` (`features/theme/domain/model/theme_model.dart`) importa `material_ui`, `flex_color_scheme` y `VisualDensityType`, que vive en `features/theme/infrastructure/tables/theme_table.dart:24`. A su vez, la tabla importa el modelo para `@UseRowClass(ThemeModel)`. Hay un ciclo dominio ↔ infraestructura.
 
@@ -194,7 +194,7 @@ Es un problema de **propiedad**: dos contenedores creen ser dueños del mismo ob
 
 ---
 
-### 2.6 ¿Dónde vive el tema: feature, `app/` o `core/`?
+### 2.6 ~~¿Dónde vive el tema: feature, `app/` o `core/`?~~
 
 **Qué pasa hoy.** El tema está modelado como feature (`features/theme/`) e incluye dominio, infraestructura y presentación. `HomePage`, que pertenece a otra feature, importa `features/theme/presentation/cubit/...` (`home_page.dart:3-4`).
 

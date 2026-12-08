@@ -1,8 +1,8 @@
 import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
+import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
 import 'package:reforge/core/database/app_database.dart';
-import 'package:reforge/features/theme/domain/model/theme_model.dart';
-import 'package:reforge/features/theme/domain/repository/theme_repository.dart';
 
 @Singleton(as: ThemeRepository)
 class ThemeRepositoryImpl implements ThemeRepository {

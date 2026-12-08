@@ -1,7 +1,7 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
 import 'package:equatable/equatable.dart';
+import 'package:reforge/app/theme/domain/model/theme_model.dart';
 import 'package:reforge/core/generics/base_default_state.dart';
-import 'package:reforge/features/theme/domain/model/theme_model.dart';
 
 @copyWith
 final class AppThemeState with Equatable {

@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
+import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
 import 'package:reforge/core/constants/theme.dart';
 import 'package:reforge/core/error/exceptions/exception_mapper.dart';
-import 'package:reforge/features/theme/domain/model/theme_model.dart';
-import 'package:reforge/features/theme/domain/repository/theme_repository.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_event.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_state.dart';
 
 @singleton
 class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {

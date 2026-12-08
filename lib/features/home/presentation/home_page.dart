@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
 import 'package:reforge/core/extensions/build_context.dart';
 import 'package:reforge/core/l10n/error_tag_l10n.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_event.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_state.dart';
 
 class HomePage extends StatelessWidget {
   const new({super.key});
@@ -76,6 +76,23 @@ class HomePage extends StatelessWidget {
                     shouldSync: true,
                   ),
                 );
+              },
+              child: const Icon(Icons.save),
+            ),
+            FloatingActionButton(
+              onPressed: () {
+                final bloc = context.read<AppThemeBloc>();
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(
+                    SnackBar(
+                      content: Text('Some Error'),
+                      action: SnackBarAction(
+                        label: context.t.retry,
+                        onPressed: () => bloc.add(RetryThemeSyncEvent()),
+                      ),
+                    ),
+                  );
               },
               child: const Icon(Icons.save),
             ),

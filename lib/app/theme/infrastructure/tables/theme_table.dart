@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart' hide Table, Column;
-import 'package:reforge/features/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/model/theme_model.dart';
 
 @UseRowClass(ThemeModel)
 class ThemeEntity extends Table {

@@ -1,12 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
+import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/core/error/error_tag.dart';
 import 'package:reforge/core/error/exceptions/app_exception.dart';
-import 'package:reforge/features/theme/domain/model/theme_model.dart';
-import 'package:reforge/features/theme/domain/repository/theme_repository.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_bloc.dart';
-import 'package:reforge/features/theme/presentation/bloc/app_theme_event.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 class _FakeThemeRepository implements ThemeRepository {
