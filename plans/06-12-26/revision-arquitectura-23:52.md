@@ -79,7 +79,7 @@ Detalle importante: los mensajes se resuelven por `tag`, no por `code`. El `code
 
 ## 2. Hallazgos explicados
 
-### 2.1 El snapshot del esquema no describe la tabla real, no hay migración y no hay test que lo detecte
+### ~~2.1 El snapshot del esquema no describe la tabla real, no hay migración y no hay test que lo detecte~~
 
 **Qué pasa hoy.** La tabla declara `id` como entero (`theme_table.dart:8`), el código generado también (`app_database.g.dart:15-23`, `DriftSqlType.int`), pero el snapshot versionado del esquema v1 dice que `id` es texto: `"moor_type": "string"` en `drift_schema_v1.json:19-27` y `"id" TEXT NOT NULL` en la SQL fija de la línea 106. El snapshot tiene fecha del 5 de diciembre 08:26; el `.g.dart` del 5 de diciembre 19:18. Es decir, la tabla cambió al menos una vez **sin subir `schemaVersion`** (`app_database.dart:19` sigue en 1), y el snapshot quedó representando un estado intermedio que nunca fue el definitivo.
 
@@ -105,7 +105,7 @@ Tampoco hay `beforeOpen` (verificado por búsqueda), ni `PRAGMA foreign_keys = O
 
 ---
 
-### 2.2 El tema tiene dos dueños y el botón de guardar no guarda lo que se ve
+### 2.2 ~~El tema tiene dos dueños y el botón de guardar no guarda lo que se ve~~
 
 **Qué pasa hoy.** El Bloc se suscribe al stream de Drift (`app_theme_bloc.dart:23-27`) y, al mismo tiempo, el camino de preview emite un estado que no pasó por la base (`app_theme_bloc.dart:57-64`). Cualquier emisión del stream —incluida la que provoca una escritura propia— reemplaza ese estado con `ChangeThemeEvent(theme)` y `shouldSync = false`.
 

@@ -12,13 +12,13 @@
       "references": [],
       "type": "table",
       "data": {
-        "name": "theme_table",
+        "name": "theme_entity",
         "was_declared_in_moor": false,
         "columns": [
           {
             "name": "id",
             "getter_name": "id",
-            "moor_type": "string",
+            "moor_type": "int",
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
@@ -33,7 +33,11 @@
             "customConstraints": null,
             "default_dart": null,
             "default_client_dart": null,
-            "dsl_features": []
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const EnumNameConverter<ThemeMode>(ThemeMode.values)",
+              "dart_type_name": "ThemeMode"
+            }
           },
           {
             "name": "scheme",
@@ -43,7 +47,11 @@
             "customConstraints": null,
             "default_dart": null,
             "default_client_dart": null,
-            "dsl_features": []
+            "dsl_features": [],
+            "type_converter": {
+              "dart_expr": "const EnumNameConverter<FlexScheme>(FlexScheme.values)",
+              "dart_type_name": "FlexScheme"
+            }
           },
           {
             "name": "flex_scheme_visual_density",
@@ -99,11 +107,11 @@
   ],
   "fixed_sql": [
     {
-      "name": "theme_table",
+      "name": "theme_entity",
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"theme_table\" (\"id\" TEXT NOT NULL, \"theme_mode\" TEXT NOT NULL, \"scheme\" TEXT NOT NULL, \"flex_scheme_visual_density\" TEXT NOT NULL, \"true_black\" INTEGER NOT NULL CHECK (\"true_black\" IN (0, 1)), \"dense_text_fields\" INTEGER NOT NULL CHECK (\"dense_text_fields\" IN (0, 1)), PRIMARY KEY (\"id\"));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"theme_entity\" (\"id\" INTEGER NOT NULL, \"theme_mode\" TEXT NOT NULL, \"scheme\" TEXT NOT NULL, \"flex_scheme_visual_density\" TEXT NOT NULL, \"true_black\" INTEGER NOT NULL CHECK (\"true_black\" IN (0, 1)), \"dense_text_fields\" INTEGER NOT NULL CHECK (\"dense_text_fields\" IN (0, 1)), PRIMARY KEY (\"id\"));"
         }
       ]
     }
