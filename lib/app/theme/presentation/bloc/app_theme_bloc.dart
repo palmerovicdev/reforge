@@ -15,20 +15,24 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
   final ThemeRepository _themeRepository;
 
   late final StreamSubscription<ThemeModel?> _themeSubscription;
-  ThemeModel? _failedTheme;
 
   new(
     this._themeRepository,
   ) : super(AppThemeState()) {
     _themeSubscription = _themeRepository.watchTheme().listen(
-      (theme) => add(ChangeThemeEvent(theme)),
+      (theme) => add(SyncThemeEvent(theme)),
       onError: (Object error, StackTrace stack) =>
           add(ErrorEvent(mapException(error, stack))),
     );
 
     on<ChangeThemeEvent>(
       (event, emit) => _onChangeTheme(event, emit),
-      transformer: restartable(),
+      transformer: sequential(),
+    );
+
+    on<SyncThemeEvent>(
+      (event, emit) => _onSyncTheme(event, emit),
+      transformer: sequential(),
     );
 
     on<RetryThemeSyncEvent>(
@@ -42,7 +46,7 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     );
   }
 
-  bool get canRetryLastSync => _failedTheme != null;
+  bool get canRetryLastSync => state.themeState.hasDraft;
 
   @override
   Future<void> close() async {
@@ -55,12 +59,13 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     Emitter<AppThemeState> emit,
   ) async {
     if (!event.shouldSync) {
-      emit(
-        state.withTheme(
-          data: event.theme,
+      return emit(
+        state.copyWith(
+          themeState: state.themeState.withDraft(
+            data: event.theme,
+          ),
         ),
       );
-      return;
     }
     await _syncTheme(event, emit);
   }
@@ -82,7 +87,7 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     RetryThemeSyncEvent event,
     Emitter<AppThemeState> emit,
   ) async {
-    final theme = _failedTheme;
+    final theme = state.themeState.draft;
     if (theme == null) return;
     await _syncTheme(ChangeThemeEvent(theme, shouldSync: true), emit);
   }
@@ -92,14 +97,29 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     Emitter<AppThemeState> emit,
   ) async {
     final persisted = event.theme.copyWith(id: kThemeId);
+
+    emit(
+      state.copyWith(
+        themeState: state.themeState.withDraft(data: persisted),
+      ),
+    );
+
     try {
       await _themeRepository.setTheme(persisted);
-      _failedTheme = null;
-
-      emit(state.withTheme(data: persisted));
     } catch (error, stack) {
-      _failedTheme = event.theme;
+      if (emit.isDone) return;
       add(ErrorEvent(mapException(error, stack)));
     }
+  }
+
+  Future<void> _onSyncTheme(
+    SyncThemeEvent event,
+    Emitter<AppThemeState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        themeState: state.themeState.withData(data: event.theme),
+      ),
+    );
   }
 }

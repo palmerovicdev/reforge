@@ -10,6 +10,11 @@ class ChangeThemeEvent extends AppThemeEvent {
   ChangeThemeEvent(this.theme, {this.shouldSync = false});
 }
 
+class SyncThemeEvent extends AppThemeEvent {
+  final ThemeModel theme;
+  SyncThemeEvent(this.theme);
+}
+
 class RetryThemeSyncEvent extends AppThemeEvent {}
 
 class ErrorEvent extends AppThemeEvent {

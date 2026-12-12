@@ -4,22 +4,22 @@ import 'package:reforge/core/error/exceptions/app_exception.dart';
 
 @copyWith
 class BaseState<T> with Equatable {
-  final T? data;
-  final T? lastData;
+  final T data;
+  final T? draft;
   final AppException? error;
 
   const BaseState({
-    this.data,
-    this.lastData,
+    required this.data,
+    this.draft,
     this.error,
   });
 
-  T? get dataLastOrNull => data ?? lastData;
+  T get dataOrDraft => draft ?? data;
 
   BaseState<T> withData({T? data}) {
     return BaseState(
       data: data ?? this.data,
-      lastData: data != null ? this.data ?? lastData : lastData,
+      draft: data != null ? null : draft,
       error: null,
     );
   }
@@ -28,9 +28,17 @@ class BaseState<T> with Equatable {
     required AppException error,
   }) {
     return BaseState(
-      data: null,
-      lastData: data ?? lastData,
+      data: data,
+      draft: draft,
       error: error,
+    );
+  }
+
+  BaseState<T> withDraft({T? data}) {
+    return BaseState(
+      data: this.data,
+      draft: data,
+      error: null,
     );
   }
 
@@ -38,19 +46,19 @@ class BaseState<T> with Equatable {
 
   bool get hasData => data != null;
 
-  bool get hasLastData => lastData != null;
+  bool get hasDraft => draft != null;
 
   @override
   List<Object?> get props => [
     data,
-    lastData,
+    draft,
     error,
   ];
 
-  BaseState<T> copyWith({T? data, T? lastData, AppException? error}) =>
-    BaseState<T>(
-      data: data ?? this.data,
-      lastData: lastData ?? this.lastData,
-      error: error ?? this.error,
-    );
+  BaseState<T> copyWith({T? data, T? draft, AppException? error}) =>
+      BaseState<T>(
+        data: data ?? this.data,
+        draft: draft ?? this.draft,
+        error: error ?? this.error,
+      );
 }

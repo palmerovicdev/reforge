@@ -11,38 +11,6 @@
 
 ## 2. Hallazgos explicados
 
-### 2.3 El tema sigue teniendo dos fuentes de verdad y el botón de guardar persiste otro modo
-
-**Qué pasa hoy.** El Bloc se suscribe al stream de Drift (`app_theme_bloc.dart:23-27`) y, al mismo tiempo, el camino de preview emite un estado que no pasó por la base (`:57-64`). Cualquier emisión del stream reemplaza ese estado con `ChangeThemeEvent(theme)` y `shouldSync = false`.
-
-El defecto visible está en `HomePage`: los dos FAB calculan el mismo "modo siguiente" desde el estado actual (`home_page.dart:52-62` y `:67-77`).
-
-```
-estado actual: system (0)
-FAB "+"   → preview de light (1), no persiste
-FAB "💾"  → theme = light (1) → calcula dark (2) → persiste dark
-```
-
-Después de previsualizar, el botón de guardar persiste **el modo siguiente**, no el que el usuario está viendo. El preview tampoco puede fijarse: si la base emite por cualquier motivo, el borrador desaparece sin aviso, y no hay campo en el estado que distinga "guardado" de "borrador".
-
-**Por qué importa.** El usuario ve un resultado y la app guarda otro. Además, la UI decide la transformación del estado (`theme.copyWith(...)`) y la envía como evento, con lo cual la capa de presentación lógica pierde la regla. Con una pantalla es un bug de dos líneas; con el roadmap completo (`tools/raw_docs/mobile-feature-inventory-roadmap.md`, 15 áreas funcionales) cada pantalla que ajuste preferencias va a copiar el patrón.
-
-**Opciones.**
-
-- **A) Un solo camino: siempre persistir.** El Bloc expone `setThemeMode(ThemeMode)`; escribe y el stream confirma. Se eliminan el evento de preview y uno de los dos FAB.
-  - Costo: bajo (dos métodos y dos botones menos).
-  - Contrapartida: no existe "probar sin guardar"; para un ajuste de tema no hace falta.
-- **B) Borrador explícito en el estado.** `saved` y `draft` separados; la UI muestra `draft`, el stream actualiza `saved` y "guardar" promueve el borrador.
-  - Costo: medio (estado más grande, reglas de merge, tests).
-  - Contrapartida: solo se justifica si el producto pide previsualizar y cancelar.
-- **C) Dejarlo como está.**
-  - Costo: cero hoy.
-  - Contrapartida: el bug queda, y el tercer FAB (2.9) sugiere que la pantalla además se usa como banco de pruebas.
-
-**Recomendación: A.** El criterio es simple: si el único efecto de un cambio es persistirlo, no hay motivo para mantener dos fuentes de verdad. B pasa a ser correcta el día que exista un requisito escrito de "previsualizar sin aplicar". Regla derivada, aplicable a todas las features: la UI envía intenciones (`setThemeMode`), nunca estados completos.
-
----
-
 ### 2.4 La concurrencia está repartida en dos pipelines y `restartable` descarta emisiones
 
 **Qué pasa hoy.** `ChangeThemeEvent` usa `restartable()` (`app_theme_bloc.dart:29-32`), mientras `RetryThemeSyncEvent` y `ErrorEvent` usan `sequential()` en pipelines separados (`:34-42`). `_syncTheme` espera la escritura y emite después del `await` (`:96-99`) sin comprobar `emit.isDone`. El tema pendiente de reintento vive en un campo del Bloc (`:18`, leído por `canRetryLastSync` en `:45`), no en el estado.
