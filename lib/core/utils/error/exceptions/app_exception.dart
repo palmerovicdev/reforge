@@ -12,6 +12,7 @@ sealed class AppException implements Exception {
   const AppException({
     required this.code,
     required this.tag,
+    this.message,
     this.cause,
     this.stackTrace,
   });
@@ -20,12 +21,14 @@ sealed class AppException implements Exception {
   final ErrorTag tag;
   final Object? cause;
   final StackTrace? stackTrace;
+  final String? message;
 
   @override
-  String toString() => '$runtimeType($code, $tag)';
+  String toString() =>
+      '$runtimeType($code, $tag)${message == null ? '' : ': $message'}';
 
   @override
-  int get hashCode => Object.hash(code, tag, cause, stackTrace);
+  int get hashCode => Object.hash(code, tag, cause, stackTrace, message);
 
   @override
   bool operator ==(Object other) {
@@ -34,6 +37,7 @@ sealed class AppException implements Exception {
         other.code == code &&
         other.tag == tag &&
         other.cause == cause &&
-        other.stackTrace == stackTrace;
+        other.stackTrace == stackTrace &&
+        other.message == message;
   }
 }

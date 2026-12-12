@@ -61,6 +61,7 @@ void main() {
 
           expect(result.code, expected.$1);
           expect(result.tag, expected.$2);
+          expect(result.message, 'boom');
           expect(result, isA<DatabaseException>());
         });
       });
@@ -91,6 +92,7 @@ void main() {
         expect(result.code, 1099);
         expect(result.tag, ErrorTag.dbGeneric);
         expect(result.cause, same(wrapped));
+        expect(result.message, 'no cause');
       });
 
       test('does not loop when the wrapper wraps itself', () {
@@ -122,6 +124,7 @@ void main() {
 
         expect(result.code, 1013);
         expect(result.tag, ErrorTag.dbRollback);
+        expect(result.message, contains('rollback failed'));
       });
     });
 
@@ -134,6 +137,7 @@ void main() {
 
         expect(result.code, 2001);
         expect(result.tag, ErrorTag.platformGeneric);
+        expect(result.message, 'nope');
         expect(result, isA<PlatformChannelException>());
       });
 
@@ -151,6 +155,7 @@ void main() {
 
         expect(result.code, 3001);
         expect(result.tag, ErrorTag.networkUnreachable);
+        expect(result.message, 'offline');
         expect(result, isA<IoException>());
       });
 
@@ -159,6 +164,7 @@ void main() {
 
         expect(result.code, 3002);
         expect(result.tag, ErrorTag.timeout);
+        expect(result.message, 'slow');
       });
 
       test('maps HttpException', () {
@@ -196,13 +202,12 @@ void main() {
       });
 
       test('maps JsonUnsupportedObjectError', () {
-        final result = mapException(
-          JsonUnsupportedObjectError(Object()),
-          stack,
-        );
+        final error = JsonUnsupportedObjectError(Object());
+        final result = mapException(error, stack);
 
         expect(result.code, 4002);
         expect(result.tag, ErrorTag.json);
+        expect(result.message, error.toString());
       });
     });
 
@@ -211,6 +216,7 @@ void main() {
 
       expect(result.code, 9001);
       expect(result.tag, ErrorTag.unknown);
+      expect(result.message, result.cause.toString());
       expect(result, isA<UnknownException>());
     });
 

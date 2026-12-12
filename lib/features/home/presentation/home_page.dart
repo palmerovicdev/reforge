@@ -1,9 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:reforge/app/di/injector.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
 import 'package:reforge/core/l10n/error_tag_l10n.dart';
+import 'package:reforge/core/utils/diagnostics/diagnostics.dart';
 import 'package:reforge/core/utils/extensions/build_context.dart';
 
 class HomePage extends StatelessWidget {
@@ -15,7 +17,7 @@ class HomePage extends StatelessWidget {
       (cubit) => cubit.state,
     );
     final theme = st.themeState.dataOrDraft;
-
+    getIt<Diagnostics>().log('HomePage');
     return BlocListener<AppThemeBloc, AppThemeState>(
       listenWhen: (previous, current) {
         final error = current.themeState.error;

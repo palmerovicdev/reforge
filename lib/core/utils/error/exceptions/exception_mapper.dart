@@ -17,6 +17,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
       return mapException(cause, error.trace ?? stack);
     }
     return DatabaseException(
+      message: error.message,
       code: 1099,
       tag: ErrorTag.dbGeneric,
       cause: error,
@@ -28,6 +29,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
 
   if (error is InvalidDataException) {
     return DatabaseException(
+      message: error.message,
       code: 1012,
       tag: ErrorTag.dbInvalidData,
       cause: error,
@@ -36,6 +38,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is CouldNotRollBackException) {
     return DatabaseException(
+      message: error.exception.toString(),
       code: 1013,
       tag: ErrorTag.dbRollback,
       cause: error,
@@ -45,6 +48,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
 
   if (error is services.PlatformException) {
     return PlatformChannelException(
+      message: error.message,
       code: 2001,
       tag: ErrorTag.platformGeneric,
       cause: error,
@@ -53,6 +57,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is services.MissingPluginException) {
     return PlatformChannelException(
+      message: error.message,
       code: 2002,
       tag: ErrorTag.pluginMissing,
       cause: error,
@@ -62,6 +67,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
 
   if (error is TlsException) {
     return IoException(
+      message: error.message,
       code: 3004,
       tag: ErrorTag.tls,
       cause: error,
@@ -70,6 +76,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is SocketException) {
     return IoException(
+      message: error.message,
       code: 3001,
       tag: ErrorTag.networkUnreachable,
       cause: error,
@@ -78,6 +85,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is HttpException) {
     return IoException(
+      message: error.message,
       code: 3003,
       tag: ErrorTag.http,
       cause: error,
@@ -86,6 +94,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is FileSystemException) {
     return IoException(
+      message: error.message,
       code: 3005,
       tag: ErrorTag.fileSystem,
       cause: error,
@@ -94,6 +103,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is IOException) {
     return IoException(
+      message: error.toString(),
       code: 3006,
       tag: ErrorTag.fileSystem,
       cause: error,
@@ -103,6 +113,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
 
   if (error is TimeoutException) {
     return IoException(
+      message: error.message,
       code: 3002,
       tag: ErrorTag.timeout,
       cause: error,
@@ -112,6 +123,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
 
   if (error is JsonUnsupportedObjectError) {
     return ParseException(
+      message: error.toString(),
       code: 4002,
       tag: ErrorTag.json,
       cause: error,
@@ -120,6 +132,7 @@ AppException mapException(Object error, [StackTrace? stack]) {
   }
   if (error is FormatException) {
     return ParseException(
+      message: error.message,
       code: 4001,
       tag: ErrorTag.format,
       cause: error,
@@ -127,7 +140,11 @@ AppException mapException(Object error, [StackTrace? stack]) {
     );
   }
 
-  return UnknownException(cause: error, stackTrace: stack);
+  return UnknownException(
+    cause: error,
+    stackTrace: stack,
+    message: error.toString(),
+  );
 }
 
 DatabaseException _fromSqlite(SqliteException error, StackTrace? stack) {
@@ -151,6 +168,7 @@ DatabaseException _fromSqlite(SqliteException error, StackTrace? stack) {
   };
 
   return DatabaseException(
+    message: error.message,
     code: code,
     tag: tag,
     cause: error,

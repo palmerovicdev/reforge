@@ -19,6 +19,7 @@ import 'package:reforge/app/theme/infrastructure/repositories/theme_repository_i
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart'
     as _i637;
 import 'package:reforge/core/database/app_database.dart' as _i195;
+import 'package:reforge/core/utils/diagnostics/diagnostics.dart' as _i483;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -28,6 +29,7 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     gh.singleton<_i195.AppDatabase>(() => _i195.AppDatabase());
+    gh.singleton<_i483.Diagnostics>(() => _i483.Diagnostics());
     gh.singleton<_i1056.ThemeRepository>(
       () => _i463.ThemeRepositoryImpl(gh<_i195.AppDatabase>()),
     );
