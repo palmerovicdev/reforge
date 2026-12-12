@@ -1,10 +1,10 @@
-# Revisión de arquitectura — ReForge
+# 01 · Revisión de arquitectura — ReForge
 
 - **Fecha:** 09-12-2026 20:02
 - **Alcance:** `lib/` y `test/` completos, contrastados con `docs/architecture.md`, `AGENTS.md`, `pubspec.yaml`, `build.yaml`, `l10n.yaml` y las fuentes de `drift` 2.35.2 y `material_ui` 1.13.0 en el pub-cache.
 - **Punto de comparación:** `HEAD d0c7802`, **con el árbol de trabajo sucio**. La revisión describe el árbol de trabajo, no `HEAD`: hay un refactor de migraciones a medias que es parte central de los hallazgos.
 - **Verificación ejecutada:** `flutter analyze` sin errores (2 infos de `deprecated_member_use` en archivos generados) y `flutter test` con 38 tests aprobados.
-- **Relación con las revisiones anteriores:** continúa `plans/06-12-26/revision-arquitectura-23:52.md`. La sección 1.4 compara hallazgo por hallazgo qué se cerró y qué sigue abierto.
+- **Relación con las revisiones anteriores:** continúa `plans/001-(06-12-26)/02-revision-arquitectura-23:52.md`. La sección 1.4 compara hallazgo por hallazgo qué se cerró y qué sigue abierto.
 - **Cómo leerlo:** cada hallazgo responde cuatro preguntas — qué pasa hoy con evidencia `ruta:línea`, por qué importa, qué opciones hay con su costo y su contrapartida, y qué conviene con qué criterio deja de aplicar.
 
 ---

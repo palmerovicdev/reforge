@@ -1,17 +1,19 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
-import 'package:equatable/equatable.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/theme/infrastructure/tables/theme_table.dart';
-import 'package:reforge/core/constants/theme.dart';
+import 'package:reforge/core/utils/constants/theme.dart';
 
 @copyWith
-final class ThemeModel with Equatable {
+@serialize
+@overrideEquality
+final class ThemeModel {
   final ThemeMode themeMode;
   final FlexScheme scheme;
   final VisualDensityType flexSchemeVisualDensity;
   final bool trueBlack;
   final bool denseTextFields;
+  @redact
   final int id;
 
   const ThemeModel({
@@ -22,15 +24,6 @@ final class ThemeModel with Equatable {
     this.denseTextFields = kThemeDenseTextFields,
     this.id = kThemeId,
   });
-
-  @override
-  List<Object?> get props => [
-    themeMode,
-    scheme,
-    flexSchemeVisualDensity,
-    trueBlack,
-    denseTextFields,
-  ];
 
   ThemeModel copyWith({
     ThemeMode? themeMode,
@@ -48,4 +41,35 @@ final class ThemeModel with Equatable {
     denseTextFields: denseTextFields ?? this.denseTextFields,
     id: id ?? this.id,
   );
+
+  Map<String, dynamic> toMap() => {
+    'themeMode': themeMode.name,
+    'scheme': scheme.name,
+    'flexSchemeVisualDensity': flexSchemeVisualDensity.name,
+    'trueBlack': trueBlack,
+    'denseTextFields': denseTextFields,
+    'id': id,
+  };
+
+  @override
+  int get hashCode => Object.hash(
+    themeMode,
+    scheme,
+    flexSchemeVisualDensity,
+    trueBlack,
+    denseTextFields,
+    id,
+  );
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ThemeModel &&
+        other.themeMode == themeMode &&
+        other.scheme == scheme &&
+        other.flexSchemeVisualDensity == flexSchemeVisualDensity &&
+        other.trueBlack == trueBlack &&
+        other.denseTextFields == denseTextFields &&
+        other.id == id;
+  }
 }

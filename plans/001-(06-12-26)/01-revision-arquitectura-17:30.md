@@ -1,4 +1,4 @@
-# Revisión de arquitectura — ReForge
+# 01 · Revisión de arquitectura — ReForge
 
 - **Fecha:** 06-12-2026 17:30
 - **Alcance:** `lib/` completo (26 archivos, 736 líneas sin código generado), contrastado con `docs/architecture.md`, `pubspec.yaml`, `build.yaml` y las fuentes de `drift` 2.35.4 y `flutter_bloc` 9.1.2 en el pub-cache.

@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
-import 'package:reforge/core/extensions/build_context.dart';
 import 'package:reforge/core/l10n/error_tag_l10n.dart';
+import 'package:reforge/core/utils/extensions/build_context.dart';
 
 class HomePage extends StatelessWidget {
   const new({super.key});

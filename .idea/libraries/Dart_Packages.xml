@@ -346,13 +346,6 @@
             </list>
           </value>
         </entry>
-        <entry key="equatable">
-          <value>
-            <list>
-              <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/equatable-3.0.0/lib" />
-            </list>
-          </value>
-        </entry>
         <entry key="extension_discovery">
           <value>
             <list>
@@ -1324,7 +1317,6 @@
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/drift_flutter-0.3.1/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/dtd-4.0.0/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/dwds-27.2.1/lib" />
-      <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/equatable-3.0.0/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/extension_discovery-2.1.0/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/fake_async-1.3.3/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/ffi-2.2.0/lib" />

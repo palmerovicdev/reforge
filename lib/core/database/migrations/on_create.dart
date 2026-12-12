@@ -1,8 +1,8 @@
 
 import 'package:drift/drift.dart';
 import 'package:reforge/app/theme/infrastructure/tables/theme_table.dart';
-import 'package:reforge/core/constants/theme.dart';
 import 'package:reforge/core/database/app_database.dart';
+import 'package:reforge/core/utils/constants/theme.dart';
 
 extension OnCreateMigration on AppDatabase {
   OnCreate get schemaCreate => (m) async {

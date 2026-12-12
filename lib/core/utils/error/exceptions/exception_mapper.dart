@@ -4,8 +4,8 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:flutter/services.dart' as services;
-import 'package:reforge/core/error/error_tag.dart';
-import 'package:reforge/core/error/exceptions/app_exception.dart';
+import 'package:reforge/core/utils/error/error_tag.dart';
+import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 AppException mapException(Object error, [StackTrace? stack]) {

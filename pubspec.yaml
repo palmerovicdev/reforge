@@ -23,7 +23,6 @@ dependencies:
   flex_color_scheme: ^9.0.0
   flutter_bloc: ^9.1.2
   json_annotation: ^4.12.0
-  equatable: ^3.0.0
   analyzer_kit_annotation: ^2.0.0
   drift: ^2.35.4
   drift_flutter: ^0.3.1

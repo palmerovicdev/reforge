@@ -5,8 +5,8 @@ import 'package:reforge/app/theme/domain/model/theme_model.dart';
 import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
-import 'package:reforge/core/error/error_tag.dart';
-import 'package:reforge/core/error/exceptions/app_exception.dart';
+import 'package:reforge/core/utils/error/error_tag.dart';
+import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 class _FakeThemeRepository implements ThemeRepository {
@@ -27,6 +27,7 @@ class _FakeThemeRepository implements ThemeRepository {
       );
     }
     writes.add(theme);
+    controller.add(theme);
     return 1;
   }
 }
@@ -75,23 +76,28 @@ void main() {
     );
     bloc.add(RetryThemeSyncEvent());
     final state = await recovered;
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
 
     expect(state.themeState.error, isNull);
-    expect(state.themeState.data, isNotNull);
+    expect(state.themeState.draft, isNotNull);
     expect(repository.writes, hasLength(1));
+    expect(bloc.state.themeState.error, isNull);
     expect(bloc.canRetryLastSync, isFalse);
   });
 
   test('a local theme change never writes nor reports an error', () async {
+    final previewed = ThemeModel();
     final state = bloc.stream.firstWhere(
-      (state) => state.themeState.data != null,
+      (state) => state.themeState.draft == previewed,
     );
 
-    bloc.add(ChangeThemeEvent(ThemeModel()));
+    bloc.add(ChangeThemeEvent(previewed));
     await state;
 
     expect(repository.writes, isEmpty);
-    expect(bloc.canRetryLastSync, isFalse);
+    expect(bloc.state.themeState.error, isNull);
+    expect(bloc.state.themeState.dataOrDraft, previewed);
   });
 
   test('retrying with nothing pending is a no-op', () async {

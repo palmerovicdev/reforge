@@ -1,9 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reforge/core/error/error_tag.dart';
 import 'package:reforge/core/l10n/app_localizations.dart';
 import 'package:reforge/core/l10n/error_tag_l10n.dart';
+import 'package:reforge/core/utils/error/error_tag.dart';
 
 void main() {
   test('every ErrorTag resolves to a message in every locale', () {

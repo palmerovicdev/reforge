@@ -1,9 +1,9 @@
-# Revisión de arquitectura — ReForge
+# 02 · Revisión de arquitectura — ReForge
 
 - **Fecha:** 06-12-2026 23:52
 - **Alcance:** `lib/` y `test/` completos en `HEAD 0f2f41a`, contrastados con `docs/architecture.md`, `AGENTS.md`, `pubspec.yaml` y `build.yaml`, más las fuentes de `drift` 2.35.4, `flutter_bloc` 9.1.2 y `bloc_concurrency` 0.3.1 en el pub-cache.
 - **Verificación ejecutada:** `flutter analyze` sin errores (2 infos en archivos generados) y `flutter test` con 38 tests aprobados.
-- **Relación con la revisión anterior:** reemplaza el estado de `plans/06-12-26/revision-arquitectura-17:30.md`. Tres commits posteriores (`f91fb24`, `49bbe27`, `0f2f41a`) resolvieron `ErrorState`, el manejo silencioso de errores y la ausencia de tests. Los hallazgos estructurales de esa revisión (migraciones, ciclo dominio↔infraestructura, ubicación del tema y propiedad del Bloc) siguen abiertos; el mecanismo cambió de Cubit a Bloc y agrega matices nuevos.
+- **Relación con la revisión anterior:** reemplaza el estado de `plans/001-(06-12-26)/01-revision-arquitectura-17:30.md`. Tres commits posteriores (`f91fb24`, `49bbe27`, `0f2f41a`) resolvieron `ErrorState`, el manejo silencioso de errores y la ausencia de tests. Los hallazgos estructurales de esa revisión (migraciones, ciclo dominio↔infraestructura, ubicación del tema y propiedad del Bloc) siguen abiertos; el mecanismo cambió de Cubit a Bloc y agrega matices nuevos.
 
 ---
 

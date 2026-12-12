@@ -1,5 +1,5 @@
 import 'package:reforge/app/theme/domain/model/theme_model.dart';
-import 'package:reforge/core/error/exceptions/app_exception.dart';
+import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 
 abstract class AppThemeEvent {}
 

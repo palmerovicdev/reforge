@@ -7,8 +7,8 @@ import 'package:reforge/app/theme/domain/model/theme_model.dart';
 import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
-import 'package:reforge/core/constants/theme.dart';
-import 'package:reforge/core/error/exceptions/exception_mapper.dart';
+import 'package:reforge/core/utils/constants/theme.dart';
+import 'package:reforge/core/utils/error/exceptions/exception_mapper.dart';
 
 @singleton
 class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
