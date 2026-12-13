@@ -25,6 +25,7 @@ class DiagnosticsService {
     }
   }
 
+  // TODO 2026-12-12, victorpalmero: debe crearse el record con el record factory
   void record(DiagnosticsRecord record) => _loop.record(record);
 
   void addProcessor(DiagnosticProcessor processor) =>

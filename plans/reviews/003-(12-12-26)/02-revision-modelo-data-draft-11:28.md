@@ -2,7 +2,7 @@
 
 - **Fecha:** 12-12-2026 11:28
 - **Alcance:** los cambios en stage (`lib/app/theme/presentation/bloc/`, `../../lib/core/utils/generics`, eliminación de `base_default_state.dart`, `HomePage` y planes) más el cambio sin stage en `lib/app/app.dart:32`.
-- **Punto de comparación:** `plans/003-(12-12-26)/01-verificacion-concurrencia-tema-10:40.md` y los hallazgos 2.3 y 2.4 de `plans/002-(09-12-26)/01-revision-arquitectura-20:02.md`.
+- **Punto de comparación:** `plans/reviews/003-(12-12-26)/01-verificacion-concurrencia-tema-10:40.md` y los hallazgos 2.3 y 2.4 de `plans/reviews/002-(09-12-26)/01-revision-arquitectura-20:02.md`.
 - **Verificación ejecutada:** `flutter analyze` (3 issues: 2 infos en archivo generado y 1 warning nuevo), `flutter test` (**36 aprobados, 2 fallidos**) y tres pruebas deterministas temporales con un repositorio falso que emite por el stream después de escribir. Las pruebas temporales se ejecutaron fuera del árbol de trabajo y se eliminaron.
 - **Conclusión:** la dirección es buena y resuelve los dos defectos de concurrencia verificados el 10:46, pero la forma elegida tiene un coste: usa un único campo `draft` para tres cosas distintas —vista previa, escritura en curso y destino del reintento—. Eso deja la suite en rojo, permite reintentos sin que haya fallado nada y mantiene el defecto original de "previsualizar y guardar persiste otro modo".
 - **Actualización 12-12-2026 11:30:** los cambios revisados se commitearon en `e9f2a78` durante la revisión. Se corrigió `test/features/theme/presentation/bloc/app_theme_bloc_test.dart`: el fake emite por el stream al escribir, se reemplazaron dos aserciones sobre campos que dejaron de ser nullables y se retiró `expect(canRetryLastSync, isFalse)` del test de vista previa, porque el diseño actual hace que una preview llene `draft`. Resultado: `flutter test` con 38 aprobados y `flutter analyze` con solo las 2 infos del archivo generado. Queda cerrado el hallazgo 2.3 en lo que respecta a la suite; siguen abiertos 2.1 y 2.2.
@@ -82,7 +82,7 @@ A WRITES: [dark]
 A DATA:   dark
 ```
 
-El usuario ve `light` y la base recibe `dark`. El hallazgo 2.3 de `plans/002-(09-12-26)/01-revision-arquitectura-20:02.md` describía exactamente este recorrido; el cambio en stage elimina esa sección del plan (`git diff --cached plans/002-(09-12-26)/...`), pero no modifica los dos FAB. Borrar el hallazgo del documento no lo resuelve.
+El usuario ve `light` y la base recibe `dark`. El hallazgo 2.3 de `plans/reviews/002-(09-12-26)/01-revision-arquitectura-20:02.md` describía exactamente este recorrido; el cambio en stage elimina esa sección del plan (`git diff --cached plans/reviews/002-(09-12-26)/...`), pero no modifica los dos FAB. Borrar el hallazgo del documento no lo resuelve.
 
 **Por qué importa.** Es el defecto de producto más visible de los tres: la interfaz muestra un tema y se guarda otro. El nuevo modelo `draft` hacía posible arreglarlo —el guardado podría promover el draft—, pero la UI sigue haciendo el cálculo ella misma y envía un tema distinto. Con 15 áreas funcionales en el roadmap, el patrón "la UI calcula el valor y el Bloc lo persiste" se replica en cada pantalla de preferencias.
 

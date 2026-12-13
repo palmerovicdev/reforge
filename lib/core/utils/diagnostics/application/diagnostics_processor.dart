@@ -3,5 +3,4 @@ import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record.d
 
 abstract class DiagnosticProcessor {
   void process(DiagnosticsRecord record);
-  void clean();
 }

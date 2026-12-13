@@ -1,7 +1,7 @@
 # 01 · Verificación de la corrección de concurrencia del tema
 
 - **Fecha:** 12-12-2026 10:40
-- **Alcance:** el cambio sin commitear en `lib/app/theme/presentation/bloc/app_theme_bloc.dart` y `app_theme_state.dart`, contrastado con la sección 2.4 de `plans/002-(09-12-26)/01-revision-arquitectura-20:02.md`.
+- **Alcance:** el cambio sin commitear en `lib/app/theme/presentation/bloc/app_theme_bloc.dart` y `app_theme_state.dart`, contrastado con la sección 2.4 de `plans/reviews/002-(09-12-26)/01-revision-arquitectura-20:02.md`.
 - **Fuentes verificadas:** `bloc_concurrency` 0.3.2 y `bloc` 9.2.3 en el pub-cache (la revisión anterior citaba 0.3.1; la diferencia entre ambas versiones es solo de ignores de lint, la semántica es la misma), documentación oficial de `bloc_concurrency` y los 38 tests del proyecto.
 - **Verificación ejecutada:** `flutter test` (38 aprobados), `flutter analyze` (2 infos en archivo generado) y tres pruebas deterministas temporales con repositorios falsos y escrituras controladas por `Completer`. Las pruebas temporales se ejecutaron fuera del árbol de trabajo y se eliminaron.
 - **Conclusión:** el cambio implementa la mitad visible de la recomendación 2.4 —agrega `emit.isDone` y mueve el destino del reintento al estado—, pero **no cierra el hallazgo**. Introduce dos regresiones verificadas: escrituras en cascada del tema anterior cuando dos eventos se solapan, y pérdida de la acción de reintento después de un guardado exitoso.
