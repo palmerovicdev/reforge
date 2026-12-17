@@ -23,7 +23,6 @@ class ThemeTable extends Table {
 }
 
 @serialize
-@overrideEquality
 class ThemeModel extends ThemeEntity {
   @redact
   final int id;
@@ -47,24 +46,5 @@ class ThemeModel extends ThemeEntity {
   };
 
   @override
-  int get hashCode => Object.hash(
-    themeMode,
-    scheme,
-    flexSchemeVisualDensity,
-    trueBlack,
-    denseTextFields,
-    id,
-  );
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is ThemeModel &&
-        other.themeMode == themeMode &&
-        other.scheme == scheme &&
-        other.flexSchemeVisualDensity == flexSchemeVisualDensity &&
-        other.trueBlack == trueBlack &&
-        other.denseTextFields == denseTextFields &&
-        other.id == id;
-  }
+  List<Object?> get props => [...super.props, id];
 }

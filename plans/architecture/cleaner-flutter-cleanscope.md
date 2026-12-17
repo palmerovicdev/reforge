@@ -40,13 +40,13 @@ Y el criterio de éxito: **escalabilidad**, **confiabilidad** (tests en verde) y
 
 Cinco principios con código Dart, todos encaminados a lo mismo: **escribir código nuevo sin romper lo que ya funciona**.
 
-| Principio | Aplicación concreta en la serie |
-|---|---|
-| **S**RP | `signUp` no valida + serializa + persiste: se parte en `FormzInput` (validación) y `Repository` (I/O) |
-| **O**CP | `PayableInterface` + `PaymentFactory` en vez de `if/else if` creciente |
-| **L**SP | Cambiar cualquier implementación de una interfaz sin romper el consumidor (`RubberDuck` no implementa `fly`) |
-| **I**SP | `FlyInterface` separada de `Animal` para que `Dog` no implemente `fly()` con `throw` |
-| **D**IP | `BusinessLogic` depende de `DataRepositoryInterface`, no de `DataRepository` |
+| Principio | Aplicación concreta en la serie                                                                              |
+|-----------|--------------------------------------------------------------------------------------------------------------|
+| **S**RP   | `signUp` no valida + serializa + persiste: se parte en `FormzInput` (validación) y `Repository` (I/O)        |
+| **O**CP   | `PayableInterface` + `PaymentFactory` en vez de `if/else if` creciente                                       |
+| **L**SP   | Cambiar cualquier implementación de una interfaz sin romper el consumidor (`RubberDuck` no implementa `fly`) |
+| **I**SP   | `FlyInterface` separada de `Animal` para que `Dog` no implemente `fly()` con `throw`                         |
+| **D**IP   | `BusinessLogic` depende de `DataRepositoryInterface`, no de `DataRepository`                                 |
 
 Detalle fino: la clave de LSP/ISP aquí es que **una interfaz mal abstraída se paga con `throw Exception('no aplica')`** en las implementaciones. Si ves eso, la abstracción está mal.
 
@@ -97,8 +97,8 @@ Puntos clave que remarca:
 - `Model extends Entity`, constructor que reenvía con `super(...)`, y campos extra declarados en el modelo.
 - `fromJson` / `toJson` como responsabilidad del modelo.
 - Comparativa **Equatable + json_serializable vs Freezed**:
-  - **Freezed**: inmutabilidad, `copyWith`, igualdad por valor, unions, JSON. Pero **una clase `freezed` no puede heredar de otra**, lo que rompe la separación entidad/modelo.
-  - **Decisión de CleanScope**: `equatable` para entidades y modelos; `freezed` **solo para estados** de presentación.
+    - **Freezed**: inmutabilidad, `copyWith`, igualdad por valor, unions, JSON. Pero **una clase `freezed` no puede heredar de otra**, lo que rompe la separación entidad/modelo.
+    - **Decisión de CleanScope**: `equatable` para entidades y modelos; `freezed` **solo para estados** de presentación.
 - Errata importante: el snippet de `StoreItemFirestore.fromFirestore` devuelve `StoreItemModel` desde un factory de `StoreItemFirestore` (el propio autor lo llama "un desastre total").
 
 ## Vol. 7 — DataSources
@@ -125,11 +125,15 @@ catch:
 Y el patrón de inyección que repite hasta el cansancio:
 
 ```dart
-SomeRepository({
-  required ILocalDataSource localDataSource,
-  required IRemoteDataSource remoteDataSource,
+SomeRepository
+(
+{
+required
+ILocalDataSource
+localDataSource,
+required IRemoteDataSource remoteDataSource,
 }) : _localDataSource = localDataSource,
-     _remoteDataSource = remoteDataSource;
+_remoteDataSource = remoteDataSource;
 
 final ILocalDataSource _localDataSource;
 ```
@@ -150,10 +154,10 @@ final ILocalDataSource _localDataSource;
 - Criterios para elegir gestor de estado: **previsibilidad** (código aburrido), **testeabilidad** (pocas deps, config fácil, cobertura alcanzable), beneficios únicos.
 - Veredicto: **bloc** si la app puede volverse gigante (madurez, `bloc_test`, `bloc_concurrency`, `EventTransformers`); **riverpod** como alternativa sólida; `riverbloc` para combinar.
 - **Patrón Page-View** (lo más valioso del volumen):
-  - `Page` inyecta el Bloc con `BlocProvider` y renderiza la `View` con **un `BuildContext` nuevo**.
-  - Evita el clásico "no puedo leer el bloc desde este context".
-  - Acota el alcance del Bloc a la rama del árbol que lo consume, no global.
-  - Testea la Page (¿renderiza la View?) y la View (inyectando un `MockBloc` con `whenListen`) por separado.
+    - `Page` inyecta el Bloc con `BlocProvider` y renderiza la `View` con **un `BuildContext` nuevo**.
+    - Evita el clásico "no puedo leer el bloc desde este context".
+    - Acota el alcance del Bloc a la rama del árbol que lo consume, no global.
+    - Testea la Page (¿renderiza la View?) y la View (inyectando un `MockBloc` con `whenListen`) por separado.
 - **Alcance mínimo del `BlocBuilder`**: no envolver el `Scaffold` entero; solo el widget que consume el estado.
 - **Reutilización**: si un widget va a reutilizarse, **parametriza la interacción** (`VoidCallback? onRestore`) en vez de acoplarlo a `context.read<CounterBloc>().add(Reset())`.
 - Cierre honesto del autor: *"CleanScope sigue siendo una opción sólida, pero mis opiniones cambiaron; hay dónde funcionó y dónde había margen de mejora."*
@@ -202,29 +206,29 @@ features/<feature>/
 
 ## 3.3 Stack recomendado
 
-| Pieza | Elección | Por qué |
-|---|---|---|
-| Estado | `flutter_bloc` (+ `bloc_concurrency`) | previsible, `bloc_test`, transformers |
-| Inmutabilidad/igualdad | `equatable` | `props`, herencia posible (Freezed no) |
-| Estado de UI | `freezed` | unions + `when/maybeWhen` |
-| HTTP | `dio` | decodifica JSON, `BaseOptions` reutilizable |
-| Local | `hive` | simple, sin SQL |
-| Tests | `mocktail` + `bloc_test` | sin codegen de mocks |
+| Pieza                  | Elección                              | Por qué                                     |
+|------------------------|---------------------------------------|---------------------------------------------|
+| Estado                 | `flutter_bloc` (+ `bloc_concurrency`) | previsible, `bloc_test`, transformers       |
+| Inmutabilidad/igualdad | `equatable`                           | `props`, herencia posible (Freezed no)      |
+| Estado de UI           | `freezed`                             | unions + `when/maybeWhen`                   |
+| HTTP                   | `dio`                                 | decodifica JSON, `BaseOptions` reutilizable |
+| Local                  | `hive`                                | simple, sin SQL                             |
+| Tests                  | `mocktail` + `bloc_test`              | sin codegen de mocks                        |
 
 ## 3.4 Erratas y puntos débiles del material (para que no las copies)
 
-| Vol. | Problema | Corrección |
-|---|---|---|
-| 2, 4 | `class X extends IInterface` | en Dart lo idiomático es `implements` para contratos |
-| 7 | `AnotherRemoteDataSource` usa `response` (variable inexistente) y su firma no coincide con la interfaz | usar `result.statusCode` y respetar la firma |
-| 7 | `LocalDataSource.getSomeModel()` no es `async` en la interfaz pero sí en el uso | unificar a `Future` |
-| 8 | El `try` envuelve también el `save` local: si falla el guardado, **descartas datos frescos** y devuelves caché vieja | aislar el `save` en su propio `try` (lo hago en el ejemplo) |
-| 8 | `CacheError` vs `CacheException` (nombres inconsistentes en toda la serie) | jerarquía única de excepciones |
-| 6 | `json_serializable` + herencia: los campos heredados **no** se serializan solos | serialización manual, o anotar también la base, o Freezed (que rompe la herencia) |
-| 6 | Un modelo que añade campos y no sobrescribe `props` hereda la igualdad de la entidad | `props => [...super.props, extra]` |
-| 10 | `textTheme.headline1` | deprecado: `displayLarge` / `headlineLarge` |
-| 1 | "no podemos desacoplar demasiado en Flutter" | falso dentro de la propia serie: vol. 10 desacopla UI por completo |
-| — | **Nunca formaliza el manejo de errores** (no hay `Failure`/`Result`) | jerarquía de excepciones + mapeo en el Bloc (abajo) |
+| Vol. | Problema                                                                                                             | Corrección                                                                        |
+|------|----------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| 2, 4 | `class X extends IInterface`                                                                                         | en Dart lo idiomático es `implements` para contratos                              |
+| 7    | `AnotherRemoteDataSource` usa `response` (variable inexistente) y su firma no coincide con la interfaz               | usar `result.statusCode` y respetar la firma                                      |
+| 7    | `LocalDataSource.getSomeModel()` no es `async` en la interfaz pero sí en el uso                                      | unificar a `Future`                                                               |
+| 8    | El `try` envuelve también el `save` local: si falla el guardado, **descartas datos frescos** y devuelves caché vieja | aislar el `save` en su propio `try` (lo hago en el ejemplo)                       |
+| 8    | `CacheError` vs `CacheException` (nombres inconsistentes en toda la serie)                                           | jerarquía única de excepciones                                                    |
+| 6    | `json_serializable` + herencia: los campos heredados **no** se serializan solos                                      | serialización manual, o anotar también la base, o Freezed (que rompe la herencia) |
+| 6    | Un modelo que añade campos y no sobrescribe `props` hereda la igualdad de la entidad                                 | `props => [...super.props, extra]`                                                |
+| 10   | `textTheme.headline1`                                                                                                | deprecado: `displayLarge` / `headlineLarge`                                       |
+| 1    | "no podemos desacoplar demasiado en Flutter"                                                                         | falso dentro de la propia serie: vol. 10 desacopla UI por completo                |
+| —    | **Nunca formaliza el manejo de errores** (no hay `Failure`/`Result`)                                                 | jerarquía de excepciones + mapeo en el Bloc (abajo)                               |
 
 ---
 
@@ -271,7 +275,9 @@ test/features/movies/
 // lib/core/errors/exceptions.dart
 class AppException implements Exception {
   const AppException(this.message);
+
   final String message;
+
   @override
   String toString() => '$runtimeType: $message';
 }
@@ -369,7 +375,8 @@ class MovieModel extends Movie {
     );
   }
 
-  Map<String, dynamic> toJson() => <String, dynamic>{
+  Map<String, dynamic> toJson() =>
+      <String, dynamic>{
         'id': id,
         'title': title,
         'poster_url': posterUrl,
@@ -439,6 +446,7 @@ import '../../models/movie_model.dart';
 
 abstract class ILocalMovieDataSource {
   Future<List<MovieModel>> getLatestMovies();
+
   Future<void> saveLatestMovies(List<MovieModel> movies);
 }
 ```
@@ -502,7 +510,8 @@ class MovieRepository implements IMovieRepository {
   MovieRepository({
     required ILocalMovieDataSource localDataSource,
     required IRemoteMovieDataSource remoteDataSource,
-  })  : _localDataSource = localDataSource,
+  })
+      : _localDataSource = localDataSource,
         _remoteDataSource = remoteDataSource;
 
   final ILocalMovieDataSource _localDataSource;
@@ -541,6 +550,7 @@ part 'movies_event.freezed.dart';
 @freezed
 class MoviesEvent with _$MoviesEvent {
   const factory MoviesEvent.fetched() = MoviesFetched;
+
   const factory MoviesEvent.refreshed() = MoviesRefreshed;
 }
 ```
@@ -556,8 +566,11 @@ part 'movies_state.freezed.dart';
 @freezed
 class MoviesState with _$MoviesState {
   const factory MoviesState.initial() = MoviesInitial;
+
   const factory MoviesState.loading() = MoviesLoading;
+
   const factory MoviesState.success(List<Movie> movies) = MoviesSuccess;
+
   const factory MoviesState.failure(String message) = MoviesFailure;
 }
 ```
@@ -586,16 +599,12 @@ class MoviesBloc extends Bloc<MoviesEvent, MoviesState> {
 
   final GetLatestMovies _getLatestMovies;
 
-  Future<void> _onFetched(
-    MoviesFetched event,
-    Emitter<MoviesState> emit,
-  ) =>
+  Future<void> _onFetched(MoviesFetched event,
+      Emitter<MoviesState> emit,) =>
       _load(emit);
 
-  Future<void> _onRefreshed(
-    MoviesRefreshed event,
-    Emitter<MoviesState> emit,
-  ) =>
+  Future<void> _onRefreshed(MoviesRefreshed event,
+      Emitter<MoviesState> emit,) =>
       _load(emit);
 
   Future<void> _load(Emitter<MoviesState> emit) async {
@@ -637,11 +646,13 @@ class MoviesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => MoviesBloc(
+      create: (_) =>
+      MoviesBloc(
         getLatestMovies: GetLatestMovies(
           movieRepository: context.read<IMovieRepository>(),
         ),
-      )..add(const MoviesEvent.fetched()),
+      )
+        ..add(const MoviesEvent.fetched()),
       // La View recibe un BuildContext NUEVO, ya por debajo del provider.
       child: const MoviesView(),
     );
@@ -673,30 +684,32 @@ class MoviesView extends StatelessWidget {
           return state.when(
             initial: () => const SizedBox.shrink(),
             loading: () => const Center(child: CircularProgressIndicator()),
-            success: (movies) => RefreshIndicator(
-              onRefresh: () async {
-                context.read<MoviesBloc>().add(const MoviesEvent.refreshed());
-              },
-              child: ListView.separated(
-                padding: const EdgeInsets.all(16),
-                itemCount: movies.length,
-                separatorBuilder: (_, __) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  final movie = movies[index];
-                  return MovieCard(
-                    movie: movie,
-                    onTap: () {
-                      // La navegación la decide la View, no el widget.
+            success: (movies) =>
+                RefreshIndicator(
+                  onRefresh: () async {
+                    context.read<MoviesBloc>().add(const MoviesEvent.refreshed());
+                  },
+                  child: ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: movies.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final movie = movies[index];
+                      return MovieCard(
+                        movie: movie,
+                        onTap: () {
+                          // La navegación la decide la View, no el widget.
+                        },
+                      );
                     },
-                  );
-                },
-              ),
-            ),
-            failure: (message) => _ErrorView(
-              message: message,
-              onRetry: () =>
-                  context.read<MoviesBloc>().add(const MoviesEvent.refreshed()),
-            ),
+                  ),
+                ),
+            failure: (message) =>
+                _ErrorView(
+                  message: message,
+                  onRetry: () =>
+                      context.read<MoviesBloc>().add(const MoviesEvent.refreshed()),
+                ),
           );
         },
       ),
@@ -774,7 +787,10 @@ class MovieCard extends StatelessWidget {
                   movie.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme
+                      .of(context)
+                      .textTheme
+                      .titleMedium,
                 ),
               ),
             ],
@@ -969,7 +985,8 @@ void main() {
       },
       build: () => MoviesBloc(getLatestMovies: getLatestMovies),
       act: (bloc) => bloc.add(const MoviesEvent.fetched()),
-      expect: () => <MoviesState>[
+      expect: () =>
+      <MoviesState>[
         const MoviesState.loading(),
         const MoviesState.success(tMovies),
       ],
@@ -983,7 +1000,8 @@ void main() {
       },
       build: () => MoviesBloc(getLatestMovies: getLatestMovies),
       act: (bloc) => bloc.add(const MoviesEvent.fetched()),
-      expect: () => <MoviesState>[
+      expect: () =>
+      <MoviesState>[
         const MoviesState.loading(),
         const MoviesState.failure('Sin conexión y sin datos guardados.'),
       ],
