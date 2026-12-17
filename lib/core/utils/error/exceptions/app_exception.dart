@@ -1,4 +1,4 @@
-import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
+import 'package:equatable/equatable.dart';
 import 'package:reforge/core/utils/error/error_tag.dart';
 
 part 'database_exception.dart';
@@ -7,8 +7,7 @@ part 'parse_exception.dart';
 part 'platform_exception.dart';
 part 'unknown_exception.dart';
 
-@overrideEquality
-sealed class AppException implements Exception {
+sealed class AppException extends Equatable implements Exception {
   const AppException({
     required this.code,
     required this.tag,
@@ -28,16 +27,5 @@ sealed class AppException implements Exception {
       '$runtimeType($code, $tag)${message == null ? '' : ': $message'}';
 
   @override
-  int get hashCode => Object.hash(code, tag, cause, stackTrace, message);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is AppException &&
-        other.code == code &&
-        other.tag == tag &&
-        other.cause == cause &&
-        other.stackTrace == stackTrace &&
-        other.message == message;
-  }
+  List<Object?> get props => [code, tag, cause, stackTrace, message,];
 }

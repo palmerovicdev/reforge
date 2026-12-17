@@ -1,9 +1,9 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
+import 'package:equatable/equatable.dart';
 import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 
 @copyWith
-@overrideEquality
-class BaseState<T> {
+class BaseState<T> extends Equatable {
   final T data;
   final T? draft;
   final AppException? error;
@@ -56,14 +56,9 @@ class BaseState<T> {
       );
 
   @override
-  int get hashCode => Object.hash(data, draft, error);
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is BaseState<T> &&
-        other.data == data &&
-        other.draft == draft &&
-        other.error == error;
-  }
+  List<Object?> get props => [
+    data,
+    draft,
+    error,
+  ];
 }
