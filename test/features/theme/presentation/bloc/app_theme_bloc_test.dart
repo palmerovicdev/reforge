@@ -97,7 +97,7 @@ void main() {
 
     expect(repository.writes, isEmpty);
     expect(bloc.state.themeState.error, isNull);
-    expect(bloc.state.themeState.dataOrDraft, previewed);
+    expect(bloc.state.themeState.draftOrData, previewed);
   });
 
   test('retrying with nothing pending is a no-op', () async {

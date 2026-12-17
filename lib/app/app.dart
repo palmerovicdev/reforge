@@ -29,7 +29,7 @@ class _BuildApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AppThemeBloc, AppThemeState>(
       builder: (context, state) {
-        var theme = state.themeState.dataOrDraft;
+        var theme = state.themeState.draftOrData;
 
         return MaterialApp.router(
           routerConfig: router,

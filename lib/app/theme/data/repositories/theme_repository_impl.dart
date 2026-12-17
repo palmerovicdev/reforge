@@ -7,7 +7,9 @@ import 'package:reforge/core/utils/constants/theme.dart';
 
 @Singleton(as: ThemeRepository)
 class ThemeRepositoryImpl implements ThemeRepository {
-  const ThemeRepositoryImpl(this._db);
+  const ThemeRepositoryImpl({
+    required AppDatabase db,
+  }) : _db = db;
 
   final AppDatabase _db;
 

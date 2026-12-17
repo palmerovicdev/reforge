@@ -1,6 +1,6 @@
 
 import 'package:drift/drift.dart';
-import 'package:reforge/app/theme/infrastructure/tables/theme_table.dart';
+import 'package:reforge/app/theme/domain/model/theme_model.dart';
 import 'package:reforge/core/database/app_database.dart';
 import 'package:reforge/core/utils/constants/theme.dart';
 

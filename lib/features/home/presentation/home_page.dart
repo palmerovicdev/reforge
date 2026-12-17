@@ -16,7 +16,7 @@ class HomePage extends StatelessWidget {
     final st = context.select<AppThemeBloc, AppThemeState>(
       (cubit) => cubit.state,
     );
-    final theme = st.themeState.dataOrDraft;
+    final theme = st.themeState.draftOrData;
     getIt<Diagnostics>().log('HomePage');
     return BlocListener<AppThemeBloc, AppThemeState>(
       listenWhen: (previous, current) {

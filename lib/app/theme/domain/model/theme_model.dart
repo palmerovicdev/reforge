@@ -1,7 +1,6 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reforge/app/theme/infrastructure/tables/theme_table.dart';
 import 'package:reforge/core/utils/constants/theme.dart';
 
 @copyWith
@@ -72,4 +71,28 @@ final class ThemeModel {
         other.denseTextFields == denseTextFields &&
         other.id == id;
   }
+}
+
+
+enum VisualDensityType {
+  standard(VisualDensity.standard),
+  compact(VisualDensity.compact),
+  comfortable(VisualDensity.comfortable),
+  spacious(
+    VisualDensity(
+      horizontal: VisualDensity.maximumDensity,
+      vertical: VisualDensity.minimumDensity,
+    ),
+  ),
+  system(VisualDensity.standard);
+
+  final VisualDensity density;
+
+  const VisualDensityType(this.density);
+
+  static VisualDensityType fromDensity(VisualDensity density) =>
+      VisualDensityType.values.firstWhere(
+            (element) => element.density == density,
+        orElse: () => VisualDensityType.system,
+      );
 }

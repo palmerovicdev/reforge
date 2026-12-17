@@ -20,26 +20,3 @@ class ThemeEntity extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
-
-enum VisualDensityType {
-  standard(VisualDensity.standard),
-  compact(VisualDensity.compact),
-  comfortable(VisualDensity.comfortable),
-  spacious(
-    VisualDensity(
-      horizontal: VisualDensity.maximumDensity,
-      vertical: VisualDensity.minimumDensity,
-    ),
-  ),
-  system(VisualDensity.standard);
-
-  final VisualDensity density;
-
-  const VisualDensityType(this.density);
-
-  static VisualDensityType fromDensity(VisualDensity density) =>
-      VisualDensityType.values.firstWhere(
-        (element) => element.density == density,
-        orElse: () => VisualDensityType.system,
-      );
-}

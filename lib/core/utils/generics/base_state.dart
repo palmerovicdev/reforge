@@ -14,7 +14,13 @@ class BaseState<T> {
     this.error,
   });
 
-  T get dataOrDraft => draft ?? data;
+  T get draftOrData => draft ?? data;
+
+  bool get hasError => error != null;
+
+  bool get hasData => data != null;
+
+  bool get hasDraft => draft != null;
 
   BaseState<T> withData({T? data}) {
     return BaseState(
@@ -41,12 +47,6 @@ class BaseState<T> {
       error: null,
     );
   }
-
-  bool get hasError => error != null;
-
-  bool get hasData => data != null;
-
-  bool get hasDraft => draft != null;
 
   BaseState<T> copyWith({T? data, T? draft, AppException? error}) =>
       BaseState<T>(
