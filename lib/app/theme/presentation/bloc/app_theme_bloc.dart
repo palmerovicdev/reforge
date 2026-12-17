@@ -4,22 +4,24 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:reforge/app/theme/domain/entities/theme.dart';
-import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/app/theme/domain/use_cases/watch_theme_use_case.dart';
+import 'package:reforge/app/theme/domain/use_cases/update_theme_use_case.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
-import 'package:reforge/core/utils/constants/theme.dart';
 import 'package:reforge/core/utils/error/exceptions/exception_mapper.dart';
 
 @singleton
 class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
-  final ThemeRepository _themeRepository;
+  final WatchThemeUseCase _watchThemeUseCase;
+  final UpdateThemeUseCase _updateThemeUseCase;
 
   late final StreamSubscription<ThemeEntity?> _themeSubscription;
 
   new(
-    this._themeRepository,
+    this._watchThemeUseCase,
+    this._updateThemeUseCase,
   ) : super(AppThemeState()) {
-    _themeSubscription = _themeRepository.watchTheme().listen(
+    _themeSubscription = _watchThemeUseCase.call().listen(
       (theme) => add(SyncThemeEvent(theme)),
       onError: (Object error, StackTrace stack) =>
           add(ErrorEvent(mapException(error, stack))),
@@ -105,7 +107,7 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     );
 
     try {
-      await _themeRepository.setTheme(persisted);
+      await _updateThemeUseCase(persisted);
     } catch (error, stack) {
       if (emit.isDone) return;
       add(ErrorEvent(mapException(error, stack)));

@@ -14,8 +14,12 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:reforge/app/theme/data/repositories/theme_repository_impl.dart'
     as _i647;
-import 'package:reforge/app/theme/domain/repository/theme_repository.dart'
-    as _i1056;
+import 'package:reforge/app/theme/domain/repositories/theme_repository.dart'
+    as _i215;
+import 'package:reforge/app/theme/domain/use_cases/update_theme_use_case.dart'
+    as _i655;
+import 'package:reforge/app/theme/domain/use_cases/watch_theme_use_case.dart'
+    as _i667;
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart'
     as _i637;
 import 'package:reforge/core/database/app_database.dart' as _i195;
@@ -33,11 +37,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.singleton<_i195.AppDatabase>(() => _i195.AppDatabase());
     gh.singleton<_i641.DiagnosticsService>(() => _i641.DiagnosticsService());
     gh.singleton<_i483.Diagnostics>(() => _i483.Diagnostics());
-    gh.singleton<_i1056.ThemeRepository>(
+    gh.singleton<_i215.ThemeRepository>(
       () => _i647.ThemeRepositoryImpl(db: gh<_i195.AppDatabase>()),
     );
+    gh.singleton<_i655.UpdateThemeUseCase>(
+      () => _i655.UpdateThemeUseCase(gh<_i215.ThemeRepository>()),
+    );
+    gh.singleton<_i667.WatchThemeUseCase>(
+      () => _i667.WatchThemeUseCase(gh<_i215.ThemeRepository>()),
+    );
     gh.singleton<_i637.AppThemeBloc>(
-      () => _i637.AppThemeBloc(gh<_i1056.ThemeRepository>()),
+      () => _i637.AppThemeBloc(
+        gh<_i667.WatchThemeUseCase>(),
+        gh<_i655.UpdateThemeUseCase>(),
+      ),
     );
     return this;
   }

@@ -2,7 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart' hide Table;
-import 'package:reforge/app/theme/data/model/theme_model.dart';
+import 'package:reforge/app/theme/data/models/theme_model.dart';
 import 'package:reforge/app/theme/domain/entities/theme.dart';
 import 'package:reforge/core/database/connection.dart';
 import 'package:reforge/core/database/migrations/on_create.dart';

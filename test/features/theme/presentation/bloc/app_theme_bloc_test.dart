@@ -1,9 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reforge/app/theme/data/model/theme_model.dart';
 import 'package:reforge/app/theme/domain/entities/theme.dart';
-import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/app/theme/domain/repositories/theme_repository.dart';
+import 'package:reforge/app/theme/domain/use_cases/update_theme_use_case.dart';
+import 'package:reforge/app/theme/domain/use_cases/watch_theme_use_case.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/core/utils/error/error_tag.dart';
@@ -39,7 +40,10 @@ void main() {
 
   setUp(() {
     repository = _FakeThemeRepository();
-    bloc = AppThemeBloc(repository);
+    bloc = AppThemeBloc(
+      WatchThemeUseCase(repository),
+      UpdateThemeUseCase(repository),
+    );
   });
 
   tearDown(() async {

@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
 import 'package:reforge/app/theme/domain/entities/theme.dart';
-import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
+import 'package:reforge/app/theme/domain/repositories/theme_repository.dart';
 import 'package:reforge/core/database/app_database.dart';
 import 'package:reforge/core/utils/constants/theme.dart';
 
