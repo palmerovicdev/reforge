@@ -1,6 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:injectable/injectable.dart';
-import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/entities/theme.dart';
 import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
 import 'package:reforge/core/database/app_database.dart';
 import 'package:reforge/core/utils/constants/theme.dart';
@@ -14,20 +14,20 @@ class ThemeRepositoryImpl implements ThemeRepository {
   final AppDatabase _db;
 
   @override
-  Stream<ThemeModel> watchTheme() {
+  Stream<ThemeEntity> watchTheme() {
     return (_db.select(
-      _db.themeEntity,
+      _db.themeTable,
     )..limit(1)).watchSingle();
   }
 
   @override
-  Future<int> setTheme(ThemeModel theme) {
+  Future<int> setTheme(ThemeEntity theme) {
     return _db
         .into(
-          _db.themeEntity,
+          _db.themeTable,
         )
         .insertOnConflictUpdate(
-          ThemeEntityCompanion.insert(
+          ThemeTableCompanion.insert(
             themeMode: theme.themeMode,
             scheme: theme.scheme,
             flexSchemeVisualDensity: theme.flexSchemeVisualDensity,

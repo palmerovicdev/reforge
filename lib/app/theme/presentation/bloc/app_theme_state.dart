@@ -1,23 +1,23 @@
 import 'package:analyzer_kit_annotation/analyzer_kit_annotation.dart';
-import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/entities/theme.dart';
 import 'package:reforge/core/utils/generics/base_state.dart';
 
 @copyWith
 @overrideEquality
 final class AppThemeState{
   const AppThemeState({
-    this.themeState = const BaseState<ThemeModel>(
-      data: ThemeModel(),
+    this.themeState = const BaseState<ThemeEntity>(
+      data: ThemeEntity(),
     ),
   });
 
-  final BaseState<ThemeModel> themeState;
+  final BaseState<ThemeEntity> themeState;
 
-  AppThemeState withTheme({ThemeModel? data}) => AppThemeState(
+  AppThemeState withTheme({ThemeEntity? data}) => AppThemeState(
     themeState: themeState.withData(data: data ?? themeState.data),
   );
 
-  AppThemeState copyWith({BaseState<ThemeModel>? themeState}) =>
+  AppThemeState copyWith({BaseState<ThemeEntity>? themeState}) =>
       AppThemeState(themeState: themeState ?? this.themeState);
 
   @override

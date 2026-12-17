@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
-import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/entities/theme.dart';
 import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
@@ -14,7 +14,7 @@ import 'package:reforge/core/utils/error/exceptions/exception_mapper.dart';
 class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
   final ThemeRepository _themeRepository;
 
-  late final StreamSubscription<ThemeModel?> _themeSubscription;
+  late final StreamSubscription<ThemeEntity?> _themeSubscription;
 
   new(
     this._themeRepository,
@@ -96,7 +96,7 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     ChangeThemeEvent event,
     Emitter<AppThemeState> emit,
   ) async {
-    final persisted = event.theme.copyWith(id: kThemeId);
+    final persisted = event.theme;
 
     emit(
       state.copyWith(

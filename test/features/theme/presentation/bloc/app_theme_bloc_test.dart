@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/data/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/entities/theme.dart';
 import 'package:reforge/app/theme/domain/repository/theme_repository.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
@@ -10,15 +11,15 @@ import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 class _FakeThemeRepository implements ThemeRepository {
-  final controller = StreamController<ThemeModel>.broadcast();
-  final writes = <ThemeModel>[];
+  final controller = StreamController<ThemeEntity>.broadcast();
+  final writes = <ThemeEntity>[];
   int failuresLeft = 0;
 
   @override
-  Stream<ThemeModel> watchTheme() => controller.stream;
+  Stream<ThemeEntity> watchTheme() => controller.stream;
 
   @override
-  Future<int> setTheme(ThemeModel theme) async {
+  Future<int> setTheme(ThemeEntity theme) async {
     if (failuresLeft > 0) {
       failuresLeft--;
       throw SqliteException(
@@ -52,7 +53,7 @@ void main() {
       (state) => state.themeState.error != null,
     );
 
-    bloc.add(ChangeThemeEvent(ThemeModel(), shouldSync: true));
+    bloc.add(ChangeThemeEvent(ThemeEntity(), shouldSync: true));
     final state = await errorState;
 
     expect(state.themeState.error, isA<DatabaseException>());
@@ -68,7 +69,7 @@ void main() {
     final errorState = bloc.stream.firstWhere(
       (state) => state.themeState.error != null,
     );
-    bloc.add(ChangeThemeEvent(ThemeModel(), shouldSync: true));
+    bloc.add(ChangeThemeEvent(ThemeEntity(), shouldSync: true));
     await errorState;
 
     final recovered = bloc.stream.firstWhere(
@@ -87,7 +88,7 @@ void main() {
   });
 
   test('a local theme change never writes nor reports an error', () async {
-    final previewed = ThemeModel();
+    final previewed = ThemeEntity();
     final state = bloc.stream.firstWhere(
       (state) => state.themeState.draft == previewed,
     );

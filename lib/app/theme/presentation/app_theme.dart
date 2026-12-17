@@ -1,8 +1,8 @@
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/entities/theme.dart';
 
-ThemeData light(ThemeModel theme) {
+ThemeData light(ThemeEntity theme) {
   return FlexThemeData.light(
     scheme: theme.scheme,
     subThemesData: FlexSubThemesData(
@@ -22,7 +22,7 @@ ThemeData light(ThemeModel theme) {
   );
 }
 
-ThemeData dark(ThemeModel theme) {
+ThemeData dark(ThemeEntity theme) {
   return FlexThemeData.dark(
     scheme: theme.scheme,
     subThemesData: FlexSubThemesData(

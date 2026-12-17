@@ -1,6 +1,6 @@
-import 'package:reforge/app/theme/domain/model/theme_model.dart';
+import 'package:reforge/app/theme/domain/entities/theme.dart';
 
 abstract class ThemeRepository {
-  Stream<ThemeModel> watchTheme();
-  Future<int> setTheme(ThemeModel theme);
+  Stream<ThemeEntity> watchTheme();
+  Future<int> setTheme(ThemeEntity theme);
 }

@@ -41,7 +41,7 @@ La documentación de `bloc_concurrency` 0.3.1 es explícita: al cancelar un hand
 
 ### 2.5 El ciclo dominio ↔ infraestructura sigue intacto y dos valores de densidad no representan lo que dicen
 
-**Qué pasa hoy.** `ThemeModel` (`lib/app/theme/domain/model/theme_model.dart:3-6`) importa `material_ui`, `flex_color_scheme`, `infrastructure/tables/theme_table.dart` y `core/constants/theme.dart`; la tabla importa el modelo para `@UseRowClass(ThemeModel)` (`theme_table.dart:4`). El ciclo se movió de directorio con la feature; sigue igual.
+**Qué pasa hoy.** `ThemeModel` (`../../../lib/app/theme/data/model`) importa `material_ui`, `flex_color_scheme`, `infrastructure/tables/theme_table.dart` y `core/constants/theme.dart`; la tabla importa el modelo para `@UseRowClass(ThemeModel)` (`theme_table.dart:4`). El ciclo se movió de directorio con la feature; sigue igual.
 
 Dentro de `VisualDensityType` hay dos defectos además del ciclo:
 
