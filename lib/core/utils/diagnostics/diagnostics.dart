@@ -1,45 +1,22 @@
 // ignore_for_file: depend_on_referenced_packages
 
-import 'dart:developer' as developer;
-
 import 'package:injectable/injectable.dart';
-import 'package:logging/logging.dart';
+import 'package:reforge/core/utils/diagnostics/application/diagnostics_service.dart';
+import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record_factory.dart';
 import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 
 @singleton
 class Diagnostics {
-  static const String NAME = 'DIAG';
+  final DiagnosticsService _diagnosticsService;
+  final DiagnosticsRecordFactory _diagnosticsRecordFactory;
 
-  void log(String message) {
-    final String stackTrace = _fixedStackTrace(StackTrace.current);
-    developer.log(
-      '$stackTrace $message',
-      name: NAME,
-    );
-  }
+  Diagnostics({
+    required DiagnosticsService diagnosticsService,
+    required DiagnosticsRecordFactory diagnosticsRecordFactory,
+  }) : _diagnosticsService = diagnosticsService,
+       _diagnosticsRecordFactory = diagnosticsRecordFactory;
 
-  void error(AppException exception) {
-    final String stackTrace = _fixedStackTrace(StackTrace.current);
-    developer.log(
-      '$stackTrace ${exception.message}',
-      name: NAME,
-      level: Level.SEVERE.value,
-    );
-  }
+  void log(String message) => _diagnosticsService.record(_diagnosticsRecordFactory.create(message));
 
-  // TODO 2026-12-12, victorpalmero: this will be not shown in prod environment
-  String _fixedStackTrace(StackTrace trace) {
-    final traceMsg = trace
-        .toString()
-        .split('\n')[1]
-        .replaceFirst("(.*[a-zA-Z])*.\(", '')
-        .replaceAll('\).*', '');
-    return '$traceMsg :';
-  }
+  void error(AppException exception) => _diagnosticsService.record(_diagnosticsRecordFactory.exception(exception));
 }
-
-// loggear errores
-// loggear cambios de pantallas
-// loggear eventos de blocs con su data
-// que los logs tengan la ruta de la pantalla
-// redactar info sensible
