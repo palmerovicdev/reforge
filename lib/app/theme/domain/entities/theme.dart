@@ -50,7 +50,7 @@ enum VisualDensityType {
   spacious(
     VisualDensity(
       horizontal: VisualDensity.maximumDensity,
-      vertical: VisualDensity.minimumDensity,
+      vertical: VisualDensity.maximumDensity,
     ),
   );
 

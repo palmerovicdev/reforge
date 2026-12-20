@@ -1,10 +1,10 @@
 # 01 · Revisión de arquitectura — ReForge
 
-- **Fecha:** 20-12-2026 08:07 · **Corregido:** 20-12-2026 09:50 · **Revisado de nuevo:** 20-12-2026 10:20 (ver sección 6)
-- **Alcance:** `lib/` y `test/` completos en `HEAD e77bf6a` (árbol de trabajo limpio), contrastados con `docs/architecture.md`, `AGENTS.md`, `pubspec.yaml`, `build.yaml`, `l10n.yaml`, `analysis_options.yaml` y las fuentes en pub-cache de `drift` 2.35.4, `material_ui` 1.13.0, `analyzer_kit_annotation` 2.0.0 y el SDK de Flutter 3.50.3. La última revisión releyó el árbol indexado sobre `HEAD 4577113` (cambios aún sin commit): las conclusiones de `e77bf6a` se mantienen, actualizadas en 2.3, 2.4, 2.5 y 2.7.
-- **Punto de comparación:** `HEAD e77bf6a`. Continúa `plans/reviews/003-(12-12-26)/01-verificacion-concurrencia-tema-10:40.md` y `plans/reviews/003-(12-12-26)/02-revision-modelo-data-draft-11:28.md`. Commits desde la última revisión: `cd8929e` (reagrupado de utilidades de `core/`), `1aa20d5` y `235c4c3` (diagnósticos), `8a51cf8` y `29ec240` (modelo de datos del tema), `a65066c` (casos de uso), `fb77916` y `8d32ef8` (igualdad), `e77bf6a` (UUIDs en registros), `4577113` (esta revisión).
-- **Verificación ejecutada:** `flutter analyze` → **2 issues**, ambos `info` en archivo generado (`deprecated_member_use` en `app_localizations.dart:90-91`), sin errores ni warnings; los 3 `prefer_initializing_formals` de la corrida anterior quedaron silenciados con `analysis_options.yaml:10`. `flutter test` → **38 pruebas aprobadas**, re-ejecutado sobre el árbol indexado actual (sin tests nuevos).
-- **Conclusión:** el código avanzó en las direcciones que las revisiones anteriores marcaron y el último árbol indexado cerró la alineación documental, `VisualDensityType.system`, `path`, `nullable-getter`, el lint de escapes y parte del circuito de errores y del descarte del borrador. Quedan abiertos: la duplicación del código 1014 que introdujo el mapeo de `StateError`, la lectura `watchSingle()` sin semilla de respaldo, `spacious` con ejes invertidos, guardar el borrador como modo siguiente, el descarte sin emisor en la UI ni test, `canRetryLastSync` derivado de `hasDraft`, el tercer FAB, diagnósticos sin procesadores registrados y `onUpgrade` vacío. Ninguno de los hallazgos de esta revisión es nuevo sin más: los que vienen de `002-01` y `003-02` se marcan como abiertos para que nada se pierda entre revisiones.
+- **Fecha:** 20-12-2026 08:07 · **Corregido:** 20-12-2026 09:50 · **Revisado de nuevo:** 20-12-2026 10:20 · **Tercera revisión:** 20-12-2026 10:35 (ver sección 6)
+- **Alcance:** `lib/` y `test/` completos en `HEAD e77bf6a` (árbol de trabajo limpio), contrastados con `docs/architecture.md`, `AGENTS.md`, `pubspec.yaml`, `build.yaml`, `l10n.yaml`, `analysis_options.yaml` y las fuentes en pub-cache de `drift` 2.35.4, `material_ui` 1.13.0, `analyzer_kit_annotation` 2.0.0 y el SDK de Flutter 3.50.3. La última revisión releyó el árbol de trabajo sobre `HEAD 668b10c`, incluido el cambio aún sin commit que corrige `VisualDensityType.spacious`; las conclusiones de `e77bf6a` se mantienen, actualizadas en 2.2 a 2.7.
+- **Punto de comparación:** `HEAD e77bf6a`. Continúa `plans/reviews/003-(12-12-26)/01-verificacion-concurrencia-tema-10:40.md` y `plans/reviews/003-(12-12-26)/02-revision-modelo-data-draft-11:28.md`. Commits desde la última revisión: `cd8929e` (reagrupado de utilidades de `core/`), `1aa20d5` y `235c4c3` (diagnósticos), `8a51cf8` y `29ec240` (modelo de datos del tema), `a65066c` (casos de uso), `fb77916` y `8d32ef8` (igualdad), `e77bf6a` (UUIDs en registros), `4577113` (esta revisión), `668b10c` (ajustes de borrador, errores y documentación).
+- **Verificación ejecutada:** `flutter analyze` → **2 issues**, ambos `info` en archivo generado (`deprecated_member_use` en `app_localizations.dart:90-91`), sin errores ni warnings; los 3 `prefer_initializing_formals` quedaron silenciados con `analysis_options.yaml:10`. `flutter test` → **38 pruebas aprobadas** (sin tests nuevos para `StateError`, `RevertThemeEvent` ni `VisualDensityType`).
+- **Conclusión:** quedan abiertos la duplicación del código 1014 en el mapeo de `StateError`, la lectura `watchSingle()` sin semilla de respaldo, guardar el borrador como modo siguiente, el descarte sin emisor en la UI ni test, `canRetryLastSync` derivado de `hasDraft`, el tercer FAB, diagnósticos sin procesadores registrados, `onUpgrade` vacío y el dominio/persistencia atados a tipos de UI. Se quitaron los hallazgos ya resueltos: alineación documental, `VisualDensityType.system`, `VisualDensityType.spacious`, `path`, `nullable-getter`, lint de escapes y el tracking de `.idea/`. Los que vienen de `002-01` y `003-02` se marcan como abiertos para que nada se pierda entre revisiones.
 
 ---
 
@@ -47,7 +47,9 @@ lib/features/       home/presentation/home_page.dart  (única feature fuera de a
 
 - La cascada de escrituras de `003-01` 2.1 sigue cerrada: todos los pipelines usan `sequential()` y no existe `_reverse()` (`app_theme_bloc.dart:30-53`).
 - El suite rojo de `003-02` 2.3 se corrigió: el fake emite por el stream al escribir y las aserciones reflejan la semántica actual del draft (`test/features/theme/presentation/bloc/app_theme_bloc_test.dart:10-36`).
-- `VisualDensityType` se movió de infrastructure a `domain/entities/theme.dart:46-67`, el primer paso que recomendaba `002-01` 2.5.
+- `docs/architecture.md` y `AGENTS.md` se reescribieron al estado real y `app/theme` quedó como modelo definitivo (resuelve la brecha documental de `002-01` 2.1).
+- **`VisualDensityType.system` se eliminó y `spacious` quedó con `maximumDensity` en ambos ejes (`app/theme/domain/entities/theme.dart:46-65`, este último cambio aún sin commit); `VisualDensityType` ya vive en dominio.**
+- `path` quedó declarado (`pubspec.yaml:34`), `l10n.yaml:5` fija `nullable-getter: false` y los escapes de `diagnostics_record_factory.dart:41-42` ya no disparan lints.
 - Ya existe hook de `onUpgrade` (`core/database/migrations/on_upgrade.dart:5-7`), aunque vacío (hallazgo 2.6).
 - La política de archivos generados se unificó: `lib/app/gen/assets.gen.dart` ahora se versiona, igual que `app_database.g.dart`, `injector.config.dart` y `app_localizations*.dart` (resuelve la pregunta 6 de `002-01`).
 - El snapshot de esquema v1 existe (`lib/core/database/schemas/app_database/drift_schema_v1.json`) y `build.yaml:8` apunta al directorio correcto; la carpeta `drift_schemas/` de la raíz quedó vacía como residuo (hallazgo 2.7).
@@ -56,60 +58,18 @@ lib/features/       home/presentation/home_page.dart  (única feature fuera de a
 
 | Hallazgo | Origen | Estado hoy |
 |---|---|---|
-| Cascada de escrituras (`restartable` + `_reverse`) | 002-01 2.4 / 003-01 2.1 | Cerrado |
-| Suite roja por semántica del draft | 003-02 2.3 | Cerrado |
-| `VisualDensityType` fuera de infrastructure | 002-01 2.5 | Parcial: movido y `system` eliminado; `spacious` sigue con ejes invertidos (2.5) |
-| Ciclo dominio ↔ infraestructura | 002-01 2.5 | Abierto: el dominio sigue importando UI (2.5) |
+| Diagnósticos sin procesadores registrados | 002-01 3.2 | Abierto (2.2) |
+| Ciclo dominio ↔ infraestructura / formato persistido | 002-01 2.5 | Abierto: el dominio sigue importando UI y los enums se persisten como nombres de terceros (2.5) |
 | `canRetryLastSync` = "hay draft" | 003-02 2.1 | Abierto (2.4) |
 | Vista previa → guardar persiste otro modo | 003-02 2.2 | Abierto (2.4) |
-| `watchSingle` + `StateError` sin mapear | 002-01 2.7 | Parcial: `StateError` mapeado a `dbStateError` (1014), con colisión de código y sin semilla de respaldo (2.3) |
+| Descarte sin emisor en UI ni test | 003-02 2.2 / revisión 004 | Abierto: `RevertThemeEvent` + `withoutDraft()` existen pero no se llaman (2.4) |
+| `watchSingle` + `StateError` con colisión de código | 002-01 2.7 | Abierto: `StateError` mapeado a `dbStateError` (1014), mismo código que `dbNotADb`, sin test y sin semilla de respaldo (2.3) |
 | Taxonomía de errores con un solo consumidor | 002-01 2.7 | Abierto (2.3) |
-| Documentación describe otra app | 002-01 2.10, 003-01/003-02 | Cerrado el 20-12-2026: `docs/architecture.md` y `AGENTS.md` reescritos (2.1) |
 | `onUpgrade` vacío, sin test de esquema | 002-01 fase 1 | Abierto (2.6) |
 
 ---
 
 ## 2. Hallazgos explicados
-
-### 2.1 La documentación y las reglas describen otra app, y las reglas ya no describen dónde vive el código
-
-**Resuelto el 20-12-2026.** `docs/architecture.md` y `AGENTS.md` se reescribieron al estado real (feature de tema en `app/theme`, excepción Drift acotada a `core/database/`, acceso permitido de `features/` a `app/theme` y a `app/di/injector.dart` solo para singletons de `core/`, taxonomía de errores, diagnósticos, casos de uso y desviaciones conocidas). Se tomó la opción A y la decisión 1 de la sección 5 queda cerrada: `app/theme` es el modelo definitivo. El texto siguiente queda como registro del hallazgo original.
-
-**Qué pasaba al momento de la revisión (`e77bf6a`).** `docs/architecture.md` se declaraba fuente de verdad (`:3`) y `AGENTS.md` exigía corregirlo en el mismo cambio que lo contradiga. Desde `002-01` 2.1 la brecha creció. Lo que el documento decía y lo que había:
-
-| Documento | Realidad en `HEAD e77bf6a` |
-|---|---|
-| §3:85-92 lista `features/theme/` con `presentation/cubit/{app_theme_cubit,app_theme_state}.dart` | `lib/app/theme/` completo: `domain/{entities,repositories,use_cases}`, `data/{models,repositories}`, `presentation/bloc/` |
-| §4:101-105 registra `AppThemeCubit` recibiendo `ThemeRepository` | `AppThemeBloc` recibiendo dos use cases (`app/di/injector.config.dart:53-58`) |
-| §6:117-121 describe `BaseDefaultState` y `dataLastOrDef` | No existen; hay `BaseState<T>` con `data`/`draft` (`core/utils/generics/base_state.dart:6-17`) |
-| §3:80 menciona `core/generics/error_state.dart` | No existe; los errores son `AppException` sellada en `core/utils/error/` |
-| §7:136-140 "no hay `onUpgrade`" | Hay hook vacío (`core/database/migrations/on_upgrade.dart:6`) |
-| §10:163 "`test/` vacío" | Hay 3 archivos de test; `test/` ya no está vacío |
-| No menciona diagnósticos, `mapException`, `ErrorTag`, use cases, `analyzer_kit`, ni `bloc_concurrency` | Todos existen y son centrales |
-
-Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de instalar la feature dentro de `app/`:
-
-- `AGENTS.md` define `features/<feature>/` como el hogar del negocio y `app/` como "composition root; sin lógica de negocio". Hoy `app/theme/` contiene dominio, casos de uso, BLoC y estado: negocio completo dentro del composition root.
-- La tabla de dirección de dependencias prohíbe `features → app` y `core → app`, y la excepción de Drift está escrita para `core → features/*/domain` o tablas. Pero `core/database/app_database.dart:5-6` importa `app/theme/data/models/theme_model.dart` y `app/theme/domain/entities/theme.dart`, y `core/database/migrations/on_create.dart:3` importa la entidad del dominio. Por la letra de las reglas, eso es `core → app`: prohibido. Por el espíritu (Drift necesita enumerar las tablas), es legítimo — pero la excepción no lo cubre tal como está escrita.
-- `features/home/presentation/home_page.dart:3-6` importa `app/di/injector.dart` (get_it) y la presentación del tema: `features → app` también por la letra.
-
-**Por qué importa.** Es la única obligación de `AGENTS.md` que lleva tres revisiones seguidas incumplida, y tiene un efecto multiplicador: un desarrollador que siga el documento crea la estructura anterior (un Cubit en `features/theme/`, un `ErrorState` eliminado, un `BaseDefaultState` inexistente). Además, sin reglas escritas sobre `app/theme`, cada feature nueva del roadmap tiene que adivinar si puede importar `app/di`, si su tabla puede vivirla `core/`, y si `core/` puede leer su dominio. Las reglas implícitas de hoy son: "todo lo del tema es alcanzable desde cualquier parte"; eso no escala.
-
-**Opciones.**
-
-- **A) Codificar la decisión tomada: actualizar `docs/architecture.md` y `AGENTS.md` al estado actual.** Reescribir §3, §4, §6, §7, §10 y el checklist; escribir la excepción Drift para tablas que vivan en `app/<feature>/`; definir si `features/` puede importar `app/di` (hoy lo hace `HomePage`) o si el acceso a servicios debe pasar por otra vía.
-  - Costo: bajo (documentación).
-  - Contrapartida: hay que mantenerlo; sin revisión periódica vuelve a divergir, como ya pasó tres veces.
-- **B) Mover la feature a `features/theme/` y ajustar el documento al modelo de tres contenedores original.**
-  - Costo: medio (mover ~15 archivos, actualizar imports y `build.yaml` implícitamente; los tests ya apuntan a `test/features/theme/`, lo que sugiere que el layout de tests esperaba esto).
-  - Contrapartida: contradice la dirección en que el equipo viene trabajando desde `29ec240`; mover código otra vez tiene su propio costo de equivocarse.
-- **C) Mover la feature a `core/settings/`** (la recomendación original de `002-01` pregunta 1).
-  - Costo: medio.
-  - Contrapartida: convierte una feature de producto en infraestructura compartida; hoy nadie más la consume y el roadmap la trata como feature.
-
-**Recomendación: A, con las reglas escritas en el mismo cambio.** El criterio: la decisión de ubicación ya está tomada de facto por el historial de commits y por el layout de tests; lo único que faltaba era que los documentos la dijeran. **Aplicada el 20-12-2026.** B sigue en pie solo si el equipo decide volver al modelo de tres contenedores — es una decisión de equipo, no técnica — pero ya no está abierta. Lo que no es opcional es escribir la regla de acceso: mientras `HomePage` pueda hacer `getIt<Diagnostics>()`, el grafo de dependencias no sirve como mapa (hoy queda acotada por escrito en `AGENTS.md` y `docs/architecture.md` §2).
-
----
 
 ### 2.2 El subsistema de diagnósticos está completo por fuera y no registra nada por dentro
 
@@ -118,9 +78,9 @@ Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de ins
 - `DiagnosticsService._processors` arranca vacío (`diagnostics_service.dart:12`) y `addProcessor` (`:31-32`) **no se llama desde ningún lugar del proyecto** (verificado por búsqueda en `lib/` y `test/`). El generador de DI solo registra `DiagnosticsService`, `DiagnosticsRecordFactory`, `Diagnostics` y el resto (`injector.config.dart:39-64`): ningún procesador.
 - Por lo tanto cada `Diagnostics.log(...)` crea un registro y lo despacha a un `_handle` que recorre una lista vacía (`diagnostics_service.dart:18-26`): el registro se descarta. El único consumidor hoy es `getIt<Diagnostics>().log('HomePage')` en `home_page.dart:20`, que corre en cada `build` — con `StackTrace.current` y `Uuid()` por reconstrucción.
 - Además, `Diagnostics.error(AppException)` (`diagnostics.dart:21`) no se llama nunca, y si se llamara el registro saldría con nivel `info`: `DiagnosticsRecord.level` defaulta a `DiagnosticLevel.info` (`diagnostics_record.dart:22`) y `DiagnosticsRecordFactory.exception()` no lo cambia (`diagnostics_record_factory.dart:23-35`).
-- El filtro de producción lee la fuente equivocada: `ConsoleLogsProcessor` decide con `Platform.environment['FLAVOR'] == 'prod'` (`console_logs_processor.dart:10`). El flavor de ReForge es un concepto de build (`android/app/build.gradle.kts:30` `flavorDimensions += "dev"`, `pubspec.yaml:49` `default-flavor: dev`), no una variable de entorno del proceso; en móviles `Platform.environment` está prácticamente vacío, así que el corte nunca se activa y el log de consola correría incluso en prod si el procesador estuviera registrado.
-- El registro es mutable y sin igualdad (`diagnostics_record.dart:5-13`: campos `String uuid; String message; ...` no `final`, sin `Equatable`), contra la convención declarada del proyecto ("clases `final` inmutables", `docs/architecture.md:18`).
-- Menores del mismo subsistema: `_fixedStackTrace` asume al menos dos líneas de stack y su regex termina devolviendo `archivo:línea`, no el nombre de la función (`diagnostics_record_factory.dart:37-44`; los escapes innecesarios del lint `unnecessary_string_escapes` ya se corrigieron, pero el resultado sigue siendo `archivo:línea`); `toJson()` usa `compute` con un closure que captura `this` (`diagnostics_record.dart:26`) — el SDK documenta que la captura debe ser enviable entre isolates (Flutter 3.50.3, `foundation/isolates.dart:71-77`), hoy lo es porque todos los campos son primitivos, pero cualquier valor no enviable en `data` lo rompe en runtime; `Uuid()` se instancia en cada llamada (`diagnostics_record_factory.dart:14,28`); `DiagnosticsLoop.record` no protege contra `add` después de `stop()` (`diagnostics_loop.dart:17,29-32`), aunque `stop()` hoy no se llama.
+- El filtro de producción lee la fuente equivocada: `ConsoleLogsProcessor` decide con `Platform.environment['FLAVOR'] == 'prod'` (`console_logs_processor.dart:10`). El flavor de ReForge es un concepto de build (`android/app/build.gradle.kts:30`, `pubspec.yaml:48`), no una variable de entorno del proceso; en móviles `Platform.environment` está prácticamente vacío, así que el corte nunca se activa y el log de consola correría incluso en prod si el procesador estuviera registrado.
+- El registro es mutable y sin igualdad (`diagnostics_record.dart:5-13`: campos no `final`, sin `Equatable`), contra la convención declarada del proyecto.
+- Menores del mismo subsistema: `_fixedStackTrace` asume al menos dos líneas de stack y su regex termina devolviendo `archivo:línea`, no el nombre de la función (`diagnostics_record_factory.dart:37-44`; los escapes del lint ya se corrigieron); `toJson()` usa `compute` con un closure que captura `this` (`diagnostics_record.dart:26`) — el SDK documenta que la captura debe ser enviable entre isolates (Flutter 3.50.3, `foundation/isolates.dart:71-77`), hoy lo es porque todos los campos son primitivos, pero cualquier valor no enviable en `data` lo rompe en runtime; `Uuid()` se instancia en cada llamada (`diagnostics_record_factory.dart:14,28`); `DiagnosticsLoop.record` no protege contra `add` después de `stop()` (`diagnostics_loop.dart:17,29-32`), aunque `stop()` hoy no se llama.
 
 **Por qué importa.** El subsistema da la impresión de estar operativo —está en el DI, se llama desde la UI y tiene procesadores— pero no guarda ni muestra nada. Si alguien lo confiara para diagnosticar fallos en producción (su razón de ser), descubriría el vacío en el peor momento. El nivel `info` en los errores y el filtro de flavor roto son los dos defectos que sobrevivirían a "registrar los procesadores" sin mirar más.
 
@@ -142,9 +102,9 @@ Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de ins
 
 ### 2.3 La taxonomía de errores cubre una sola escritura y diagnostica mal el caso "falta la fila"
 
-**Qué pasa hoy.** La infraestructura es la mejor resuelta del proyecto —`AppException` sellada con `code`/`tag` (`core/utils/error/exceptions/app_exception.dart:10-37`), `mapException` con mapeo verificado contra drift 2.35.4 (`exception_mapper.dart:11-185`; `DriftWrappedException`, `InvalidDataException` y `CouldNotRollBackException` existen en `drift-2.35.4/lib/src/runtime/exceptions.dart:4,25,53`), 27 `ErrorTag` con mensajes exhaustivos en dos idiomas (`error_tag_l10n.dart:9-39`, test que recorre todos los tags en ambos locales)— pero el circuito tiene huecos heredados de `002-01` 2.7 y un avance parcial con un defecto nuevo:
+**Qué pasa hoy.** La infraestructura es la mejor resuelta del proyecto —`AppException` sellada con `code`/`tag` (`core/utils/error/exceptions/app_exception.dart:10-37`), `mapException` con mapeo verificado contra drift 2.35.4 (`exception_mapper.dart:11-185`; `DriftWrappedException`, `InvalidDataException` y `CouldNotRollBackException` existen en `drift-2.35.4/lib/src/runtime/exceptions.dart:4,25,53`), 27 `ErrorTag` con mensajes exhaustivos en dos idiomas (`error_tag_l10n.dart:9-39`, test que recorre todos los tags en ambos locales)— pero el circuito tiene huecos heredados de `002-01` 2.7:
 
-- **Avance parcial: `StateError` ya está mapeado, con colisión de código.** El árbol indexado agregó la rama `if (error is StateError)` → `DatabaseException(code: 1014, tag: ErrorTag.dbStateError)` (`exception_mapper.dart:48-55`), con `ErrorTag.dbStateError` en `error_tag.dart:23`, claves `errorDbStateError` en ambos ARB y caso en `error_tag_l10n.dart:37`. Tres problemas: `1014` ya lo usa `dbNotADb` para el result code 26 (`exception_mapper.dart:173`), así que dos tags distintos comparten código y el diagnóstico pierde unicidad; la rama atrapa cualquier `StateError` del proyecto, no solo el de drift, y lo etiqueta como error de base de datos; y ningún test cubre la rama nueva (la suite sigue en 38).
+- **`StateError` ya está mapeado, con colisión de código.** El commit `668b10c` agregó la rama `if (error is StateError)` → `DatabaseException(code: 1014, tag: ErrorTag.dbStateError)` (`exception_mapper.dart:48-55`), con `ErrorTag.dbStateError` en `error_tag.dart:23`, claves `errorDbStateError` en ambos ARB y caso en `error_tag_l10n.dart:37`. Tres problemas: `1014` ya lo usa `dbNotADb` para el result code 26 (`exception_mapper.dart:173`), así que dos tags distintos comparten código y el diagnóstico pierde unicidad; la rama atrapa cualquier `StateError` del proyecto, no solo el de drift, y lo etiqueta como error de base de datos; y ningún test cubre la rama nueva (la suite sigue en 38; las dos apariciones de `StateError` en `exception_mapper_test.dart:118-120` son el contenido de `CouldNotRollBackException`).
 - **Lectura frágil.** `watchTheme()` sigue usando `watchSingle()` (`theme_repository_impl.dart:17-21`). Si la consulta no devuelve exactamente una fila, drift lanza `StateError('Expected exactly one element, but got N')` (`drift-2.35.4/lib/src/utils/single_transformer.dart:18,41`); antes caía en `UnknownException` 9001 (`exception_mapper.dart:151-156`), ahora se muestra "La operación de la base de datos falló." (`app_es.arb:18`). El mensaje mejoró, pero no hay `watchSingleOrNull()` ni semilla de respaldo: la lectura sigue fallando donde debería recuperarse.
 - **Un solo consumidor.** `mapException` solo se usa en `AppThemeBloc` (`app_theme_bloc.dart:27,136`) y `messageFor` solo en `HomePage` (`home_page.dart:34`). No hay `runZonedGuarded`, `FlutterError.onError` ni `PlatformDispatcher.instance.onError` en el arranque (`main.dart:6-9`, `bootstrap.dart:4-11`): cualquier error fuera de esa escritura de tema no pasa por la taxonomía.
 - **Decoración muerta.** `code` se escribe pero solo se lee en tests; `ErrorTag.framework` tiene mensaje pero ningún mapeo lo produce (`error_tag.dart:28`, sin consumidor en `exception_mapper.dart`).
@@ -172,7 +132,7 @@ Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de ins
 
 **Qué pasa hoy.** El modelo de estado es coherente y conviene describirlo antes de señalar sus huecos: `draftOrData` (`core/utils/generics/base_state.dart:17`) es la fuente del tema que se pinta en `app/app.dart:32` y en `home_page.dart:19`; un `SyncThemeEvent` proveniente de la base promueve el borrador a `data` y lo limpia (`app_theme_bloc.dart:140-149` + `base_state.dart:25-31`). Es decir: el borrador es el valor pendiente/mostrado y `data` es el último valor confirmado. Ese diseño se sostiene. Lo que queda de su ciclo de vida:
 
-- **El descarte existe en el BLoC pero no tiene emisor en la UI ni test.** El árbol indexado agregó `RevertThemeEvent` (`app_theme_event.dart:18`), su handler `_onRevertTheme` (`app_theme_bloc.dart:50-53,64-73`) y `BaseState.withoutDraft()` (`base_state.dart:43-49`), que limpia `draft` y `error` conservando `data`. El handler funciona, pero **no hay ningún `add(RevertThemeEvent())` en `lib/` ni en `test/`**: el usuario todavía no puede volver al valor guardado desde la interfaz y el camino no está probado. Nota: la versión anterior de esta revisión mencionaba `RevertThemeSyncEvent` como declarado en `app_theme_event.dart:19`; ese evento nunca existió (la línea 19 de `HEAD` era `RetryThemeSyncEvent`). El evento real ahora es `RevertThemeEvent`. Sigue siendo cierto que `withData()` sin argumento **no limpia el draft** (`base_state.dart:28`: `draft: data != null ? null : draft`); `withoutDraft()` lo resuelve explícitamente.
+- **El descarte existe en el BLoC pero no tiene emisor en la UI ni test.** El commit `668b10c` agregó `RevertThemeEvent` (`app_theme_event.dart:18`), su handler `_onRevertTheme` (`app_theme_bloc.dart:50-53,64-73`) y `BaseState.withoutDraft()` (`base_state.dart:43-49`), que limpia `draft` y `error` conservando `data`. El handler funciona, pero **no hay ningún `add(RevertThemeEvent())` en `lib/` ni en `test/`**: el usuario todavía no puede volver al valor guardado desde la interfaz y el camino no está probado. Sigue siendo cierto que `withData()` sin argumento **no limpia el draft** (`base_state.dart:28`: `draft: data != null ? null : draft`); `withoutDraft()` lo resuelve explícitamente.
 - **Guardar no promueve el borrador.** El FAB de guardar calcula el modo siguiente desde lo que se ve (`home_page.dart:68-82`: `theme = draftOrData`, `mode = siguiente(theme.themeMode)`, `ChangeThemeEvent(theme.copyWith(themeMode: mode), shouldSync: true)`). Si hay borrador visible, se persiste el modo siguiente al borrador, no el borrador. El defecto exacto que describía `003-02` 2.2 con su prueba determinista (`A SHOWN: light -> NEXT: dark; A WRITES: [dark]`).
 - **Previsualizar borra el error sin resolverlo.** `withDraft` limpia `error` (`base_state.dart:51-57`) pero conserva el draft; `withError` conserva el draft (`:33-41`). Tras un guardado fallido, si el usuario previsualiza otro valor, el aviso desaparece y el reintento queda armado apuntando al borrador nuevo: la UI pierde la señal de que hubo un fallo.
 - **`canRetryLastSync => state.themeState.hasDraft`** (`app_theme_bloc.dart:56`) se infiere del borrador, no de una escritura fallida, así que cualquier error ofrece "Reintentar" (`home_page.dart:35-40`) y el reintento persiste el borrador vigente (`_onRetryThemeSync`, `:104-113`). En el modelo descrito eso es intencional cuando el fallo vino del guardado; el defecto es que no distingue "pendiente" de "falló".
@@ -196,36 +156,32 @@ Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de ins
 
 ---
 
-### 2.5 `spacious` sigue mezclando ejes, y el dominio sigue dependiendo de UI
+### 2.5 El dominio sigue dependiendo de UI y el formato persistido depende de nombres de terceros
 
-**Qué pasa hoy.** Heredado de `002-01` 2.5, verificado contra `material_ui` 1.13.0:
+**Qué pasa hoy.** Los defectos concretos de densidad quedaron resueltos: `VisualDensityType.system` se eliminó del enum (`app/theme/domain/entities/theme.dart:46-55`), el valor por defecto y el `orElse` de `fromDensity` usan `standard` (`:16,61-65`), y `spacious` ahora usa `horizontal: maximumDensity` y `vertical: maximumDensity` (`:50-55`, cambio aún sin commit). Quedan dos problemas estructurales:
 
-- **`system` quedó resuelto al eliminarse.** El árbol indexado lo sacó del enum (`app/theme/domain/entities/theme.dart:46-55`), cambió el valor por defecto a `VisualDensityType.standard` (`:16`) y el `orElse` de `fromDensity` a `standard` (`:61-65`); el seed (`on_create.dart:15-17`) ya sembraba `fromDensity(kThemeVisualDensity)` con `kThemeVisualDensity = VisualDensity.standard` (`core/utils/constants/theme.dart:6`), así que ahora entidad, seed y fallback coinciden. Queda una advertencia de compatibilidad: `ThemeTable.flexSchemeVisualDensity` se persiste con `textEnum<VisualDensityType>()` (`theme_model.dart:15`) y `schemaVersion` sigue en 1 con `schemaUpgrade` vacío; si alguna fila guardada tuviera `"system"` de una versión anterior, al leerla el enum ya no lo reconoce y no hay migración que la rescate.
-- `spacious` sigue combinando `horizontal: VisualDensity.maximumDensity` con `vertical: VisualDensity.minimumDensity` (`theme.dart:50-55`). En `material_ui` 1.13.0 esos valores son `4.0` y `-4.0` (`lib/src/theme_data.dart:3317,3320`; idénticos en 1.11.1): la densidad resultante es más ancha en horizontal y más apretada en vertical. No es "espaciosa" en ningún eje de forma coherente.
-- El dominio importa UI: `theme.dart:2-3` trae `flex_color_scheme` y `material_ui` (`ThemeMode`, `VisualDensity`). La desviación registrada en `docs/architecture.md` §11 sigue vigente; `VisualDensityType` ya vive en dominio (avance hacia la corrección).
-- Además, el formato persistido depende de los nombres de enum de terceros (`textEnum<ThemeMode>()`, `textEnum<FlexScheme>()`, `theme_model.dart:11-15`): un renombre en `flex_color_scheme` vuelve ilegibles las filas guardadas.
+- **El dominio importa UI:** `theme.dart:2-3` trae `flex_color_scheme` y `material_ui` (`ThemeMode`, `VisualDensity`). La desviación registrada en `docs/architecture.md` §11 sigue vigente.
+- **El formato persistido depende de nombres de enums de terceros:** `textEnum<ThemeMode>()`, `textEnum<FlexScheme>()` y `textEnum<VisualDensityType>()` (`theme_model.dart:11-15`). Un renombre en `flex_color_scheme` o `material_ui` vuelve ilegibles las filas guardadas. Quitar `system` del enum persistido sin subir `schemaVersion` ni tocar `onUpgrade` ya demuestra el riesgo: si existiera una fila guardada con `"system"`, el enum actual no la reconocería.
+- No hay test de `fromDensity`/`VisualDensityType` que fije el comportamiento tras los cambios.
 
-**Por qué importa.** Mientras el dominio importe UI e infraestructura no se puede usar desde un isolate, un script o un test de mantenimiento sin arrastrar Flutter. `spacious` es un defecto concreto y persistido como texto: un usuario que elija "espacioso" obtiene lo contrario en vertical. Y como el formato guardado son nombres de enums ajenos, un breaking change de UI se convierte en una migración de datos; quitar `system` sin migración ya demuestra ese riesgo.
+**Por qué importa.** Mientras el dominio importe UI e infraestructura no se puede usar desde un isolate, un script o un test de mantenimiento sin arrastrar Flutter; y como el formato guardado son nombres de enums ajenos, un breaking change de UI se convierte en una migración de datos.
 
 **Opciones.**
 
 - **A) Enum propio en dominio sin Flutter, más mapper en presentación** (opción A de `002-01` 2.5): `VisualDensityType` sin `VisualDensity`, y enums propios con código estable para `ThemeMode`/`FlexScheme` con valor persistido.
-  - Costo: medio-alto (mapper, cambio de formato persistido, seed, tests).
-  - Contrapartida: una capa de traducción más y una migración si ya hay instalaciones con datos.
-- **B) Corregir solo los valores de densidad:** eliminar o corregir `spacious` con densidades coherentes en ambos ejes (la mitad de `system` ya está hecha), y decidir si hace falta tolerar filas con `"system"` o si no hay datos instalados.
+  - Costo: medio-alto (mapper, cambio de formato persistido, seed, tests, migración si ya hay instalaciones).
+  - Contrapartida: una capa de traducción más y una migración si hay datos instalados.
+- **B) Documentarlo como desviación y seguir** (estado actual de `docs/architecture.md` §11), añadiendo solo los tests de densidad y la tolerancia/migración para `"system"` si hubiera datos.
   - Costo: bajo.
-  - Contrapartida: el dominio sigue dependiendo de Flutter y `flex_color_scheme`; el formato persistido sigue atado a nombres de terceros.
-- **C) Documentarlo como desviación y seguir** (estado actual de `docs/architecture.md` §11).
-  - Costo: cero.
   - Contrapartida: el patrón se copia en cada modelo nuevo del roadmap.
 
-**Recomendación: terminar B ahora, A cuando exista un segundo consumidor de `ThemeEntity` fuera de la UI o la primera instalación con datos que importen.** El criterio es el de `002-01` 2.5: B elimina los defectos concretos con poco trabajo; A se justifica cuando el formato persistido deba sobrevivir a un cambio de `flex_color_scheme`. Falta corregir `spacious` y añadir un test de `fromDensity`/`VisualDensityType`; si existieran datos con `"system"`, el primer paso es decidir tolerancia o migración (con `schemaVersion` y `onUpgrade`, ver 2.6).
+**Recomendación: B ahora, A cuando exista un segundo consumidor de `ThemeEntity` fuera de la UI o la primera instalación con datos que importen.** El criterio es el de `002-01` 2.5: los valores de densidad ya están corregidos; A se justifica cuando el formato persistido deba sobrevivir a un cambio de `flex_color_scheme` o de `material_ui`. Antes de cerrar B faltan los tests de densidad y decidir si hace falta migrar `"system"` (con `schemaVersion` y `onUpgrade`, ver 2.6).
 
 ---
 
 ### 2.6 El hook de migración existe pero está vacío, y no hay ningún test de esquema
 
-**Qué pasa hoy.** `AppDatabase` tiene `schemaVersion => 1` (`app_database.dart:19`) y un `MigrationStrategy` con `onCreate: schemaCreate` y `onUpgrade: schemaUpgrade` (`:22-25`). `schemaCreate` crea las tablas y siembra la fila única (`migrations/on_create.dart:7-23`); `schemaUpgrade` es un cuerpo vacío (`migrations/on_upgrade.dart:6`). Verificado contra drift 2.35.4: los typedefs aceptan closures `Future` (`drift-2.35.4/lib/src/runtime/query_builder/migration.dart:4,10`), así que la forma es correcta; el contenido es el problema. No hay `beforeOpen` con `PRAGMA foreign_keys = ON`, y no hay test de esquema ni de migración: el snapshot v1 existe (`lib/core/database/schemas/app_database/drift_schema_v1.json`) pero nada lo compara con lo que la app realmente crea.
+**Qué pasa hoy.** `AppDatabase` tiene `schemaVersion => 1` (`app_database.dart:19`) y un `MigrationStrategy` con `onCreate: schemaCreate` y `onUpgrade: schemaUpgrade` (`:22-25`). `schemaCreate` crea las tablas y siembra la fila única (`migrations/on_create.dart:7-23`); `schemaUpgrade` es un cuerpo vacío (`migrations/on_upgrade.dart:5-7`). Verificado contra drift 2.35.4: los typedefs aceptan closures `Future` (`drift-2.35.4/lib/src/runtime/query_builder/migration.dart:4,10`), así que la forma es correcta; el contenido es el problema. No hay `beforeOpen` con `PRAGMA foreign_keys = ON`, y no hay test de esquema ni de migración: el snapshot v1 existe (`lib/core/database/schemas/app_database/drift_schema_v1.json`) pero nada lo compara con lo que la app realmente crea.
 
 **Por qué importa.** El día que se agregue una columna y se suba `schemaVersion`, el `onUpgrade` vacío dejará la base con el esquema viejo sin error visible: el nuevo código consultará columnas que no existen y fallará en runtime, en campo, sin test que lo hubiera detectado. Es el único hallazgo de esta revisión que toca lo irrecuperable: la base tiene una sola fila y no hay backup.
 
@@ -249,36 +205,35 @@ Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de ins
 
 **Qué pasa hoy.** Heredado de `002-01` 3.3-3.4, más lo nuevo:
 
-- **Dependencias declaradas y sin usar** (verificado por búsqueda en `lib/` y `test/`): `flutter_svg` (`pubspec.yaml:21`), `stream_transform` (`:30`) y `drift_flutter` (`:26`), que no se importa en ninguna parte: la conexión usa `drift/native.dart` y `sqlite3` directamente (`connection.dart:1-5`). `cupertino_icons` y `json_annotation` también estaban declaradas sin uso en `e77bf6a`, pero se eliminaron en `4577113`, el mismo commit que agregó esta revisión; el `pubspec` actual ya no las tiene.
-- **Dependencia `path` declarada (resuelto).** `pubspec.yaml:34` ya declara `path: ^1.9.1`; `connection.dart:5` la importa sin `ignore_for_file: depend_on_referenced_packages`, que se eliminó.
-- **Configuración residual:** `drift_schemas/` vacío en la raíz (residuo de una generación previa; el directorio real es `lib/core/database/schemas/`, `build.yaml:8`); `assets/` vacío pero declarado (`pubspec.yaml:50-51`) con un `assets.gen.dart` que genera una clase vacía; `l10n_unstranslated.json` es `{}` y está versionado (aceptable si se quiere como barrera, documentarlo).
+- **Dependencias declaradas y sin usar** (verificado por búsqueda en `lib/` y `test/`): `flutter_svg` (`pubspec.yaml:21`), `stream_transform` (`:30`) y `drift_flutter` (`:26`), que no se importa en ninguna parte: la conexión usa `drift/native.dart` y `sqlite3` directamente (`connection.dart:1-5`). `flutter_svg` sí aparece en `flutter_gen.integrations` (`pubspec.yaml:59`); si se quita la dependencia hay que retirar esa integración.
+- **Configuración residual:** `drift_schemas/` vacío en la raíz (residuo de una generación previa; el directorio real es `lib/core/database/schemas/`, `build.yaml:8`); `assets/` vacío pero declarado (`pubspec.yaml:51-52`) con un `assets.gen.dart` que genera una clase vacía; `l10n_unstranslated.json` es `{}` y está versionado (aceptable si se quiere como barrera, documentarlo).
 - **Código muerto:** `RevertThemeEvent` (`app_theme_event.dart:18`) tiene handler pero ningún llamador en `lib/` ni en `test/` (ver 2.4); `AppThemeState.withTheme` (`app_theme_state.dart:16-18`) sin llamadores; `BaseState.hasData` (`base_state.dart:21`) es siempre `true` en los usos actuales (`BaseState<ThemeEntity>` con `data` no nullable); `RouterObserver` (`app/routing/observer/router_observer.dart:1`) es una clase vacía sin referencia; `Diagnostics.error()` sin consumidor (ver 2.2); claves ARB `hello` y `dismiss` sin uso en ambos idiomas.
 - **Textos hardcodeados fuera de ARB:** `'Home'` (`home_page.dart:46`) y `'Some Error'` (`:91`), contra la regla de `AGENTS.md` ("textos nuevos en `app_en.arb` y `app_es.arb`").
-- **Inconsistencias de estilo ya señaladas:** cinco constructores llamados `new` (`app.dart:26`, `home_page.dart:12`, `app_theme_bloc.dart:20`, `theme_model.dart:30`, `diagnostics_record.dart:15`); `ErrorEvent.error` es un campo mutable no `final` (`app_theme_event.dart:23`) y su handler no comprueba `emit.isDone` como los demás (`app_theme_bloc.dart:91-102`); el nuevo `_onRevertTheme` se declara `void ... async` sin ningún `await` (`:64-73`) y tampoco comprueba `emit.isDone`; `.idea/` sigue versionado (16 archivos en `git ls-files`) aunque `.gitignore` lo ignora.
-- **Lints y localización (parcialmente resuelto):** `l10n.yaml:5` ahora define `nullable-getter: false`, de modo que `context.t` usa `AppLocalizations.of(this)` sin `!` (`build_context.dart:5`); `analysis_options.yaml:10` silencia `prefer_initializing_formals` (3 `info` en la corrida anterior) en vez de corregir los constructores; los escapes de `diagnostics_record_factory.dart:41-42` ya no disparan `unnecessary_string_escapes`. Quedan los dos `deprecated_member_use` de `app_localizations.dart:90-91` (`GlobalMaterialLocalizations`/`GlobalCupertinoLocalizations` del generador), ruido conocido en archivo generado.
+- **Inconsistencias de estilo:** cinco constructores llamados `new` (`app.dart:26`, `home_page.dart:12`, `app_theme_bloc.dart:20`, `theme_model.dart:30`, `diagnostics_record.dart:15`); `ErrorEvent.error` es un campo mutable no `final` (`app_theme_event.dart:23`) y su handler no comprueba `emit.isDone` como los demás (`app_theme_bloc.dart:91-102`); `_onRevertTheme` se declara `void ... async` sin ningún `await` (`:64-73`) y tampoco comprueba `emit.isDone`.
+- **Lints:** `analysis_options.yaml:10` silencia `prefer_initializing_formals` en vez de corregir los constructores; quedan los dos `deprecated_member_use` de `app_localizations.dart:90-91` (`GlobalMaterialLocalizations`/`GlobalCupertinoLocalizations` del generador), ruido conocido en archivo generado.
 
 **Por qué importa.** Cada elemento suelto es menor; juntos normalizan la idea de que "luego se limpia". Las dependencias muertas son las más caras: `drift_flutter` y `stream_transform` sugieren intenciones que el código no toma, y confundirán a quien lea el `pubspec` buscando cómo se accede a la base.
 
 **Opciones.**
 
-- **A) Un cambio de higiene único:** quitar las tres dependencias sin uso, borrar `drift_schemas/` raíz, eliminar el código muerto listado, mover los dos textos a ARB, corregir `ErrorEvent.error`/handlers inconsistentes y decidir si `.idea/` sale del índice (`git rm -r --cached .idea/`).
+- **A) Un cambio de higiene único:** quitar las tres dependencias sin uso, borrar `drift_schemas/` raíz, eliminar el código muerto listado, mover los dos textos a ARB y corregir `ErrorEvent.error`/handlers inconsistentes.
   - Costo: bajo, sin riesgo de comportamiento.
   - Contrapartida: ninguna relevante; conviene que sea un commit aparte para no mezclarlo con cambios de comportamiento.
 - **B) Ir limpiando pieza por pieza en cada cambio.**
   - Costo: cero ahora.
   - Contrapartida: el ruido persiste y las dependencias muertas se propagan a las siguientes features.
 
-**Recomendación: A como commit independiente.** El criterio: no toca comportamiento, así que su riesgo es casi nulo y su valor es que el próximo `build_runner` y el próximo `pub get` empiecen desde un árbol limpio. `path` y `nullable-getter: false` ya están resueltos en el árbol indexado.
+**Recomendación: A como commit independiente.** El criterio: no toca comportamiento, así que su riesgo es casi nulo y su valor es que el próximo `build_runner` y el próximo `pub get` empiecen desde un árbol limpio.
 
 ---
 
 ## 3. Riesgos transversales
 
-- **Tests y CI.** No existe `.github/`: `flutter analyze` y `flutter test` se ejecutan a mano. La suite actual cubre bien el mapper de errores (19+ casos, incluyendo códigos SQLite extendidos), la exhaustividad de los tags en ambos locales y cuatro caminos del BLoC del tema, pero no cubre: el repositorio contra una base real, el seed de `onCreate`, el camino preview→guardar de `003-02` 2.2, ni nada de diagnósticos. Tampoco cubre las ramas nuevas del árbol indexado: el mapeo de `StateError` y el handler de `RevertThemeEvent`. La última corrida fue sobre el árbol indexado: 38 pruebas en verde; `flutter analyze` → 2 `info` (solo los `deprecated_member_use` del generador de l10n).
+- **Tests y CI.** No existe `.github/`: `flutter analyze` y `flutter test` se ejecutan a mano. La suite actual cubre el mapper de errores (19+ casos, incluyendo códigos SQLite extendidos), la exhaustividad de los tags en ambos locales y cuatro caminos del BLoC del tema, pero no cubre: el repositorio contra una base real, el seed de `onCreate`, el camino preview→guardar de `003-02` 2.2, el mapeo directo de `StateError`, el handler de `RevertThemeEvent`, `fromDensity`/`VisualDensityType` ni nada de diagnósticos. La última corrida: 38 pruebas en verde; `flutter analyze` → 2 `info` (solo los `deprecated_member_use` del generador de l10n).
 - **Datos.** Una sola fila de tema, sin backup ni historial (`theme_repository_impl.dart:24-39`, `insertOnConflictUpdate` sobre `kThemeId`). Los defectos 2.4 (guardar otro modo, descarte sin emisor en UI) y 2.6 (migración sin probar) escriben o leen sobre esa fila sin red; quitar `VisualDensityType.system` del enum persistido sin subir `schemaVersion` ni tocar `onUpgrade` agrega el mismo riesgo de formato (2.5). El snapshot v1 es la línea base y está en el directorio correcto.
-- **Configuración y builds.** El flavor se define en build (`android/app/build.gradle.kts:30`, `pubspec.yaml:49`) pero el código que debería respetarlo lee `Platform.environment` (2.2). Los archivos generados ahora se versionan de forma unificada (bien), `l10n.yaml` ya fija `nullable-getter: false`, y `analysis_options.yaml:10` silencia `prefer_initializing_formals` en vez de corregirlo; `app_localizations*.dart` sigue referenciando APIs deprecadas del generador de l10n (2 `info`): o se actualiza la herramienta que lo genera o queda como ruido documentado.
-- **Reglas del proyecto.** Del checklist de `AGENTS.md`: falla "Cambios de `schemaVersion` incluyen `onUpgrade`" en espíritu (el hook existe pero vacío, 2.6); falla "Tests nuevos ejercitan la feature por su interfaz pública" en cobertura (el BLoC sí, el repositorio, el seed y las ramas nuevas no); la dirección de dependencias ya está documentada según el código real (2.1 resuelto); la regla "Si el código contradice `docs/architecture.md`, actualizar el documento en el mismo cambio" quedó satisfecha con la reescritura del 20-12, y esta segunda revisión volvió a sincronizar §11 con el árbol indexado.
-- **Documentación.** `docs/architecture.md` y `AGENTS.md` ya describen la estructura, los subsistemas y las reglas reales; queda pendiente mantenerlos al día con cada cambio de comportamiento (la fila de desviaciones de §11 se actualizó en esta revisión).
+- **Configuración y builds.** El flavor se define en build (`android/app/build.gradle.kts:30`, `pubspec.yaml:48`) pero el código que debería respetarlo lee `Platform.environment` (2.2). Los archivos generados se versionan de forma unificada; `analysis_options.yaml:10` silencia `prefer_initializing_formals` en vez de corregirlo; `app_localizations*.dart` sigue referenciando APIs deprecadas del generador de l10n (2 `info`): o se actualiza la herramienta que lo genera o queda como ruido documentado.
+- **Reglas del proyecto.** Del checklist de `AGENTS.md`: falla "Cambios de `schemaVersion` incluyen `onUpgrade`" en espíritu (el hook existe pero vacío, 2.6); falla "Tests nuevos ejercitan la feature por su interfaz pública" en cobertura (el BLoC sí, el repositorio, el seed y las ramas nuevas no); la dirección de dependencias ya está documentada según el código real; la regla "Si el código contradice `docs/architecture.md`, actualizar el documento en el mismo cambio" quedó satisfecha con la reescritura del 20-12 y esta revisión resincronizó §11 con el cambio de `spacious`.
+- **Documentación.** `docs/architecture.md` y `AGENTS.md` describen la estructura, los subsistemas y las reglas reales; queda pendiente mantenerlos al día con cada cambio de comportamiento.
 
 ---
 
@@ -286,16 +241,17 @@ Y las reglas de `AGENTS.md` también quedaron desfasadas con la decisión de ins
 
 Ordenada por costo de equivocarse, no por gravedad percibida.
 
+Se omite la fase 1 (documentación), ya cerrada el 20-12-2026.
+
 | Fase | Objetivo | Decisión que requiere | Costo | Riesgo si no se hace |
 |---|---|---|---|---|
-| **1 · Codificar la estructura** | Actualizar `docs/architecture.md` y las reglas de `AGENTS.md` al estado real (theme en `app/`, excepción Drift, acceso a DI, subsistemas nuevos) — **hecho el 20-12-2026**; §11 resincronizado en la segunda revisión | Ninguna: `app/theme` es el modelo definitivo | Bajo | Cada feature nueva del roadmap elige mal su ubicación; las reglas y el código se separan otra vez |
-| **2 · Proteger los datos** | Test de esquema con base en memoria; plantilla de `onUpgrade` + `beforeOpen` antes del primer bump; tolerancia o migración para el `"system"` eliminado; suite en verde (hecho: 38 pruebas) | Ninguna | Bajo-medio | La primera migración abre contra un esquema viejo y falla en campo, sobre la única fila que existe |
+| **2 · Proteger los datos** | Test de esquema con base en memoria; plantilla de `onUpgrade` + `beforeOpen` antes del primer bump; tests de `VisualDensityType` y decisión sobre filas con `"system"`; suite en verde (38 pruebas) | Ninguna | Bajo-medio | La primera migración abre contra un esquema viejo y falla en campo, sobre la única fila que existe |
 | **3 · Un solo camino de escritura del tema** | Guardar promueve el borrador; exponer en la UI y probar el descarte (`RevertThemeEvent` + `withoutDraft()` ya existen en el BLoC); reintento atado a un fallo, no a `hasDraft`; quitar el tercer FAB | Ninguna: la previsualización se conserva (resuelta 20-12); queda definir dónde se expone el descarte | Bajo | Se persiste un tema distinto al mostrado; no hay forma explícita de volver al valor guardado desde la interfaz |
-| **4 · Cerrar el circuito de errores** | `watchSingleOrNull` + semilla de respaldo; `StateError` ya mapeado pero corregir la colisión 1014 y cubrirlo con test; decidir `code`/`framework`; presentador global cuando haya segunda pantalla | ¿UX de error global o por pantalla? ¿`code` para logs/telemetría? | Bajo-medio | Fallos silenciosos y diagnósticos equivocados que se replican en cada feature |
+| **4 · Cerrar el circuito de errores** | `watchSingleOrNull` + semilla de respaldo; corregir la colisión 1014 y cubrir `StateError` con test; decidir `code`/`framework`; presentador global cuando haya segunda pantalla | ¿UX de error global o por pantalla? ¿`code` para logs/telemetría? | Bajo-medio | Fallos silenciosos y diagnósticos equivocados que se replican en cada feature |
 | **5 · Encender los diagnósticos** | Registrar procesadores; `level: error` en excepciones; flavor desde fuente real de build; sacar `log('HomePage')` de `build`; revisar `_fixedStackTrace` | ¿Qué hace `ReportsProcessor` y a dónde van los reportes? | Bajo-medio | El subsistema finge registrar y no registra; el log de consola correría en prod |
-| **6 · Higiene** | Commit independiente: quitar las 3 dependencias muertas restantes, eliminar código muerto y textos hardcoded, corregir `ErrorEvent`/handlers, sacar `drift_schemas/` raíz; `path` y `nullable-getter` ya resueltos | Ninguna | Bajo | Ruido permanente que se normaliza y se propaga |
+| **6 · Higiene** | Commit independiente: quitar las 3 dependencias muertas restantes, eliminar código muerto y textos hardcoded, corregir `ErrorEvent`/handlers, sacar `drift_schemas/` raíz | Ninguna | Bajo | Ruido permanente que se normaliza y se propaga |
 
-**Secuencia sugerida:** 1 → 2 → 3 → 4 → 5 → 6. La 1 va primera porque decide dónde quedan los archivos que las demás tocan y porque es obligación vigente de `AGENTS.md` (hecha); la 2 es la única que protege lo irrecuperable; la 3 ya no espera una decisión de producto (la previsualización se conserva, el handler de descarte existe) y solo necesita exponer el descarte en la UI y corregir guardado/reintento; la 4 y la 5 son independientes entre sí y pueden ir en cualquier orden relativo; la 6 se intercala cuando libre un hueco.
+**Secuencia sugerida:** 2 → 3 → 4 → 5 → 6. La 2 es la única que protege lo irrecuperable; la 3 ya no espera una decisión de producto (la previsualización se conserva, el handler de descarte existe) y solo necesita exponer el descarte en la UI y corregir guardado/reintento; la 4 y la 5 son independientes entre sí y pueden ir en cualquier orden relativo; la 6 se intercala cuando libre un hueco. La fase 1 se cumplió el 20-12-2026.
 
 ---
 
@@ -303,7 +259,7 @@ Ordenada por costo de equivocarse, no por gravedad percibida.
 
 Requieren criterio de producto o de equipo; no se resuelven en esta revisión.
 
-**Resueltas en la corrección (20-12-2026):** la previsualización se conserva, y el borrador es el valor mostrado y el destino natural del reintento (decisiones 2 y 3 de la versión original); por eso la recomendación de 2.4 pasó a "A" (completar el ciclo: guardar promueve el borrador y el descarte vuelve a `data`). Queda abierto cómo se expone el descarte y qué limpia. También queda tomada la decisión 1 de la versión original: `app/theme` es el modelo definitivo y `docs/architecture.md`/`AGENTS.md` ya lo describen.
+**Resueltas en la corrección (20-12-2026):** la previsualización se conserva, y el borrador es el valor mostrado y el destino natural del reintento; por eso la recomendación de 2.4 es "A" (guardar promueve el borrador y el descarte vuelve a `data`). Queda abierto cómo se expone el descarte y qué limpia. También quedó tomada la decisión de estructura: `app/theme` es el modelo definitivo y `docs/architecture.md`/`AGENTS.md` ya lo describen.
 
 1. **¿Se conserva el tercer FAB de demostración?** Genera reintentos artificiales y textos no localizados; con la semántica actual ya no es inofensivo. Heredada de `003-02` pregunta 3.
 2. **¿La UX de error es global o por pantalla? ¿Se conserva `code` (y `ErrorTag.framework`) para logs y telemetría, o se eliminan?** Define el alcance de 2.3 y la conexión con los diagnósticos. Heredada de `002-01` pregunta 4.
@@ -314,7 +270,7 @@ Requieren criterio de producto o de equipo; no se resuelven en esta revisión.
 
 ---
 
-## 6. Correcciones aplicadas (20-12-2026 09:50 y 10:20)
+## 6. Correcciones aplicadas (20-12-2026 09:50, 10:20 y 10:35)
 
 Verificación sobre `HEAD 4577113` al 09:50: `flutter analyze` → 7 `info`, `flutter test` → 38 en verde. Cambios respecto de la versión original de este documento:
 
@@ -334,5 +290,14 @@ Verificación sobre `HEAD 4577113` al 09:50: `flutter analyze` → 7 `info`, `fl
 - **Defecto nuevo detectado en esta revisión:** duplicación del código `1014` entre `ErrorTag.dbStateError` (`exception_mapper.dart:51`) y `ErrorTag.dbNotADb` (`:173`); corregir en 2.3 antes de dar por cerrado el mapeo de `StateError`.
 - **Documentación sincronizada:** `docs/architecture.md` §6, §8 y §11 actualizados con `withoutDraft`, `StateError` mapeado, `context.t` no nullable, `VisualDensityType.spacious` y el ciclo del borrador real; se corrigieron las menciones a `RevertThemeSyncEvent` y al conteo de `ErrorTag` (27).
 
-No se modificó código en estas correcciones: es solo documentación.
+**Tercera revisión del árbol de trabajo (20-12-2026 10:35).** Verificación sobre `HEAD 668b10c` más el cambio sin commit en `theme.dart` (`spacious` en `maximumDensity`): `flutter analyze` → 2 `info` (deprecaciones del generador de l10n), `flutter test` → 38 en verde. Cambios en el documento:
+
+- **Eliminado por resuelto:** 2.1 (documentación y reglas ya reescritas); `VisualDensityType.system` y `spacious` en 2.5; `path`, `nullable-getter` y escapes de lint en 2.7; `prefer_initializing_formals` queda solo como lint silenciado; `.idea/` se sacó del índice (`git rm -r --cached .idea/`, 16 archivos `D` en staging).
+- **2.5 reducido** a los dos problemas que siguen: dominio importando UI y formato persistido atado a nombres de enums de terceros; se añade la falta de tests de densidad y la advertencia de `"system"` sin migración.
+- **Encabezado y sección 1 actualizados** al estado de `668b10c` y del árbol de trabajo; la tabla 1.1 lista solo hallazgos abiertos.
+- **Se conservan 2.2 (diagnósticos) y 2.6 (`onUpgrade` vacío)** porque en el código actual siguen abiertos aunque se habían quitado de la copia de trabajo.
+- **Pendiente verificado sin cambios:** colisión 1014 en `exception_mapper.dart:51,173` y rama `StateError` sin test; `watchSingle()` sin `watchSingleOrNull`; `RevertThemeEvent` sin emisor ni test; guardar persiste modo siguiente; `canRetryLastSync => hasDraft`; tercer FAB y textos hardcoded; diagnósticos sin procesadores; `schemaVersion` 1 con `schemaUpgrade` vacío.
+- **Documentación sincronizada:** `docs/architecture.md` §11 actualizado para reflejar que `spacious` ya usa `maximumDensity` en ambos ejes.
+
+No se modificó código en estas correcciones: es solo documentación (y el desindexado de `.idea/`, sin tocar los archivos en disco).
 
