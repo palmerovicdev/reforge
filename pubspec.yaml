@@ -15,14 +15,12 @@ dependencies:
   intl: any
 
   material_ui: ^1.11.1
-  cupertino_icons: ^2.0.0
   get_it: ^9.3.0
   injectable: ^3.0.0
   go_router: ^18.1.4
   flutter_svg: ^2.5.1
   flex_color_scheme: ^9.0.0
   flutter_bloc: ^9.1.2
-  json_annotation: ^4.12.0
   analyzer_kit_annotation: ^2.0.0
   drift: ^2.35.4
   drift_flutter: ^0.3.1
