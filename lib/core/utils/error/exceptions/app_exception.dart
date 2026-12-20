@@ -27,5 +27,11 @@ sealed class AppException extends Equatable implements Exception {
       '$runtimeType($code, $tag)${message == null ? '' : ': $message'}';
 
   @override
-  List<Object?> get props => [code, tag, cause, stackTrace, message,];
+  List<Object?> get props => [
+    code,
+    tag,
+    cause,
+    stackTrace,
+    message,
+  ];
 }

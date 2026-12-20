@@ -15,6 +15,7 @@
   "errorDbInvalidData": "Algunos valores no son válidos.",
   "errorDbRollback": "No se pudo deshacer el cambio.",
   "errorDbGeneric": "Ocurrió un problema con la base de datos.",
+  "errorDbStateError": "La operación de la base de datos falló.",
   "errorPlatformGeneric": "El sistema rechazó la solicitud.",
   "errorPluginMissing": "Esta función no está disponible en este dispositivo.",
   "errorFramework": "Ocurrió un problema en la pantalla.",

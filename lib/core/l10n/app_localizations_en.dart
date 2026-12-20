@@ -58,6 +58,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorDbGeneric => 'Something went wrong with the database.';
 
   @override
+  String get errorDbStateError => 'The database operation failed.';
+
+  @override
   String get errorPlatformGeneric => 'The system rejected the request.';
 
   @override

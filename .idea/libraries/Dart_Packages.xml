@@ -233,13 +233,6 @@
             </list>
           </value>
         </entry>
-        <entry key="cupertino_icons">
-          <value>
-            <list>
-              <option value="$USER_HOME$/.pub-cache/hosted/pub.dev/cupertino_icons-2.0.0/lib" />
-            </list>
-          </value>
-        </entry>
         <entry key="cupertino_ui">
           <value>
             <list>
@@ -412,7 +405,7 @@
         <entry key="flutter">
           <value>
             <list>
-              <option value="$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter/lib" />
+              <option value="$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter/lib" />
             </list>
           </value>
         </entry>
@@ -447,7 +440,7 @@
         <entry key="flutter_localizations">
           <value>
             <list>
-              <option value="$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter_localizations/lib" />
+              <option value="$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter_localizations/lib" />
             </list>
           </value>
         </entry>
@@ -468,14 +461,14 @@
         <entry key="flutter_test">
           <value>
             <list>
-              <option value="$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter_test/lib" />
+              <option value="$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter_test/lib" />
             </list>
           </value>
         </entry>
         <entry key="flutter_web_plugins">
           <value>
             <list>
-              <option value="$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter_web_plugins/lib" />
+              <option value="$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter_web_plugins/lib" />
             </list>
           </value>
         </entry>
@@ -964,7 +957,7 @@
         <entry key="sky_engine">
           <value>
             <list>
-              <option value="$PROJECT_DIR$/../fvm/versions/3.50.1/bin/cache/pkg/sky_engine/lib" />
+              <option value="$PROJECT_DIR$/../fvm/versions/3.50.3/bin/cache/pkg/sky_engine/lib" />
             </list>
           </value>
         </entry>
@@ -1308,7 +1301,6 @@
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/crypto-3.0.7/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/crypto-3.0.8/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/csslib-1.0.2/lib" />
-      <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/cupertino_icons-2.0.0/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/cupertino_ui-1.1.8/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/dap-1.4.0/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/dap_adapters-1.1.0/lib" />
@@ -1460,11 +1452,11 @@
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/xxh3-1.2.0/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/yaml-3.1.4/lib" />
       <root url="file://$USER_HOME$/.pub-cache/hosted/pub.dev/yaml_edit-2.2.4/lib" />
-      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.1/bin/cache/pkg/sky_engine/lib" />
-      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter/lib" />
-      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter_localizations/lib" />
-      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter_test/lib" />
-      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.1/packages/flutter_web_plugins/lib" />
+      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.3/bin/cache/pkg/sky_engine/lib" />
+      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter/lib" />
+      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter_localizations/lib" />
+      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter_test/lib" />
+      <root url="file://$PROJECT_DIR$/../fvm/versions/3.50.3/packages/flutter_web_plugins/lib" />
     </CLASSES>
     <JAVADOC />
     <SOURCES />

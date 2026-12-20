@@ -34,5 +34,6 @@ extension ErrorTagL10n on AppLocalizations {
     ErrorTag.format => errorFormat,
     ErrorTag.json => errorJson,
     ErrorTag.unknown => errorUnknown,
+    ErrorTag.dbStateError => errorDbStateError,
   };
 }

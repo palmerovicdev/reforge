@@ -8,25 +8,29 @@ Resumen operativo:
 
 | Zona | Contiene | Regla |
 |---|---|---|
-| `features/<feature>/` | Negocio de una funcionalidad: `domain`, `infrastructure`, `presentation` | Solo esa feature; nunca importa `app/` |
-| `core/` | Base de datos compartida, l10n, extensiones, constantes, estados base | No importa `app/` ni `presentation` |
-| `app/` | Arranque, DI, router, instanciación de servicios | Es el composition root; sin lógica de negocio |
+| `lib/features/<feature>/` | Negocio de una funcionalidad de producto: `domain/{entities,repositories,use_cases}`, `data/{models,repositories}`, `presentation/{bloc,pages,widgets}` | Solo esa feature; puede importar `core/`, `app/theme` (dominio/presentación) y `app/di/injector.dart` solo para singletons globales de `core/` |
+| `lib/app/` | Composición (arranque, DI, router, generados) **más** la feature de aplicación `theme/` con las mismas capas internas | El composition root arma; `app/theme` puede importar `core/` y lo consumen `app/app.dart` y las pantallas |
+| `lib/core/` | Base de datos compartida, migraciones, diagnósticos, l10n, extensiones, constantes, estados base y errores | No importa `app/` ni `features/` ni `presentation`, salvo `core/database/` para tablas/modelos/entidades por Drift |
+| `test/` | `test/core/` para código compartido; `test/features/<feature>/` para features | Tests por interfaz pública |
 
 - **`app/` arma, `core/` presta, `features/` decide.**
-- La base de datos compartida va en `core/database/`. No va en `app/` ni dentro de una feature.
-- `core` puede importar modelos y tablas de features: `@DriftDatabase` enumera las tablas en tiempo de compilación. Esa es la excepción deliberada.
-- Dominio sin Flutter ni infrastructure. Estado inmutable con `Equatable` y `@CopyWith()`.
+- La base de datos compartida va en `core/database/`. Las tablas y modelos Drift viven en la capa `data` de su feature (hoy `app/theme/data/models/theme_model.dart`).
+- `core/database` puede importar tablas, modelos y entidades de una feature o de `app/theme`: `@DriftDatabase` enumera las tablas en tiempo de compilación. Esa es la excepción deliberada de Drift; cualquier otro import de `core/` hacia `app/` o `features/` está prohibido.
+- `features/` no importa `app/app.dart`, `app/bootstrap.dart` ni `app/routing/`. Sí puede importar el dominio/presentación de `app/theme` y `app/di/injector.dart` solo para resolver singletons globales de `core/` (hoy `Diagnostics`); los repositorios y BLoCs propios de la feature llegan por constructor o `BlocProvider`.
+- Dominio sin Flutter/UI ni `data`/`presentation`; la desviación actual de `app/theme/domain/entities/theme.dart` está registrada en `docs/architecture.md` §11.
+- Estado y modelos inmutables con `Equatable` y `copyWith` (generado con `@copyWith` o manual). Errores con `AppException` sellada (`code`, `tag`), `mapException` en la frontera y `ErrorTagL10n.messageFor` en la UI.
 
 ## Durante las revisiones
 
-- [ ] Dirección de dependencias: `app → core|features`, `features → core`; prohibido `features → app`, `core → app`, `core → presentation`.
-- [ ] Modelos de dominio inmutables, sin importar paquetes de UI ni de `infrastructure`.
-- [ ] `@DriftDatabase` incluye las tablas nuevas; la DB sigue en `core/database/`.
-- [ ] Cambios de `schemaVersion` incluyen `onUpgrade`.
-- [ ] Cubits/BLoCs con sufijo `Cubit`/`Bloc` y archivo `_cubit.dart`/`_bloc.dart` para auto-registro.
+- [ ] Dirección de dependencias: `app → core|features`; `features → core|app/theme|app/di (solo singletons de core)`; `app/theme → core`; `core` fuera de `database/` no importa `app/` ni `features/`; `core/database/` solo importa tablas/modelos/entidades por Drift.
+- [ ] Modelos de dominio inmutables y sin paquetes de UI ni `data`/`presentation` (salvo la desviación registrada).
+- [ ] `@DriftDatabase` en `core/database/app_database.dart` incluye las tablas nuevas; la DB sigue en `core/database/`.
+- [ ] Cambios de `schemaVersion` rellenan `schemaUpgrade` en `core/database/migrations/on_upgrade.dart` y actualizan el snapshot.
+- [ ] Errores nuevos: `ErrorTag`, mensajes en `app_en.arb` y `app_es.arb`, caso en `error_tag_l10n.dart`; excepciones mapeadas con `mapException`.
+- [ ] BLoCs/Cubits con sufijo `Bloc`/`Cubit` y archivo `_bloc.dart`/`_cubit.dart` para auto-registro; casos de uso en `domain/use_cases`.
 - [ ] Rutas nuevas registradas en `app_router.dart`; textos nuevos en `app_en.arb` y `app_es.arb`.
-- [ ] No editar a mano `app_database.g.dart`, `injector.config.dart` ni `app_localizations*.dart`.
-- [ ] Tests nuevos ejercitan la feature por su interfaz pública (`test/features/<feature>/`).
+- [ ] No editar a mano `app_database.g.dart`, `injector.config.dart`, `app_localizations*.dart` ni `assets.gen.dart`.
+- [ ] Tests nuevos ejercitan la feature por su interfaz pública (`test/features/<feature>/` o `test/core/`).
 
 ## Formato de las revisiones de arquitectura
 

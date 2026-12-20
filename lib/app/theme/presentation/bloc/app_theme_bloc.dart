@@ -4,8 +4,8 @@ import 'package:bloc_concurrency/bloc_concurrency.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:injectable/injectable.dart';
 import 'package:reforge/app/theme/domain/entities/theme.dart';
-import 'package:reforge/app/theme/domain/use_cases/watch_theme_use_case.dart';
 import 'package:reforge/app/theme/domain/use_cases/update_theme_use_case.dart';
+import 'package:reforge/app/theme/domain/use_cases/watch_theme_use_case.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
 import 'package:reforge/core/utils/error/exceptions/exception_mapper.dart';
@@ -46,6 +46,11 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
       (event, emit) => _onError(event, emit),
       transformer: sequential(),
     );
+
+    on<RevertThemeEvent>(
+      (event, emit) => _onRevertTheme(event, emit),
+      transformer: sequential(),
+    );
   }
 
   bool get canRetryLastSync => state.themeState.hasDraft;
@@ -54,6 +59,17 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
   Future<void> close() async {
     await _themeSubscription.cancel();
     await super.close();
+  }
+
+  void _onRevertTheme(
+    RevertThemeEvent event,
+    Emitter<AppThemeState> emit,
+  ) async {
+    emit(
+      state.copyWith(
+        themeState: state.themeState.withoutDraft(),
+      ),
+    );
   }
 
   void _onChangeTheme(
@@ -90,7 +106,9 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     Emitter<AppThemeState> emit,
   ) async {
     final theme = state.themeState.draft;
+
     if (theme == null) return;
+
     await _syncTheme(ChangeThemeEvent(theme, shouldSync: true), emit);
   }
 
@@ -98,6 +116,9 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     ChangeThemeEvent event,
     Emitter<AppThemeState> emit,
   ) async {
+
+    if (emit.isDone) return;
+
     final persisted = event.theme;
 
     emit(
@@ -109,7 +130,9 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     try {
       await _updateThemeUseCase(persisted);
     } catch (error, stack) {
+
       if (emit.isDone) return;
+
       add(ErrorEvent(mapException(error, stack)));
     }
   }

@@ -38,8 +38,8 @@ class DiagnosticsRecordFactory {
     final traceMsg = trace
         .toString()
         .split('\n')[1]
-        .replaceFirst("(.*[a-zA-Z])*.\(", '')
-        .replaceAll('\).*', '');
+        .replaceFirst("(.*[a-zA-Z])*.(", '')
+        .replaceAll(').*', '');
     return '$traceMsg :';
   }
 }

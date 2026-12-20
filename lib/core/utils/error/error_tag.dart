@@ -20,6 +20,7 @@ enum ErrorTag {
   dbInvalidData,
   dbRollback,
   dbGeneric,
+  dbStateError,
 
   // Platform channels.
   platformGeneric,

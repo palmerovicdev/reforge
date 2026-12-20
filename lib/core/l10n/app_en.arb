@@ -15,6 +15,7 @@
   "errorDbInvalidData": "Some values are not valid.",
   "errorDbRollback": "The change could not be undone.",
   "errorDbGeneric": "Something went wrong with the database.",
+  "errorDbStateError": "The database operation failed.",
   "errorPlatformGeneric": "The system rejected the request.",
   "errorPluginMissing": "This feature is not available on this device.",
   "errorFramework": "Something went wrong on screen.",

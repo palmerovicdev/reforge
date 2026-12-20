@@ -45,7 +45,15 @@ AppException mapException(Object error, [StackTrace? stack]) {
       stackTrace: stack,
     );
   }
-
+  if (error is StateError ) {
+    return DatabaseException(
+      message: error.toString(),
+      code: 1014,
+      tag: ErrorTag.dbStateError,
+      cause: error,
+      stackTrace: stack,
+    );
+  }
   if (error is services.PlatformException) {
     return PlatformChannelException(
       message: error.message,

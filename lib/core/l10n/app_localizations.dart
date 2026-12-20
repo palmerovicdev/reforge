@@ -67,8 +67,8 @@ abstract class AppLocalizations {
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -193,6 +193,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong with the database.'**
   String get errorDbGeneric;
+
+  /// No description provided for @errorDbStateError.
+  ///
+  /// In en, this message translates to:
+  /// **'The database operation failed.'**
+  String get errorDbStateError;
 
   /// No description provided for @errorPlatformGeneric.
   ///

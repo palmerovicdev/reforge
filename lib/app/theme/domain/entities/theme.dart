@@ -13,7 +13,7 @@ class ThemeEntity extends Equatable {
   const ThemeEntity({
     this.themeMode = kThemeMode,
     this.scheme = kThemeScheme,
-    this.flexSchemeVisualDensity = VisualDensityType.system,
+    this.flexSchemeVisualDensity = VisualDensityType.standard,
     this.trueBlack = kThemeTrueBlack,
     this.denseTextFields = kThemeDenseTextFields,
   });
@@ -52,8 +52,7 @@ enum VisualDensityType {
       horizontal: VisualDensity.maximumDensity,
       vertical: VisualDensity.minimumDensity,
     ),
-  ),
-  system(VisualDensity.standard);
+  );
 
   final VisualDensity density;
 
@@ -62,6 +61,6 @@ enum VisualDensityType {
   static VisualDensityType fromDensity(VisualDensity density) =>
       VisualDensityType.values.firstWhere(
         (element) => element.density == density,
-        orElse: () => VisualDensityType.system,
+        orElse: () => VisualDensityType.standard,
       );
 }

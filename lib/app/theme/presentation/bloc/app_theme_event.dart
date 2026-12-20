@@ -15,6 +15,8 @@ class SyncThemeEvent extends AppThemeEvent {
   SyncThemeEvent(this.theme);
 }
 
+class RevertThemeEvent extends AppThemeEvent {}
+
 class RetryThemeSyncEvent extends AppThemeEvent {}
 
 class ErrorEvent extends AppThemeEvent {

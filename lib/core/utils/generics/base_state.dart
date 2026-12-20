@@ -40,6 +40,14 @@ class BaseState<T> extends Equatable {
     );
   }
 
+  BaseState<T> withoutDraft() {
+    return BaseState(
+      data: data,
+      draft: null,
+      error: null,
+    );
+  }
+
   BaseState<T> withDraft({T? data}) {
     return BaseState(
       data: this.data,
