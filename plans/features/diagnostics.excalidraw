@@ -26,7 +26,7 @@
       "version": 127,
       "versionNonce": 712874354,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797118672435,
       "link": null,
       "locked": false,
@@ -102,7 +102,7 @@
       "version": 435,
       "versionNonce": 81726766,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797118980258,
       "link": null,
       "locked": false,
@@ -182,7 +182,7 @@
       "version": 354,
       "versionNonce": 76918386,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120691430,
       "link": null,
       "locked": false,
@@ -221,7 +221,7 @@
       "version": 298,
       "versionNonce": 416168434,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120691430,
       "link": null,
       "locked": false,
@@ -301,7 +301,7 @@
       "version": 373,
       "versionNonce": 282554734,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120666444,
       "link": null,
       "locked": false,
@@ -337,8 +337,8 @@
       "index": "aE",
       "roundness": null,
       "seed": 756353138,
-      "version": 367,
-      "versionNonce": 1075117426,
+      "version": 369,
+      "versionNonce": 1518835822,
       "isDeleted": false,
       "boundElements": [
         {
@@ -350,7 +350,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1797120150993,
+      "updated": 1797778493144,
       "link": null,
       "locked": false,
       "text": "- Va escribiendo los records en un buffer\n- Al alcanzar un cierto objetivo hace flush del buffer a un archivo\n- Permite configurar el tamanio maximo de los archivos\n- Va agregando un archivo nuevo si se alcanzo el tamanio maximo\n- Hay un tamanio maximo en conjunto de archivos\n- Hay un tiempo maximo de logs guardados\n- En dev pone toda la info en el archivo\n- En prod pone [RECORD] en info sensible del user",
@@ -388,7 +388,7 @@
       "version": 249,
       "versionNonce": 1518014514,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120691430,
       "link": null,
       "locked": false,
@@ -442,7 +442,7 @@
       "version": 352,
       "versionNonce": 366751726,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797119634461,
       "link": null,
       "locked": false,
@@ -496,7 +496,7 @@
       "version": 296,
       "versionNonce": 1178693998,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797119757839,
       "link": null,
       "locked": false,
@@ -650,7 +650,7 @@
       "version": 171,
       "versionNonce": 223463986,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120319465,
       "link": null,
       "locked": false,
@@ -750,7 +750,7 @@
       "version": 162,
       "versionNonce": 1958589426,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120319465,
       "link": null,
       "locked": false,
@@ -850,7 +850,7 @@
       "version": 456,
       "versionNonce": 1079994930,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120646786,
       "link": null,
       "locked": false,
@@ -904,7 +904,7 @@
       "version": 225,
       "versionNonce": 261011886,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120613690,
       "link": null,
       "locked": false,
@@ -999,7 +999,7 @@
       "version": 208,
       "versionNonce": 1829133358,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120578422,
       "link": null,
       "locked": false,
@@ -1038,7 +1038,7 @@
       "version": 234,
       "versionNonce": 552459886,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797119836068,
       "link": null,
       "locked": false,
@@ -1118,7 +1118,7 @@
       "version": 41,
       "versionNonce": 2032443826,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120585849,
       "link": null,
       "locked": false,
@@ -1157,7 +1157,7 @@
       "version": 643,
       "versionNonce": 389647282,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120121892,
       "link": null,
       "locked": false,
@@ -1196,7 +1196,7 @@
       "version": 81,
       "versionNonce": 1652975026,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120319465,
       "link": null,
       "locked": false,
@@ -1228,10 +1228,10 @@
     {
       "id": "RzTnK3C3rMsFJr7Ka_ts8",
       "type": "arrow",
-      "x": 815.9691865707103,
-      "y": 621.6835308179388,
-      "width": 161.93324798639208,
-      "height": 15.424178274635779,
+      "x": 811.985987703532,
+      "y": 618.4815804728129,
+      "width": 584.5227102418423,
+      "height": 243.12818365811586,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -1247,11 +1247,11 @@
         "type": 2
       },
       "seed": 425524462,
-      "version": 278,
-      "versionNonce": 580806258,
+      "version": 544,
+      "versionNonce": 616154286,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1797120604234,
+      "boundElements": [],
+      "updated": 1797778499890,
       "link": null,
       "locked": false,
       "points": [
@@ -1260,20 +1260,20 @@
           0
         ],
         [
-          -161.93324798639208,
-          15.424178274635779
+          -584.5227102418423,
+          243.12818365811586
         ]
       ],
       "lastCommittedPoint": null,
       "startBinding": {
         "elementId": "9wHG1X3wnQnAEHxZFUN5o",
-        "focus": -0.23134302120433148,
-        "gap": 14.93189590627776
+        "focus": 0.35415434905148796,
+        "gap": 18.915094773455962
       },
       "endBinding": {
         "elementId": "4kVu0s2dtRm7TwJF0W6bF",
-        "focus": 0.10959486114330375,
-        "gap": 10.102142727131772
+        "focus": 0.7157676290430387,
+        "gap": 9.710556312186611
       },
       "startArrowhead": null,
       "endArrowhead": "arrow",
@@ -1282,8 +1282,8 @@
     {
       "id": "fsVwM17khFM2F5CTkfWd9",
       "type": "text",
-      "x": 378.19535529713824,
-      "y": 773.3740513249145,
+      "x": -48.00692349093367,
+      "y": 990.4583895861286,
       "width": 310.4997863769531,
       "height": 25,
       "angle": 0,
@@ -1299,8 +1299,8 @@
       "index": "ad",
       "roundness": null,
       "seed": 2026698542,
-      "version": 75,
-      "versionNonce": 2010834930,
+      "version": 218,
+      "versionNonce": 1345526190,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1316,7 +1316,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1797120600995,
+      "updated": 1797778499890,
       "link": null,
       "locked": false,
       "text": "Permite hacer envio de reportes",
@@ -1332,8 +1332,8 @@
     {
       "id": "hgo-U5LgbCXpsfMVCchcH",
       "type": "arrow",
-      "x": 535.0363230133534,
-      "y": 806.8916869640824,
+      "x": 108.83404422528145,
+      "y": 1023.9760252252966,
       "width": 2.7829913508633126,
       "height": 92.50867436410363,
       "angle": 0,
@@ -1351,11 +1351,11 @@
         "type": 2
       },
       "seed": 468564786,
-      "version": 49,
-      "versionNonce": 2078293486,
+      "version": 482,
+      "versionNonce": 1107786802,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1797120226419,
+      "boundElements": [],
+      "updated": 1797778500292,
       "link": null,
       "locked": false,
       "points": [
@@ -1371,13 +1371,13 @@
       "lastCommittedPoint": null,
       "startBinding": {
         "elementId": "fsVwM17khFM2F5CTkfWd9",
-        "focus": -0.006074108617224182,
-        "gap": 8.51763563916802
+        "focus": -0.006160855892364266,
+        "gap": 8.517635639167906
       },
       "endBinding": {
         "elementId": "LSrrHCviKdZJ1ZEld0jBz",
-        "focus": 0.04977790929682569,
-        "gap": 9.38493797896706
+        "focus": 0.049805099626273115,
+        "gap": 9.384937978966946
       },
       "startArrowhead": null,
       "endArrowhead": "arrow",
@@ -1386,8 +1386,8 @@
     {
       "id": "LSrrHCviKdZJ1ZEld0jBz",
       "type": "text",
-      "x": 340.6556033812702,
-      "y": 908.785299307153,
+      "x": -85.54667540680168,
+      "y": 1125.8696375683671,
       "width": 378.19970703125,
       "height": 75,
       "angle": 0,
@@ -1403,8 +1403,8 @@
       "index": "af",
       "roundness": null,
       "seed": 1275119086,
-      "version": 207,
-      "versionNonce": 132317810,
+      "version": 350,
+      "versionNonce": 1452921518,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1416,7 +1416,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1797120306024,
+      "updated": 1797778499890,
       "link": null,
       "locked": false,
       "text": "Capa de infra para enviar reportes por:\n- compartir\n- envio directo a dev",
@@ -1432,8 +1432,8 @@
     {
       "id": "QUlpi4KeW8VM-YE9vdJ-L",
       "type": "text",
-      "x": 158.3196655041969,
-      "y": 1073.692066651859,
+      "x": -267.882613283875,
+      "y": 1290.776404913073,
       "width": 749.4595947265625,
       "height": 100,
       "angle": 0,
@@ -1449,8 +1449,8 @@
       "index": "ag",
       "roundness": null,
       "seed": 1420016046,
-      "version": 349,
-      "versionNonce": 1194368882,
+      "version": 492,
+      "versionNonce": 502229358,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1458,7 +1458,7 @@
           "type": "arrow"
         }
       ],
-      "updated": 1797120345664,
+      "updated": 1797778499890,
       "link": null,
       "locked": false,
       "text": "- hace flush obligatorio y guardado en archivo de todo lo que haya en buffer\n- Coje todos los archivos actuales y hace un zip\n- borra esos archivos de la carpeta temporal de la app\n- envia el zip por el canal decidido por el user",
@@ -1474,8 +1474,8 @@
     {
       "id": "Y844DsavTaPMrk71Xfsrp",
       "type": "arrow",
-      "x": 531.0617782752497,
-      "y": 989.2276248411557,
+      "x": 104.8594994871778,
+      "y": 1206.3119631023699,
       "width": 1.421563669466991,
       "height": 76.4202092573031,
       "angle": 0,
@@ -1493,11 +1493,11 @@
         "type": 2
       },
       "seed": 166150062,
-      "version": 180,
-      "versionNonce": 1318052146,
+      "version": 613,
+      "versionNonce": 653760434,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1797120345664,
+      "boundElements": [],
+      "updated": 1797778500292,
       "link": null,
       "locked": false,
       "points": [
@@ -1513,12 +1513,12 @@
       "lastCommittedPoint": null,
       "startBinding": {
         "elementId": "LSrrHCviKdZJ1ZEld0jBz",
-        "focus": -0.005227904609565765,
-        "gap": 5.442325534002862
+        "focus": -0.002673961889159829,
+        "gap": 5.442325534002748
       },
       "endBinding": {
         "elementId": "QUlpi4KeW8VM-YE9vdJ-L",
-        "focus": 0.0019091589604892526,
+        "focus": 0.0013672315135951644,
         "gap": 8.044232553400207
       },
       "startArrowhead": null,
@@ -1528,8 +1528,8 @@
     {
       "id": "4kVu0s2dtRm7TwJF0W6bF",
       "type": "rectangle",
-      "x": 435.17533588372385,
-      "y": 621.6531754688752,
+      "x": 8.973057095651939,
+      "y": 838.7375137300894,
       "width": 209.15004638840782,
       "height": 45.583984469268216,
       "angle": 0,
@@ -1547,8 +1547,8 @@
         "type": 3
       },
       "seed": 1138111346,
-      "version": 413,
-      "versionNonce": 1005517554,
+      "version": 556,
+      "versionNonce": 1263761454,
       "isDeleted": false,
       "boundElements": [
         {
@@ -1564,15 +1564,15 @@
           "type": "arrow"
         }
       ],
-      "updated": 1797120604234,
+      "updated": 1797778499890,
       "link": null,
       "locked": false
     },
     {
       "id": "O4AYj9gblGNWy38pCnHQ4",
       "type": "text",
-      "x": 473.31041004228314,
-      "y": 631.9451677035094,
+      "x": 47.10813125421123,
+      "y": 849.0295059647235,
       "width": 132.87989807128906,
       "height": 25,
       "angle": 0,
@@ -1588,11 +1588,11 @@
       "index": "am",
       "roundness": null,
       "seed": 1065479026,
-      "version": 364,
-      "versionNonce": 1643564210,
+      "version": 507,
+      "versionNonce": 1993359982,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1797120604234,
+      "boundElements": [],
+      "updated": 1797778499890,
       "link": null,
       "locked": false,
       "text": "ReportSender",
@@ -1671,7 +1671,7 @@
       "version": 366,
       "versionNonce": 141744878,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120642899,
       "link": null,
       "locked": false,
@@ -1688,8 +1688,8 @@
     {
       "id": "7gzKHT_Lys7uZwcUI0WNW",
       "type": "arrow",
-      "x": 532.8564496182602,
-      "y": 667.4570029169686,
+      "x": 106.65417083018826,
+      "y": 884.5413411781827,
       "width": 1.6869916174813397,
       "height": 100.55422670567975,
       "angle": 0,
@@ -1707,11 +1707,11 @@
         "type": 2
       },
       "seed": 920129458,
-      "version": 111,
-      "versionNonce": 648857650,
+      "version": 544,
+      "versionNonce": 1949750066,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1797120604234,
+      "boundElements": [],
+      "updated": 1797778500293,
       "link": null,
       "locked": false,
       "points": [
@@ -1727,13 +1727,13 @@
       "lastCommittedPoint": null,
       "startBinding": {
         "elementId": "4kVu0s2dtRm7TwJF0W6bF",
-        "focus": 0.06901607383387534,
+        "focus": 0.0693612579438338,
         "gap": 1
       },
       "endBinding": {
         "elementId": "fsVwM17khFM2F5CTkfWd9",
-        "focus": 0.010279499166855038,
-        "gap": 5.3628217022660465
+        "focus": 0.008991892979556151,
+        "gap": 5.36282170226616
       },
       "startArrowhead": null,
       "endArrowhead": "arrow",
@@ -1764,7 +1764,7 @@
       "version": 39,
       "versionNonce": 1508865902,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1797120642899,
       "link": null,
       "locked": false,

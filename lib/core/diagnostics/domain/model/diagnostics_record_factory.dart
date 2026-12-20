@@ -1,5 +1,5 @@
 import 'package:injectable/injectable.dart';
-import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record.dart';
+import 'package:reforge/core/diagnostics/domain/model/diagnostics_record.dart';
 import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 import 'package:uuid/uuid.dart';
 

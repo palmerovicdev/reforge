@@ -1,5 +1,5 @@
-import 'package:reforge/core/utils/diagnostics/application/diagnostics_processor.dart';
-import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record.dart';
+import 'package:reforge/core/diagnostics/application/diagnostics_processor.dart';
+import 'package:reforge/core/diagnostics/domain/model/diagnostics_record.dart';
 
 class ReportsProcessor implements DiagnosticProcessor {
 

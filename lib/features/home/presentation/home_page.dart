@@ -4,8 +4,8 @@ import 'package:reforge/app/di/injector.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_event.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
+import 'package:reforge/core/diagnostics/diagnostics.dart';
 import 'package:reforge/core/l10n/error_tag_l10n.dart';
-import 'package:reforge/core/utils/diagnostics/diagnostics.dart';
 import 'package:reforge/core/utils/extensions/build_context.dart';
 
 class HomePage extends StatelessWidget {

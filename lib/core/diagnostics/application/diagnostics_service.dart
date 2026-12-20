@@ -1,9 +1,9 @@
 import 'dart:developer';
 
 import 'package:injectable/injectable.dart';
-import 'package:reforge/core/utils/diagnostics/application/diagnostics_loop.dart';
-import 'package:reforge/core/utils/diagnostics/application/diagnostics_processor.dart';
-import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record.dart';
+import 'package:reforge/core/diagnostics/application/diagnostics_loop.dart';
+import 'package:reforge/core/diagnostics/application/diagnostics_processor.dart';
+import 'package:reforge/core/diagnostics/domain/model/diagnostics_record.dart';
 
 @singleton
 class DiagnosticsService {

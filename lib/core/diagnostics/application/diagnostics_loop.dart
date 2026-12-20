@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:developer';
 
-import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record.dart';
+import 'package:reforge/core/diagnostics/domain/model/diagnostics_record.dart';
 
 class DiagnosticsLoop {
   final _inbox = StreamController<DiagnosticsRecord>();
@@ -9,10 +9,10 @@ class DiagnosticsLoop {
   final Future<void> Function(DiagnosticsRecord) handle;
 
   DiagnosticsLoop(this.handle) {
-    start();
+    _start();
   }
 
-  void start() => _loop ??= _drain();
+  void _start() => _loop ??= _drain();
 
   void record(DiagnosticsRecord record) => _inbox.add(record);
 

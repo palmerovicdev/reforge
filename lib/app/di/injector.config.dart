@@ -23,11 +23,9 @@ import 'package:reforge/app/theme/domain/use_cases/watch_theme_use_case.dart'
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart'
     as _i637;
 import 'package:reforge/core/database/app_database.dart' as _i195;
-import 'package:reforge/core/utils/diagnostics/application/diagnostics_service.dart'
-    as _i641;
-import 'package:reforge/core/utils/diagnostics/diagnostics.dart' as _i483;
-import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record_factory.dart'
-    as _i847;
+import 'package:reforge/core/diagnostics/application/diagnostics_service.dart' as _i641;
+import 'package:reforge/core/diagnostics/diagnostics.dart' as _i483;
+import 'package:reforge/core/diagnostics/domain/model/diagnostics_record_factory.dart' as _i847;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt

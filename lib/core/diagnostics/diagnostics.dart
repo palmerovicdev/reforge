@@ -1,8 +1,8 @@
 // ignore_for_file: depend_on_referenced_packages
 
 import 'package:injectable/injectable.dart';
-import 'package:reforge/core/utils/diagnostics/application/diagnostics_service.dart';
-import 'package:reforge/core/utils/diagnostics/domain/model/diagnostics_record_factory.dart';
+import 'package:reforge/core/diagnostics/application/diagnostics_service.dart';
+import 'package:reforge/core/diagnostics/domain/model/diagnostics_record_factory.dart';
 import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 
 @singleton
