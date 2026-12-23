@@ -4,9 +4,9 @@ import 'package:reforge/app/theme/domain/repositories/theme_repository.dart';
 
 @singleton
 class WatchThemeUseCase {
-  final ThemeRepository repository;
+  new(this.repository);
 
-  WatchThemeUseCase(this.repository);
+  final ThemeRepository repository;
 
   Stream<ThemeEntity> call() => repository.watchTheme();
 }

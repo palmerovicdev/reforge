@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'routes/home.dart';
-import 'routes/onboarding.dart';
+import 'package:reforge/app/routing/routes/home.dart';
+import 'package:reforge/app/routing/routes/onboarding.dart';
 
 
 final router = GoRouter(
@@ -17,7 +17,7 @@ final router = GoRouter(
 abstract class AppRoute {
   String get path;
   String get name;
-  Page page(BuildContext context, GoRouterState state);
+  Page<dynamic> page(BuildContext context, GoRouterState state);
 
   GoRoute route({
     List<GoRoute> routes = const [],
@@ -25,11 +25,10 @@ abstract class AppRoute {
     path: path,
     name: name,
     routes: routes,
-    pageBuilder: (context, state) => page(context, state),
+    pageBuilder: page,
   );
 }
 
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
-

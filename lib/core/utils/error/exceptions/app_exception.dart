@@ -8,7 +8,7 @@ part 'platform_exception.dart';
 part 'unknown_exception.dart';
 
 sealed class AppException extends Equatable implements Exception {
-  const AppException({
+  const new({
     required this.code,
     required this.tag,
     this.message,

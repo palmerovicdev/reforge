@@ -4,13 +4,13 @@ import 'dart:developer';
 import 'package:reforge/core/diagnostics/domain/model/diagnostics_record.dart';
 
 class DiagnosticsLoop {
+  new(this.handle) {
+    _start();
+  }
+
   final _inbox = StreamController<DiagnosticsRecord>();
   Future<void>? _loop;
   final Future<void> Function(DiagnosticsRecord) handle;
-
-  DiagnosticsLoop(this.handle) {
-    _start();
-  }
 
   void _start() => _loop ??= _drain();
 

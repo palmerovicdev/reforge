@@ -12,15 +12,10 @@ import 'package:reforge/core/utils/error/exceptions/exception_mapper.dart';
 
 @singleton
 class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
-  final WatchThemeUseCase _watchThemeUseCase;
-  final UpdateThemeUseCase _updateThemeUseCase;
-
-  late final StreamSubscription<ThemeEntity?> _themeSubscription;
-
   new(
     this._watchThemeUseCase,
     this._updateThemeUseCase,
-  ) : super(AppThemeState()) {
+  ) : super(const AppThemeState()) {
     _themeSubscription = _watchThemeUseCase.call().listen(
       (theme) => add(SyncThemeEvent(theme)),
       onError: (Object error, StackTrace stack) =>
@@ -28,30 +23,35 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     );
 
     on<ChangeThemeEvent>(
-      (event, emit) => _onChangeTheme(event, emit),
+      _onChangeTheme,
       transformer: sequential(),
     );
 
     on<SyncThemeEvent>(
-      (event, emit) => _onSyncTheme(event, emit),
+      _onSyncTheme,
       transformer: sequential(),
     );
 
     on<RetryThemeSyncEvent>(
-      (event, emit) => _onRetryThemeSync(event, emit),
+      _onRetryThemeSync,
       transformer: sequential(),
     );
 
     on<ErrorEvent>(
-      (event, emit) => _onError(event, emit),
+      _onError,
       transformer: sequential(),
     );
 
     on<RevertThemeEvent>(
-      (event, emit) => _onRevertTheme(event, emit),
+      _onRevertTheme,
       transformer: sequential(),
     );
   }
+
+  final WatchThemeUseCase _watchThemeUseCase;
+  final UpdateThemeUseCase _updateThemeUseCase;
+
+  late final StreamSubscription<ThemeEntity?> _themeSubscription;
 
   bool get canRetryLastSync => state.themeState.hasDraft;
 
@@ -61,7 +61,7 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     await super.close();
   }
 
-  void _onRevertTheme(
+  Future<void> _onRevertTheme(
     RevertThemeEvent event,
     Emitter<AppThemeState> emit,
   ) async {
@@ -72,7 +72,7 @@ class AppThemeBloc extends Bloc<AppThemeEvent, AppThemeState> {
     );
   }
 
-  void _onChangeTheme(
+  Future<void> _onChangeTheme(
     ChangeThemeEvent event,
     Emitter<AppThemeState> emit,
   ) async {

@@ -7,9 +7,9 @@ import 'package:reforge/core/utils/constants/theme.dart';
 
 @Singleton(as: ThemeRepository)
 class ThemeRepositoryImpl implements ThemeRepository {
-  const ThemeRepositoryImpl({
-    required AppDatabase db,
-  }) : _db = db;
+  const new({
+    required this._db,
+  });
 
   final AppDatabase _db;
 
@@ -33,7 +33,7 @@ class ThemeRepositoryImpl implements ThemeRepository {
             flexSchemeVisualDensity: theme.flexSchemeVisualDensity,
             trueBlack: theme.trueBlack,
             denseTextFields: theme.denseTextFields,
-            id: Value(kThemeId),
+            id: const Value(kThemeId),
           ),
         );
   }

@@ -4,9 +4,9 @@ import 'package:reforge/app/theme/domain/repositories/theme_repository.dart';
 
 @singleton
 class UpdateThemeUseCase {
-  final ThemeRepository repository;
+  new(this.repository);
 
-  UpdateThemeUseCase(this.repository);
+  final ThemeRepository repository;
 
   Future<int> call(ThemeEntity theme) => repository.setTheme(theme);
 }

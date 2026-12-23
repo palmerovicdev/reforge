@@ -5,7 +5,7 @@ import 'package:reforge/core/utils/generics/base_state.dart';
 
 @copyWith
 final class AppThemeState extends Equatable {
-  const AppThemeState({
+  const new({
     this.themeState = const BaseState<ThemeEntity>(
       data: ThemeEntity(),
     ),

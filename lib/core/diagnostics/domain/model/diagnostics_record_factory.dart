@@ -8,10 +8,10 @@ class DiagnosticsRecordFactory {
 
   DiagnosticsRecord create(String message) {
 
-    // TODO 2026-12-18, victorpalmero: add scope and path
+    // TODO2026-12-18, victorpalmero: add scope and path
 
     return DiagnosticsRecord(
-      uuid: Uuid().v4(),
+      uuid: const Uuid().v4(),
       message: message,
       scope: '',
       path: '',
@@ -22,10 +22,10 @@ class DiagnosticsRecordFactory {
 
   DiagnosticsRecord exception(AppException exception) {
 
-    // TODO 2026-12-18, victorpalmero: add scope and path
+    // TODO2026-12-18, victorpalmero: add scope and path
 
     return DiagnosticsRecord(
-      uuid: Uuid().v4(),
+      uuid: const Uuid().v4(),
       message: exception.message ?? '',
       scope: '',
       path: '',
@@ -38,7 +38,7 @@ class DiagnosticsRecordFactory {
     final traceMsg = trace
         .toString()
         .split('\n')[1]
-        .replaceFirst("(.*[a-zA-Z])*.(", '')
+        .replaceFirst('(.*[a-zA-Z])*.(', '')
         .replaceAll(').*', '');
     return '$traceMsg :';
   }

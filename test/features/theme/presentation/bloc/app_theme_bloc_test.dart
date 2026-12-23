@@ -57,7 +57,7 @@ void main() {
       (state) => state.themeState.error != null,
     );
 
-    bloc.add(ChangeThemeEvent(ThemeEntity(), shouldSync: true));
+    bloc.add(ChangeThemeEvent(const ThemeEntity(), shouldSync: true));
     final state = await errorState;
 
     expect(state.themeState.error, isA<DatabaseException>());
@@ -73,7 +73,7 @@ void main() {
     final errorState = bloc.stream.firstWhere(
       (state) => state.themeState.error != null,
     );
-    bloc.add(ChangeThemeEvent(ThemeEntity(), shouldSync: true));
+    bloc.add(ChangeThemeEvent(const ThemeEntity(), shouldSync: true));
     await errorState;
 
     final recovered = bloc.stream.firstWhere(
@@ -92,7 +92,7 @@ void main() {
   });
 
   test('a local theme change never writes nor reports an error', () async {
-    final previewed = ThemeEntity();
+    const previewed = ThemeEntity();
     final state = bloc.stream.firstWhere(
       (state) => state.themeState.draft == previewed,
     );

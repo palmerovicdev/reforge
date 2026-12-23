@@ -1,15 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/di/injector.dart';
+import 'package:reforge/app/routing/app_router.dart';
 import 'package:reforge/app/theme/presentation/app_theme.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_bloc.dart';
 import 'package:reforge/app/theme/presentation/bloc/app_theme_state.dart';
 import 'package:reforge/core/l10n/app_localizations.dart';
 
-import 'routing/app_router.dart';
-
 class App extends StatelessWidget {
-  const App({super.key});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +16,7 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider.value(value: getIt<AppThemeBloc>()),
       ],
-      child: _BuildApp(),
+      child: const _BuildApp(),
     );
   }
 }
@@ -29,11 +28,11 @@ class _BuildApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<AppThemeBloc, AppThemeState>(
       builder: (context, state) {
-        var theme = state.themeState.draftOrData;
+        final theme = state.themeState.draftOrData;
 
         return MaterialApp.router(
           routerConfig: router,
-          localizationsDelegates: [
+          localizationsDelegates: const [
             AppLocalizations.delegate,
             ...GlobalMaterialLocalizations.delegates,
           ],

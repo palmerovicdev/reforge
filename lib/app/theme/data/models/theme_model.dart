@@ -24,9 +24,6 @@ class ThemeTable extends Table {
 
 @serialize
 class ThemeModel extends ThemeEntity {
-  @redact
-  final int id;
-
   const new({
     super.themeMode,
     super.scheme,
@@ -35,6 +32,9 @@ class ThemeModel extends ThemeEntity {
     super.denseTextFields,
     required this.id,
   });
+
+  @redact
+  final int id;
 
   Map<String, dynamic> toMap() => {
     'themeMode': themeMode.name,

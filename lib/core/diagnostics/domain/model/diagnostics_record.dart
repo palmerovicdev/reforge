@@ -3,15 +3,6 @@ import 'package:flutter/foundation.dart';
 
 @serialize
 class DiagnosticsRecord {
-  String uuid;
-  String message;
-  String scope;
-  String path;
-  String trace;
-  DateTime timestamp;
-  DiagnosticLevel level;
-  Map<String, dynamic>? data;
-
   new({
     required this.uuid,
     required this.message,
@@ -22,6 +13,15 @@ class DiagnosticsRecord {
     this.level = DiagnosticLevel.info,
     this.data,
   });
+
+  String uuid;
+  String message;
+  String scope;
+  String path;
+  String trace;
+  DateTime timestamp;
+  DiagnosticLevel level;
+  Map<String, dynamic>? data;
 
   Future<Map<String, dynamic>> toJson() => compute((_) => toMap(), this);
 

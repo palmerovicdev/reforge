@@ -7,13 +7,13 @@ import 'package:reforge/core/diagnostics/domain/model/diagnostics_record.dart';
 
 @singleton
 class DiagnosticsService {
+  new() {
+    _loop = DiagnosticsLoop(_handle);
+  }
+
   late final DiagnosticsLoop _loop;
 
   final List<DiagnosticProcessor> _processors = [];
-
-  DiagnosticsService() {
-    _loop = DiagnosticsLoop(_handle);
-  }
 
   Future<void> _handle(DiagnosticsRecord record) async {
     for (final processor in _processors) {
@@ -25,7 +25,7 @@ class DiagnosticsService {
     }
   }
 
-  // TODO 2026-12-12, victorpalmero: debe crearse el record con el record factory
+  // TODO2026-12-12, victorpalmero: debe crearse el record con el record factory
   void record(DiagnosticsRecord record) => _loop.record(record);
 
   void addProcessor(DiagnosticProcessor processor) =>

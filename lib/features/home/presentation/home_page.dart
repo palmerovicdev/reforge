@@ -52,7 +52,7 @@ class HomePage extends StatelessWidget {
           children: [
             FloatingActionButton(
               onPressed: () {
-                var mode =
+                final mode =
                     ThemeMode.values[(theme.themeMode.index + 1) %
                         ThemeMode.values.length];
                 context.read<AppThemeBloc>().add(
@@ -67,7 +67,7 @@ class HomePage extends StatelessWidget {
             ),
             FloatingActionButton(
               onPressed: () {
-                var mode =
+                final mode =
                     ThemeMode.values[(theme.themeMode.index + 1) %
                         ThemeMode.values.length];
                 context.read<AppThemeBloc>().add(
@@ -88,7 +88,7 @@ class HomePage extends StatelessWidget {
                   ..hideCurrentSnackBar()
                   ..showSnackBar(
                     SnackBar(
-                      content: Text('Some Error'),
+                      content: const Text('Some Error'),
                       action: SnackBarAction(
                         label: context.t.retry,
                         onPressed: () => bloc.add(RetryThemeSyncEvent()),

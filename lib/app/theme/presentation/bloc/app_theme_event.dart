@@ -1,26 +1,26 @@
 import 'package:reforge/app/theme/domain/entities/theme.dart';
 import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 
-abstract class AppThemeEvent {}
+abstract class AppThemeEvent;
 
 class ChangeThemeEvent extends AppThemeEvent {
+  new(this.theme, {this.shouldSync = false});
+
   final ThemeEntity theme;
   final bool shouldSync;
-
-  ChangeThemeEvent(this.theme, {this.shouldSync = false});
 }
 
 class SyncThemeEvent extends AppThemeEvent {
+  new(this.theme);
   final ThemeEntity theme;
-  SyncThemeEvent(this.theme);
 }
 
-class RevertThemeEvent extends AppThemeEvent {}
+class RevertThemeEvent extends AppThemeEvent;
 
-class RetryThemeSyncEvent extends AppThemeEvent {}
+class RetryThemeSyncEvent extends AppThemeEvent;
 
 class ErrorEvent extends AppThemeEvent {
-  AppException error;
+  new(this.error);
 
-  ErrorEvent(this.error);
+  AppException error;
 }

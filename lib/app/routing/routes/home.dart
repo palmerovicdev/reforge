@@ -11,11 +11,11 @@ class HomeRoute extends AppRoute {
   String get path => '/';
 
   @override
-  Page page(BuildContext context, GoRouterState state) {
+  Page<dynamic> page(BuildContext context, GoRouterState state) {
     return MaterialPage(
       key: state.pageKey,
       name: name,
-      child: HomePage(),
+      child: const HomePage(),
     );
   }
 }

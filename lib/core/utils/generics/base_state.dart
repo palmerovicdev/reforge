@@ -4,15 +4,15 @@ import 'package:reforge/core/utils/error/exceptions/app_exception.dart';
 
 @copyWith
 class BaseState<T> extends Equatable {
-  final T data;
-  final T? draft;
-  final AppException? error;
-
-  const BaseState({
+  const new({
     required this.data,
     this.draft,
     this.error,
   });
+
+  final T data;
+  final T? draft;
+  final AppException? error;
 
   T get draftOrData => draft ?? data;
 
@@ -26,7 +26,6 @@ class BaseState<T> extends Equatable {
     return BaseState(
       data: data ?? this.data,
       draft: data != null ? null : draft,
-      error: null,
     );
   }
 
@@ -43,8 +42,6 @@ class BaseState<T> extends Equatable {
   BaseState<T> withoutDraft() {
     return BaseState(
       data: data,
-      draft: null,
-      error: null,
     );
   }
 
@@ -52,7 +49,6 @@ class BaseState<T> extends Equatable {
     return BaseState(
       data: this.data,
       draft: data,
-      error: null,
     );
   }
 

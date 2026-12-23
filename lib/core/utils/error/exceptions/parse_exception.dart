@@ -1,10 +1,8 @@
 part of 'app_exception.dart';
 
 final class ParseException extends AppException {
-  const ParseException({
-    super.message,
-    required super.code,
-    required super.tag,
+  const new({
+    required super.code, required super.tag, super.message,
     super.cause,
     super.stackTrace,
   });

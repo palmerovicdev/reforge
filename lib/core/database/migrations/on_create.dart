@@ -9,7 +9,7 @@ extension OnCreateMigration on AppDatabase {
     await m.createAll();
     await into(themeTable).insert(
       ThemeTableCompanion.insert(
-        id: Value(kThemeId),
+        id: const Value(kThemeId),
         themeMode: kThemeMode,
         scheme: kThemeScheme,
         flexSchemeVisualDensity: VisualDensityType.fromDensity(
@@ -21,4 +21,3 @@ extension OnCreateMigration on AppDatabase {
     );
   };
 }
-

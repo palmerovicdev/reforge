@@ -4,19 +4,19 @@ import 'package:material_ui/material_ui.dart' show ThemeMode, VisualDensity;
 import 'package:reforge/core/utils/constants/theme.dart';
 
 class ThemeEntity extends Equatable {
-  final ThemeMode themeMode;
-  final FlexScheme scheme;
-  final VisualDensityType flexSchemeVisualDensity;
-  final bool trueBlack;
-  final bool denseTextFields;
-
-  const ThemeEntity({
+  const new({
     this.themeMode = kThemeMode,
     this.scheme = kThemeScheme,
     this.flexSchemeVisualDensity = VisualDensityType.standard,
     this.trueBlack = kThemeTrueBlack,
     this.denseTextFields = kThemeDenseTextFields,
   });
+
+  final ThemeMode themeMode;
+  final FlexScheme scheme;
+  final VisualDensityType flexSchemeVisualDensity;
+  final bool trueBlack;
+  final bool denseTextFields;
 
   ThemeEntity copyWith({
     ThemeMode? themeMode,
@@ -54,9 +54,9 @@ enum VisualDensityType {
     ),
   );
 
-  final VisualDensity density;
+  new(this.density);
 
-  const VisualDensityType(this.density);
+  final VisualDensity density;
 
   static VisualDensityType fromDensity(VisualDensity density) =>
       VisualDensityType.values.firstWhere(

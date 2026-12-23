@@ -13,7 +13,7 @@ part 'app_database.g.dart';
 @singleton
 @DriftDatabase(tables: [ThemeTable])
 class AppDatabase extends _$AppDatabase {
-  AppDatabase() : super(openConnection());
+  new() : super(openConnection());
 
   @override
   int get schemaVersion => 1;

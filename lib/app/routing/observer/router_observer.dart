@@ -1,1 +1,1 @@
-class RouterObserver {}
+class RouterObserver;

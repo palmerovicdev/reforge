@@ -10,7 +10,7 @@ class OnboardingRoute extends AppRoute {
   String get path => '/onboarding';
 
   @override
-  Page page(BuildContext context, GoRouterState state) {
+  Page<dynamic> page(BuildContext context, GoRouterState state) {
     return MaterialPage(
       key: state.pageKey,
       name: name,
