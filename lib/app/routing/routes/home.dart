@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:reforge/app/routing/app_router.dart';
-import 'package:reforge/features/home/presentation/home_page.dart';
+import 'package:reforge/features/home/presentation/pages/home_page.dart';
 
 class HomeRoute extends AppRoute {
   @override
